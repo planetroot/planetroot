@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, MapPin, X, Check, FileText } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { createWhatsAppUrl } from "@/config/site";
@@ -33,19 +35,19 @@ export default function ResortDiscoverySection() {
   const displayResorts = showAll ? resorts : resorts.slice(0, 3);
 
   return (
-    <section id="featured-resorts-section" className="py-16 sm:py-20 bg-[#fdfcf8]">
+    <section id="featured-resorts-section" className="py-16 sm:py-24 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#c9a84c] mb-1">
-              HANDPICKED SANCTUARIES
+            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1">
+              VERIFIED LUXURY STAYS
             </p>
-            <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-[#1a1e2e] tracking-tight">
-              Featured <span className="text-[#c9a84c]">Resorts &amp; Villas</span>
+            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
+              Featured <span className="font-semibold text-[#040d1a]">Resorts &amp; Villas</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#6b7190] font-light font-sans-luxury">
-              Personally inspected private pool villas, tea chalets, and luxury hideaways
+            <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
+              Personally inspected private pool villas, tea bungalows, and lakefront stays across Kerala
             </p>
           </div>
 
@@ -53,7 +55,7 @@ export default function ResortDiscoverySection() {
             <button
               type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stone-300 text-stone-700 hover:border-[#0a291e] hover:bg-[#0a291e] hover:text-[#dfcaa2] text-xs font-medium tracking-wide transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#040d1a] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer"
             >
               <span>{showAll ? "Show Top Stays" : "View All Resorts"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -63,59 +65,116 @@ export default function ResortDiscoverySection() {
 
         {/* Featured Resort Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {displayResorts.map((resort) => (
-            <article
-              key={resort.id}
-              className="group bg-white border border-stone-200/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
-            >
-              <div
-                onClick={() => setSelectedResort(resort)}
-                className="block cursor-pointer"
+          {displayResorts.map((resort) => {
+            const waUrl = createWhatsAppUrl(
+              `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
+            );
+
+            return (
+              <article
+                key={resort.id}
+                className="group bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Resort Photograph */}
-                <div className="relative aspect-16/10 w-full overflow-hidden bg-[#e8e0d2]">
-                  <Image
-                    src={resort.heroImage}
-                    alt={resort.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                </div>
+                <div
+                  onClick={() => setSelectedResort(resort)}
+                  className="block cursor-pointer"
+                >
+                  {/* Resort Photograph */}
+                  <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
+                    <Image
+                      src={resort.heroImage}
+                      alt={resort.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
-                {/* Content */}
-                <div className="p-5 sm:p-6 pb-2">
-                  <h3 className="text-lg sm:text-xl font-serif-luxury font-medium text-[#181d1a] group-hover:text-[#0e3826] transition-colors leading-snug">
-                    {resort.name}
-                  </h3>
+                    {/* Distinct Resort & Villa Tag */}
+                    <div className="absolute top-3 left-3 z-10">
+                      <TourTag category={resort.category || "Resort"} size="sm" />
+                    </div>
 
-                  <div className="flex items-center gap-1.5 text-xs text-stone-500 font-medium mt-1 mb-2">
-                    <MapPin className="w-3.5 h-3.5 text-stone-400 shrink-0" />
-                    <span>{resort.destination}</span>
+                    <div className="absolute top-3 right-3 z-10">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] text-white font-medium">
+                        Verified
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 right-3 text-white">
+                      <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
+                        <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
+                        <span className="truncate">{resort.destination}</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5 sm:p-6 pb-2">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-1.5">
+                      {resort.name}
+                    </h3>
+
+                    <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-2 mb-3">
+                      {resort.tagline || resort.description}
+                    </p>
+
+                    {/* Verified Amenities */}
+                    {resort.verifiedAmenities && resort.verifiedAmenities.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {resort.verifiedAmenities.slice(0, 3).map((amenity, idx) => (
+                          <span
+                            key={idx}
+                            className="text-[10px] text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium"
+                          >
+                            <Check className="w-3 h-3 text-emerald-600" />
+                            <span>{amenity}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
 
-              {/* Bottom Price & View Details Pill Button */}
-              <div className="px-5 pb-5 sm:px-6 sm:pb-6 pt-3 flex items-center justify-between border-t border-stone-100">
-                <div>
-                  <p className="text-sm sm:text-base font-serif-luxury font-semibold text-[#0e3826]">
-                    {resort.pricePerNight}
-                  </p>
-                </div>
+                {/* Bottom Price & Dual Actions */}
+                <div className="p-5 sm:p-6 pt-3 border-t border-stone-100 mt-2">
+                  <div className="flex items-center justify-between mb-3">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
+                        Direct Partner Rate
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-[#0f172a]">
+                        {resort.pricePerNight}
+                      </p>
+                    </div>
+                    <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">
+                      Best Price
+                    </span>
+                  </div>
 
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedResort(resort)}
-                    className="inline-flex items-center px-4 py-1.5 rounded-full border border-stone-300 text-stone-700 hover:border-[#0a291e] hover:bg-[#0a291e] hover:text-[#dfcaa2] text-xs font-semibold tracking-wider transition-all cursor-pointer"
-                  >
-                    View Details
-                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedResort(resort)}
+                      className="w-full inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl border border-stone-300 hover:border-black text-stone-800 hover:text-black text-xs font-semibold tracking-wide transition-all cursor-pointer"
+                    >
+                      <span>Quick View</span>
+                    </button>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#040d1a] hover:bg-black text-white text-xs font-semibold tracking-wide transition-all shadow-sm cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
 

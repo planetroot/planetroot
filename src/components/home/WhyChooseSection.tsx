@@ -6,21 +6,28 @@ const PILLARS = [
     title: "Personally Inspected Stays",
     subtitle: "Verified Quality & Privacy",
     description:
-      "We personally visit and evaluate partner resorts, private pool villas, and houseboats to verify cleanliness, scenic views, and hospitality standards.",
+      "We visit and certify every partner resort, private pool villa, and houseboat to confirm hygiene, scenic views, and hospitality standards.",
   },
   {
     index: "02",
-    title: "Direct Partner Pricing",
-    subtitle: "Transparent Rates",
+    title: "Dedicated Private Chauffeurs",
+    subtitle: "Comfortable Transfers",
     description:
-      "Direct contracts with properties and local transport providers allow us to offer clear, itemized rates with zero hidden markups.",
+      "Travel in sanitized, well-maintained air-conditioned vehicles with experienced local drivers who know every scenic route and viewpoint.",
   },
   {
     index: "03",
-    title: "Direct WhatsApp Support",
-    subtitle: "Dedicated Travel Planner",
+    title: "Direct Partner Pricing",
+    subtitle: "Transparent Rates",
     description:
-      "Work directly with an experienced specialist who helps plan your trip, confirms availability, and remains reachable throughout your stay.",
+      "Direct contracts with properties and local logistics partners allow us to provide clear, itemized rates with zero hidden markups.",
+  },
+  {
+    index: "04",
+    title: "Direct WhatsApp Support",
+    subtitle: "24/7 Dedicated Assistance",
+    description:
+      "Work directly with an experienced trip planner who helps coordinate your itinerary and remains reachable throughout your journey.",
   },
 ];
 
@@ -38,8 +45,8 @@ export default function WhyChooseSection() {
           </h2>
         </div>
 
-        {/* 3-Pillar Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        {/* 4-Pillar Layout */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
           {PILLARS.map((pillar) => (
             <div
               key={pillar.index}

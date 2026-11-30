@@ -13,6 +13,7 @@ import {
   FileText,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { getAllResorts } from "@/lib/resorts-storage";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -75,9 +76,12 @@ export default async function ResortDetailPage({ params }: PageProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#0e3826]/10">
           <div>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a86a] mb-2">
-              <MapPin className="w-4 h-4 text-[#0e3826]" />
-              <span>{resort.destination}</span>
+            <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+              <TourTag category={resort.category || "Resort"} size="md" />
+              <span className="text-xs text-stone-600 font-medium flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-stone-400" />
+                <span>{resort.destination}</span>
+              </span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#181d1a] tracking-tight">
               {resort.name}

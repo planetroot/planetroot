@@ -4,15 +4,15 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
+import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, SITE_CONFIG } from "@/config/site";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home", targetId: "home" },
-  { label: "Resorts", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
-  { label: "Packages", href: "#packages-section", targetId: "packages-section" },
+  { label: "Resorts & Villas", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
+  { label: "Tour Packages", href: "#packages-section", targetId: "packages-section" },
   { label: "Destinations", href: "#destinations-section", targetId: "destinations-section" },
-  { label: "About", href: "#about-section", targetId: "about-section" },
+  { label: "Why Us", href: "#why-choose-section", targetId: "why-choose-section" },
   { label: "Gallery", href: "#resort-gallery-section", targetId: "resort-gallery-section" },
   { label: "Contact", href: "#enquiry-section", targetId: "enquiry-section" },
 ];
@@ -51,7 +51,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-black/60 backdrop-blur-xl border-b border-white/[0.08] text-white py-3 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#040d1a]/92 backdrop-blur-xl border-b border-white/10 text-white py-3 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
@@ -71,7 +71,7 @@ export default function Navbar() {
             </a>
 
             {/* Desktop Minimal Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-7">
+            <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.targetId;
                 return (
@@ -94,21 +94,29 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right Side: Minimal Transparent Button */}
+            {/* Right Side: Dual Actions (WhatsApp + Enquire Now) */}
             <div className="hidden lg:flex items-center gap-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-white/25 hover:border-white text-white hover:bg-white hover:text-black text-xs font-medium tracking-wider transition-all duration-300 shadow-sm cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 hover:border-white text-white hover:bg-white hover:text-black text-xs font-medium tracking-wider transition-all duration-300 shadow-xs cursor-pointer"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
               </a>
+
+              <button
+                type="button"
+                onClick={() => openEnquiryModal({})}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-stone-200 text-black text-xs font-semibold tracking-wider uppercase transition-all shadow-md cursor-pointer"
+              >
+                <span>For Enquiry</span>
+              </button>
             </div>
 
             {/* Mobile Minimal Button & Hamburger */}
-            <div className="flex items-center gap-2.5 lg:hidden">
+            <div className="flex items-center gap-2 lg:hidden">
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -116,7 +124,7 @@ export default function Navbar() {
                 className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-white/30 text-white hover:bg-white hover:text-black flex items-center gap-1.5 transition-all"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>Enquire</span>
+                <span>WhatsApp</span>
               </a>
               <button
                 type="button"
@@ -133,7 +141,7 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#0b0d0e]/98 backdrop-blur-2xl text-white animate-fadeIn">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#040d1a]/98 backdrop-blur-2xl text-white animate-fadeIn">
           {/* Header */}
           <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/40">
             <a
@@ -159,7 +167,7 @@ export default function Navbar() {
           </div>
 
           {/* Nav Links */}
-          <nav className="flex-1 overflow-y-auto px-6 py-8 space-y-5">
+          <nav className="flex-1 overflow-y-auto px-6 py-8 space-y-4">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
@@ -167,7 +175,7 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => scrollTo(e, link.targetId)}
-                  className={`block text-base tracking-wide uppercase transition-colors font-medium ${
+                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-1.5 ${
                     isActive ? "text-white font-semibold" : "text-stone-300/80 hover:text-white"
                   }`}
                 >

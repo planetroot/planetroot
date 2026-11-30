@@ -38,14 +38,14 @@ export default function ResortGallerySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#c9a84c] mb-1.5">
+          <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1.5">
             VISUAL GALLERY
           </p>
-          <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-[#1a1e2e] tracking-tight">
-            Resort &amp; Villa <span className="text-[#c9a84c]">Gallery</span>
+          <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
+            Resorts, Villas &amp; <span className="font-semibold text-[#040d1a]">Tours Gallery</span>
           </h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#6b7190] font-light font-sans-luxury">
-            Moments from handpicked pool villas, cloud-forest sanctuaries, overwater bungalows, and mountain retreats
+          <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
+            Moments from handpicked pool villas, hill station tea chalets, overwater bungalows, and mountain escapes
           </p>
         </div>
 

@@ -27,7 +27,7 @@ export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#0b0d0e] text-[#fcfbf7] border-t border-white/10 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
+    <footer className="bg-[#040d1a] text-[#fcfbf7] border-t border-white/10 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
@@ -47,11 +47,11 @@ export default function Footer() {
             </a>
 
             <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-stone-300 font-medium">
-              BEYOND BORDERS • CURATED WORLD TRAVEL
+              CURATED RESORTS &amp; BESPOKE TOUR PACKAGES
             </p>
 
             <p className="text-xs sm:text-sm text-stone-400 font-light leading-relaxed max-w-sm">
-              Handpicked boutique resorts, international holidays, honeymoon escapes, and custom itineraries crafted around your preferences with direct WhatsApp assistance.
+              Handpicked luxury resorts, private pool villas, domestic circuits, and international holiday packages arranged with direct WhatsApp assistance.
             </p>
 
             {/* Direct WhatsApp Action: Clean Transparent Button */}
@@ -63,7 +63,7 @@ export default function Footer() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white text-white hover:bg-white hover:text-black text-xs font-medium uppercase tracking-wider transition-all duration-300"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>For Enquiry</span>
+                <span>Chat on WhatsApp</span>
               </a>
             </div>
           </div>
@@ -71,9 +71,19 @@ export default function Footer() {
           {/* 2. Quick Navigation (Span 2, offset) */}
           <div className="lg:col-span-2 lg:col-start-7 space-y-3.5">
             <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
-              TRAVEL TYPES
+              EXPERIENCES
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
+              <li>
+                <a href="#featured-resorts-section" className="hover:text-white transition-colors">
+                  Resorts &amp; Pool Villas
+                </a>
+              </li>
+              <li>
+                <a href="#packages-section" className="hover:text-white transition-colors">
+                  Domestic Tours
+                </a>
+              </li>
               <li>
                 <a href="#packages-section" className="hover:text-white transition-colors">
                   International Tours
@@ -82,16 +92,6 @@ export default function Footer() {
               <li>
                 <a href="#packages-section" className="hover:text-white transition-colors">
                   Honeymoon Escapes
-                </a>
-              </li>
-              <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
-                  Domestic Packages
-                </a>
-              </li>
-              <li>
-                <a href="#featured-resorts-section" className="hover:text-white transition-colors">
-                  Resorts &amp; Villas
                 </a>
               </li>
               <li>
@@ -110,12 +110,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
               <li>
                 <a href="#packages-section" className="hover:text-white transition-colors">
-                  Maldives &amp; Bali
-                </a>
-              </li>
-              <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
-                  Dubai &amp; Singapore
+                  Munnar &amp; Wayanad
                 </a>
               </li>
               <li>
@@ -124,8 +119,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#destinations-section" className="hover:text-white transition-colors">
-                  Wayanad &amp; Munnar
+                <a href="#packages-section" className="hover:text-white transition-colors">
+                  Maldives &amp; Bali
+                </a>
+              </li>
+              <li>
+                <a href="#packages-section" className="hover:text-white transition-colors">
+                  Dubai &amp; Singapore
                 </a>
               </li>
               <li>

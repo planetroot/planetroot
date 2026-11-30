@@ -30,13 +30,12 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://planetroot.in"),
   title: {
     default: "Planet Root Travels | Luxury Resorts, Honeymoon Escapes & Tour Packages",
-    template: "%s | Planet Root Travels — Beyond Borders",
+    template: "%s | Planet Root Travels",
   },
   description:
     "Handpicked luxury resorts, private pool villas, honeymoon packages, and curated holiday tours across Kerala, India, and abroad with direct WhatsApp booking.",
   keywords: [
     "Planet Root Travels",
-    "Beyond Borders",
     "Kerala luxury resort booking",
     "Private pool villa Kerala",
     "Wayanad resorts",
@@ -50,7 +49,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Planet Root Travels" }],
   openGraph: {
-    title: "Planet Root Travels — Beyond Borders | Luxury Kerala Resorts & Curated Holidays",
+    title: "Planet Root Travels | Luxury Kerala Resorts & Curated Holidays",
     description:
       "Discover handpicked luxury resorts, private pool villas, romantic escapes, family holidays, and unforgettable travel experiences across Kerala and beyond.",
     url: "https://planetroot.in",

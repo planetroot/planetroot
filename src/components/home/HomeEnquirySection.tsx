@@ -28,14 +28,14 @@ export default function HomeEnquirySection() {
           {/* Left Column: Direct Contacts (5 cols) */}
           <div className="lg:col-span-5 space-y-7">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#c5a059] mb-1.5">
+              <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1.5">
                 CONTACT &amp; ENQUIRIES
               </p>
-              <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-[#18221d] tracking-tight leading-tight">
-                Plan Your Journey With Our Travel Specialists
+              <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight leading-tight">
+                Plan Your Journey With <span className="font-semibold text-[#040d1a]">Our Specialists</span>
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#56655e] font-light leading-relaxed font-sans-luxury">
-                Whether you desire an overwater villa in Maldives, an international tour, a quiet Kerala private pool villa, or a custom itinerary, we craft every detail around your schedule and budget.
+              <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
+                Whether you desire a private pool villa, a domestic holiday circuit, an international getaway, or a custom itinerary, we coordinate every detail directly on WhatsApp.
               </p>
             </div>
 

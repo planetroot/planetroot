@@ -9,12 +9,12 @@ import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 // Exact category label mapping matching reference image
 const DEST_LABELS: Record<string, string> = {
-  wayanad: "Resorts",
-  munnar: "Resorts",
-  vagamon: "Resorts",
-  alleppey: "Backwaters",
-  thekkady: "Nature Stays",
-  kovalam: "Beach Stays",
+    wayanad: "Domestic • Resorts",
+    munnar: "Domestic • Highlands",
+    vagamon: "Domestic • Meadows",
+    alleppey: "Domestic • Backwaters",
+    thekkady: "Domestic • Nature Stays",
+    kovalam: "Domestic • Beach Stays",
 };
 
 export default function DestinationsSection() {
@@ -37,21 +37,21 @@ export default function DestinationsSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-[#c9a84c] mb-1">
+            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1">
               DISCOVER INSPIRING PLACES
             </p>
-            <h2 className="text-3xl sm:text-4xl font-serif-luxury font-normal text-[#1a1e2e] tracking-tight">
-              Popular <span className="text-[#c9a84c]">Destinations</span>
+            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
+              Popular <span className="font-semibold text-[#040d1a]">Destinations</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#6b7190] font-light font-sans-luxury">
-              Experience the most beautiful places across India and the world with Planet Root
+            <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
+              Experience handpicked destinations across South India, the Himalayas, and international getaways
             </p>
           </div>
 
           <div>
             <a
               href="#destinations-section"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-[#0a291e] hover:text-[#0a291e] text-xs font-medium tracking-wide transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-black hover:text-black text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-3.5 h-3.5" />

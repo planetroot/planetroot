@@ -12,6 +12,7 @@ import {
   Mail,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { TourTag } from "@/components/common/TourTag";
 import { TourPackage } from "@/data/packages";
 import { getAllPackages, getPackageBySlug } from "@/lib/packages-storage";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -72,12 +73,15 @@ export default async function PackageDetailPage({ params }: PageProps) {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#0e3826]/10">
           <div>
-            <div className="flex items-center gap-3 text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a86a] mb-2">
-              <span className="px-2.5 py-0.5 bg-[#0e3826] text-white rounded-xs">
+            <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
+              <TourTag category={pkg.category} size="md" />
+              <span className="px-3 py-1 bg-stone-900 text-white text-xs font-semibold rounded-full">
                 {pkg.duration}
               </span>
-              <span>•</span>
-              <span className="text-[#0e3826]">{pkg.destination}</span>
+              <span className="text-xs text-stone-600 font-medium flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5 text-stone-400" />
+                <span>{pkg.destination}</span>
+              </span>
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#181d1a] tracking-tight">
               {pkg.title}

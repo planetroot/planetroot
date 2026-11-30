@@ -5,9 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Check, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
-import { SITE_CONFIG, createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
+import { createWhatsAppUrl } from "@/config/site";
 
 const CATEGORIES = [
   "All Stays",
@@ -44,33 +45,33 @@ export default function StaysPage() {
       : resorts.filter((r) => r.category === selectedCategory);
 
   return (
-    <div className="pt-28 pb-24 bg-[#fcfbf7] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#fbfbf8] min-h-screen text-[#181d1a]">
       {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
         <div className="text-center max-w-3xl mx-auto">
-          <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a059] mb-2.5">
-            RESORTS & VILLAS
+          <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-2">
+            HANDPICKED RESORTS &amp; VILLAS
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#181d1a] tracking-tight">
-            Luxury Resorts & <span className="text-[#c5a059]">Pool Villas</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#0f172a]">
+            Verified Resorts &amp; <span className="font-semibold text-[#040d1a]">Pool Villas</span>
           </h1>
-          <p className="mt-3 text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
-            Explore verified private pool villas, tea estate bungalows, and backwater stays across Kerala. Enquire directly on WhatsApp for real-time rates and availability.
+          <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
+            Explore verified private pool villas, colonial tea bungalows, and lakefront stays across Kerala. Enquire directly on WhatsApp for real-time rates and availability.
           </p>
         </div>
       </section>
 
-      {/* Category Filter Chips (NO search panel) */}
+      {/* Category Filter Chips */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-3 gap-2 no-scrollbar">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 text-xs uppercase tracking-[0.14em] font-medium rounded-xs transition-all duration-300 whitespace-nowrap cursor-pointer ${
+              className={`px-4 sm:px-5 py-2.5 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#0e3826] text-[#dfcaa2] font-semibold shadow-xs"
-                  : "bg-white text-[#525a55] hover:text-[#0e3826] hover:bg-[#f6f1e8] border border-[#0e3826]/12"
+                  ? "bg-[#040d1a] text-white shadow-md scale-102"
+                  : "bg-white text-stone-600 hover:text-black hover:border-stone-400 border border-stone-200"
               }`}
             >
               {cat}
@@ -81,130 +82,138 @@ export default function StaysPage() {
 
       {/* Resorts Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {filteredResorts.map((resort) => (
-            <article
-              key={resort.id}
-              className="group bg-white border border-[#0e3826]/12 flex flex-col justify-between overflow-hidden rounded-xs transition-all duration-500 hover:shadow-xl hover:border-[#0e3826]/30"
-            >
-              <div>
-                {/* Resort Photograph */}
-                <div className="relative aspect-16/10 w-full overflow-hidden bg-[#e8e0d2]">
-                  <Image
-                    src={resort.heroImage}
-                    alt={resort.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-semibold tracking-widest uppercase px-3 py-1 bg-white/95 backdrop-blur-xs text-[#0e3826] shadow-xs rounded-xs">
-                      {resort.category}
-                    </span>
-                  </div>
-                </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {filteredResorts.map((resort) => {
+            const waUrl = createWhatsAppUrl(
+              `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
+            );
 
-                {/* Content */}
-                <div className="p-6 sm:p-7">
-                  <div className="flex items-center gap-1.5 text-xs text-[#c5a86a] font-medium tracking-wider uppercase mb-2">
-                    <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span>{resort.destination}</span>
-                  </div>
+            return (
+              <article
+                key={resort.id}
+                className="group bg-white border border-stone-200/90 flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl transition-all duration-300 shadow-sm hover:shadow-xl"
+              >
+                <div>
+                  {/* Resort Photograph */}
+                  <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
+                    <Image
+                      src={resort.heroImage}
+                      alt={resort.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
 
-                  <h3 className="text-xl sm:text-2xl font-serif-luxury text-[#181d1a] group-hover:text-[#0e3826] transition-colors leading-snug mb-3">
-                    <Link href={`/stays/${resort.slug}`}>{resort.name}</Link>
-                  </h3>
+                    {/* Distinct Resort & Villa Tag */}
+                    <div className="absolute top-3 left-3 z-10">
+                      <TourTag category={resort.category || "Resort"} size="sm" />
+                    </div>
 
-                  <p className="text-xs sm:text-sm text-[#525a55] font-light leading-relaxed mb-5 line-clamp-3">
-                    {resort.description}
-                  </p>
+                    <div className="absolute top-3 right-3 z-10">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] text-white font-medium">
+                        Verified
+                      </span>
+                    </div>
 
-                  {/* Verified Amenities */}
-                  {resort.verifiedAmenities && resort.verifiedAmenities.length > 0 && (
-                    <div className="pt-4 border-t border-[#0e3826]/10 mb-4">
-                      <p className="text-[10px] uppercase tracking-wider text-[#7b8580] font-semibold mb-2">
-                        Verified Amenities
+                    <div className="absolute bottom-3 left-4 right-4 text-white">
+                      <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
+                        <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
+                        <span>{resort.destination}</span>
                       </p>
-                      <div className="flex flex-wrap gap-1.5">
+                    </div>
+                  </div>
+
+                  {/* Content */}
+                  <div className="p-5 sm:p-6">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-2">
+                      <Link href={`/stays/${resort.slug}`}>{resort.name}</Link>
+                    </h3>
+
+                    <p className="text-xs sm:text-sm text-stone-600 font-light leading-relaxed line-clamp-2 mb-4">
+                      {resort.tagline || resort.description}
+                    </p>
+
+                    {/* Verified Amenities */}
+                    {resort.verifiedAmenities && resort.verifiedAmenities.length > 0 && (
+                      <div className="pt-3 border-t border-stone-100 flex flex-wrap gap-1.5">
                         {resort.verifiedAmenities.slice(0, 3).map((amenity, idx) => (
                           <span
                             key={idx}
-                            className="text-[11px] text-[#525a55] bg-[#f6f1e8] px-2 py-0.5 rounded-xs flex items-center gap-1"
+                            className="text-[10px] text-stone-700 bg-stone-100 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium"
                           >
-                            <Check className="w-3 h-3 text-[#0e3826]" />
+                            <Check className="w-3 h-3 text-emerald-600" />
                             <span>{amenity}</span>
                           </span>
                         ))}
                       </div>
-                    </div>
-                  )}
-
-                  {/* Starting Price (Only if confirmed) */}
-                  {resort.pricePerNight && (
-                    <div className="pt-3 border-t border-[#0e3826]/10 flex items-baseline justify-between">
-                      <div>
-                        <p className="text-[10px] text-[#7b8580] uppercase tracking-wider">Starting Rate</p>
-                        <p className="text-sm font-semibold text-[#0e3826] mt-0.5">
-                          {resort.pricePerNight}
-                        </p>
-                      </div>
-                      <span className="text-[11px] text-[#525a55]">Confirmed Pricing</span>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
-              </div>
 
-              {/* Action Buttons: View Details & Enquire on WhatsApp */}
-              <div className="p-6 pt-3 pb-6 flex items-center justify-between gap-2 border-t border-[#0e3826]/10 bg-[#fcfbf7]">
-                <Link
-                  href={`/stays/${resort.slug}`}
-                  className="text-xs font-semibold uppercase tracking-[0.14em] text-[#0e3826] hover:text-[#c5a86a] flex items-center gap-1 transition-colors"
-                >
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
+                {/* Pricing & Actions Strip */}
+                <div className="p-5 sm:p-6 pt-0 border-t border-stone-100 mt-2">
+                  <div className="flex items-center justify-between py-3">
+                    <div>
+                      <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
+                        Direct Partner Rate
+                      </span>
+                      <p className="text-sm sm:text-base font-bold text-[#0f172a]">
+                        {resort.pricePerNight}
+                      </p>
+                    </div>
+                    <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">
+                      Best Price
+                    </span>
+                  </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    openEnquiryModal({
-                      destination: resort.destination,
-                      resortOrProperty: resort.name,
-                      stayType: resort.category,
-                    })
-                  }
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xs bg-[#0e3826] text-[#dfcaa2] hover:bg-[#164e36] text-xs font-semibold uppercase tracking-wider transition-colors shadow-xs cursor-pointer"
-                >
-                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#dfcaa2]" />
-                  <span>Enquire on WhatsApp</span>
-                </button>
-              </div>
-            </article>
-          ))}
+                  <div className="grid grid-cols-2 gap-2 pt-2">
+                    <Link
+                      href={`/stays/${resort.slug}`}
+                      className="w-full inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl border border-stone-300 hover:border-black text-stone-800 hover:text-black text-xs font-semibold tracking-wider transition-all"
+                    >
+                      <span>Details</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    <a
+                      href={waUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#040d1a] hover:bg-black text-white text-xs font-semibold tracking-wider transition-all shadow-xs cursor-pointer"
+                    >
+                      <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+                      <span>WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
       {/* Bottom Direct Assistance Banner */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-20">
-        <div className="bg-[#0e3826] text-[#fcfbf7] p-8 sm:p-10 rounded-sm shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-[#c5a86a]/30">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
+        <div className="bg-[#040d1a] text-white p-8 sm:p-12 rounded-3xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10">
           <div className="max-w-xl text-center sm:text-left">
-            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-[#dfcaa2] block mb-2">
+            <span className="text-xs font-semibold tracking-[0.2em] uppercase text-stone-400 block mb-2">
               Looking for a Specific Resort or Pool Villa?
             </span>
-            <h3 className="text-2xl sm:text-3xl font-serif-luxury">
-              Let Us Verify Availability for Your Enquiry
+            <h3 className="text-2xl sm:text-3xl font-sans font-light text-white">
+              Let Us Verify Real-Time Availability
             </h3>
-            <p className="mt-2 text-xs sm:text-sm text-[#fcfbf7]/80 font-light leading-relaxed">
-              Tell us your dates, group size, and budget. We provide customized recommendations and confirmed rates within hours.
+            <p className="mt-2 text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
+              Tell us your travel dates, preferred location, and budget. Our team coordinates directly with property owners to confirm availability and partner rates.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => openEnquiryModal({ destination: "Anywhere in Kerala" })}
-            className="px-6 py-3.5 bg-[#c5a86a] text-[#092015] hover:bg-[#dfcaa2] font-semibold text-xs uppercase tracking-wider rounded-xs transition-all shadow-md whitespace-nowrap cursor-pointer flex items-center gap-2"
+            className="px-7 py-3.5 bg-white text-black hover:bg-stone-200 font-semibold text-xs sm:text-sm uppercase tracking-wider rounded-full transition-all shadow-md whitespace-nowrap cursor-pointer flex items-center gap-2"
           >
-            <WhatsAppIcon className="w-4 h-4 text-[#092015]" />
+            <WhatsAppIcon className="w-4 h-4 text-black" />
             <span>Enquire on WhatsApp</span>
           </button>
         </div>
