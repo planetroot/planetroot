@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { label: "Resorts & Villas", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
   { label: "Tour Packages", href: "#packages-section", targetId: "packages-section" },
   { label: "Destinations", href: "#destinations-section", targetId: "destinations-section" },
+  { label: "Reviews", href: "#reviews-section", targetId: "reviews-section" },
   { label: "Why Us", href: "#why-choose-section", targetId: "why-choose-section" },
   { label: "Gallery", href: "#resort-gallery-section", targetId: "resort-gallery-section" },
   { label: "Contact", href: "#enquiry-section", targetId: "enquiry-section" },

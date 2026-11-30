@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, Calendar, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MapPin, Clock, RotateCw, CheckCircle2 } from "lucide-react";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
@@ -12,18 +12,19 @@ import { createWhatsAppUrl } from "@/config/site";
 
 type FilterTab = "All" | "Domestic" | "International" | "Kerala" | "Honeymoon" | "Custom";
 
-const TABS: { label: string; value: FilterTab; tagType?: string }[] = [
+const TABS: { label: string; value: FilterTab }[] = [
   { label: "All Packages", value: "All" },
-  { label: "Domestic Tours", value: "Domestic", tagType: "domestic" },
-  { label: "International Tours", value: "International", tagType: "international" },
-  { label: "Kerala Circuits", value: "Kerala", tagType: "domestic" },
-  { label: "Honeymoon Specials", value: "Honeymoon", tagType: "honeymoon" },
-  { label: "Custom Itineraries", value: "Custom" },
+  { label: "Domestic Tours", value: "Domestic" },
+  { label: "International Tours", value: "International" },
+  { label: "Kerala Circuits", value: "Kerala" },
+  { label: "Honeymoon Specials", value: "Honeymoon" },
+  { label: "Custom Plans", value: "Custom" },
 ];
 
 export default function TourPackagesSection() {
   const [activeTab, setActiveTab] = useState<FilterTab>("All");
   const [allPackages, setAllPackages] = useState<TourPackage[]>(TOUR_PACKAGES);
+  const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
   const { openEnquiryModal } = useEnquiryModal();
 
   useEffect(() => {
@@ -37,7 +38,10 @@ export default function TourPackagesSection() {
       .catch(() => {});
   }, []);
 
-  // Filter logic: "Domestic" includes both "Domestic" and "Kerala"
+  const toggleFlip = (id: string) => {
+    setFlippedCardId((prev) => (prev === id ? null : id));
+  };
+
   const filtered = allPackages.filter((pkg) => {
     if (activeTab === "All") return pkg.featured;
     if (activeTab === "Domestic") return pkg.category === "Domestic" || pkg.category === "Kerala";
@@ -51,9 +55,9 @@ export default function TourPackagesSection() {
   const displayPackages = filtered.slice(0, 6);
 
   return (
-    <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a]">
+    <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header matching Nightingale Holidays clean typography */}
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-stone-500 mb-2">
             CURATED HOLIDAY PACKAGES
@@ -62,19 +66,22 @@ export default function TourPackagesSection() {
             Handcrafted <span className="font-semibold text-[#040d1a]">Tour Packages</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
-            Transparent pricing, confirmed quality accommodations, and dedicated private vehicles. Filter by Domestic or International journeys below.
+            Hover over any package (or tap on mobile) to flip the card and reveal day-by-day itineraries and inclusions.
           </p>
         </div>
 
         {/* Nightingale-Style Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-3 mb-10 gap-2 no-scrollbar">
+        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-3 mb-10 sm:mb-12 gap-2 no-scrollbar">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.value;
             return (
               <button
                 key={tab.value}
                 type="button"
-                onClick={() => setActiveTab(tab.value)}
+                onClick={() => {
+                  setActiveTab(tab.value);
+                  setFlippedCardId(null);
+                }}
                 className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? "bg-[#040d1a] text-white shadow-md scale-102"
@@ -87,114 +94,183 @@ export default function TourPackagesSection() {
           })}
         </div>
 
-        {/* Packages Grid with Distinct Tour Tags */}
+        {/* 3D Flip Card Grid (Nightingale Signature Architecture) */}
         {displayPackages.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {displayPackages.map((pkg) => {
+              const isFlipped = flippedCardId === pkg.id;
               const waUrl = createWhatsAppUrl(
-                `Hello Planet Root Travels! I am interested in the "${pkg.title}" package (${pkg.destination}). Please share the day-by-day itinerary and current rates.`
+                `Hello Planet Root Travels! I am interested in the "${pkg.title}" package (${pkg.destination}). Please share current availability and booking details.`
               );
 
               return (
-                <article
+                <div
                   key={pkg.id}
-                  className="group relative bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 border border-stone-200/80 flex flex-col justify-between"
+                  onClick={() => toggleFlip(pkg.id)}
+                  className={`flip-card-lux w-full h-[460px] sm:h-[480px] cursor-pointer ${
+                    isFlipped ? "flipped" : ""
+                  }`}
                 >
-                  <div>
-                    {/* Hero Photograph with Badges */}
-                    <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
-                      <Image
-                        src={pkg.heroImage}
-                        alt={pkg.title}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                  <div className="flip-card-lux-inner w-full h-full shadow-md rounded-2xl sm:rounded-3xl">
+                    {/* ==================================================== */}
+                    {/* FRONT OF CARD */}
+                    {/* ==================================================== */}
+                    <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
+                      {/* Photo Header */}
+                      <div className="relative h-[240px] sm:h-[250px] w-full overflow-hidden bg-slate-900 shrink-0">
+                        <Image
+                          src={pkg.heroImage}
+                          alt={pkg.title}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
-                      {/* Distinct Tour Tag (Domestic vs International vs Honeymoon) */}
-                      <div className="absolute top-3 left-3 z-10">
-                        <TourTag category={pkg.category} size="sm" />
+                        {/* Distinct Category Tag */}
+                        <div className="absolute top-3 left-3 z-10">
+                          <TourTag category={pkg.category} size="sm" />
+                        </div>
+
+                        {/* Duration Pill */}
+                        <div className="absolute top-3 right-3 z-10">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-medium backdrop-blur-md">
+                            <Clock className="w-3 h-3 text-stone-300" />
+                            <span>{pkg.duration.split("/")[0].trim()}</span>
+                          </span>
+                        </div>
+
+                        {/* Destination Bar */}
+                        <div className="absolute bottom-3 left-3 right-3 text-white">
+                          <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
+                            <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
+                            <span className="truncate">{pkg.destination}</span>
+                          </p>
+                        </div>
                       </div>
 
-                      {/* Duration Badge */}
-                      <div className="absolute top-3 right-3 z-10">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-medium backdrop-blur-md">
-                          <Clock className="w-3 h-3 text-stone-300" />
-                          <span>{pkg.duration.split("/")[0].trim()}</span>
-                        </span>
-                      </div>
+                      {/* Front Body */}
+                      <div className="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#0f172a] leading-snug line-clamp-1 mb-1.5">
+                            {pkg.title}
+                          </h3>
 
-                      {/* Destination Overlay */}
-                      <div className="absolute bottom-3 left-3 right-3 text-white">
-                        <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
-                          <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
-                          <span className="truncate">{pkg.destination}</span>
-                        </p>
-                      </div>
-                    </div>
+                          <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-2 mb-3">
+                            {pkg.overview}
+                          </p>
 
-                    {/* Content Section */}
-                    <div className="p-5 sm:p-6">
-                      <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] leading-tight group-hover:text-black transition-colors mb-2 line-clamp-1">
-                        {pkg.title}
-                      </h3>
-
-                      <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-2 mb-4">
-                        {pkg.overview}
-                      </p>
-
-                      {/* Key Inclusions / Highlights */}
-                      <div className="pt-3 border-t border-stone-100 space-y-1.5 mb-2">
-                        {pkg.highlights.slice(0, 2).map((h, i) => (
-                          <div key={i} className="flex items-center gap-2 text-[11px] text-stone-700 font-normal">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                            <span className="truncate">{h}</span>
+                          {/* Quick Highlights */}
+                          <div className="space-y-1 pt-1">
+                            {pkg.highlights.slice(0, 2).map((h, i) => (
+                              <div key={i} className="flex items-center gap-2 text-[11px] text-stone-700">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                <span className="truncate">{h}</span>
+                              </div>
+                            ))}
                           </div>
-                        ))}
+                        </div>
+
+                        {/* Bottom Strip with Starting Price and Flip Hint */}
+                        <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+                          <div>
+                            <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
+                              Starting Price
+                            </span>
+                            <span className="text-base font-bold text-[#0f172a]">
+                              {pkg.startingPrice}
+                            </span>
+                          </div>
+
+                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#040d1a] bg-stone-100 px-3 py-1.5 rounded-full">
+                            <span>Itinerary</span>
+                            <RotateCw className="w-3 h-3 text-stone-600" />
+                          </span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Price & Actions Strip */}
-                  <div className="p-5 sm:p-6 pt-0 border-t border-stone-100 mt-2">
-                    <div className="flex items-center justify-between py-3">
+                    {/* ==================================================== */}
+                    {/* BACK OF CARD (Nightingale 3D Reveal) */}
+                    {/* ==================================================== */}
+                    <div className="flip-card-lux-back bg-[#040d1a] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
                       <div>
-                        <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
-                          Starting From
-                        </span>
-                        <span className="text-base sm:text-lg font-bold text-[#0f172a]">
-                          {pkg.startingPrice}
-                        </span>
+                        {/* Header */}
+                        <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
+                          <div>
+                            <span className="text-[10px] font-semibold tracking-widest uppercase text-stone-400 block">
+                              DAY-BY-DAY SCHEDULE
+                            </span>
+                            <h4 className="text-sm font-semibold text-white line-clamp-1">
+                              {pkg.title}
+                            </h4>
+                          </div>
+
+                          <span className="text-[11px] font-medium text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                            {pkg.duration}
+                          </span>
+                        </div>
+
+                        {/* Scrollable Day-by-Day Itinerary */}
+                        <div
+                          onClick={(e) => e.stopPropagation()}
+                          className="nightingale-scroll max-h-[220px] sm:max-h-[240px] overflow-y-auto space-y-2.5 pr-1.5"
+                        >
+                          {pkg.dayByDay && pkg.dayByDay.length > 0 ? (
+                            pkg.dayByDay.map((day) => (
+                              <div
+                                key={day.day}
+                                className="bg-white/5 rounded-xl p-2.5 border border-white/5 text-left"
+                              >
+                                <span className="text-[10px] font-bold text-amber-300 block uppercase tracking-wider">
+                                  Day {day.day}: {day.title}
+                                </span>
+                                <p className="text-[11px] text-stone-300 font-light mt-0.5 leading-relaxed line-clamp-3">
+                                  {day.description}
+                                </p>
+                              </div>
+                            ))
+                          ) : (
+                            <div className="text-xs text-stone-400 py-4">
+                              <p>{pkg.overview}</p>
+                            </div>
+                          )}
+                        </div>
                       </div>
 
-                      <span className="text-[11px] text-stone-500 font-light">
-                        {pkg.duration.includes("/") ? pkg.duration.split("/")[1] : "Per Person"}
-                      </span>
-                    </div>
-
-                    {/* Dual Action Buttons */}
-                    <div className="grid grid-cols-2 gap-2 pt-2">
-                      <Link
-                        href={`/packages/${pkg.slug}`}
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl border border-stone-300 hover:border-black text-stone-800 hover:text-black text-xs font-semibold tracking-wide transition-all"
+                      {/* Back Bottom Actions */}
+                      <div
+                        onClick={(e) => e.stopPropagation()}
+                        className="pt-3 border-t border-white/10"
                       >
-                        <span>Itinerary</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                        <div className="flex items-center justify-between mb-2.5">
+                          <span className="text-xs text-stone-400">Rate from:</span>
+                          <span className="text-sm font-bold text-white">{pkg.startingPrice}</span>
+                        </div>
 
-                      <a
-                        href={waUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#040d1a] hover:bg-black text-white text-xs font-semibold tracking-wide transition-all shadow-sm cursor-pointer"
-                      >
-                        <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                        <span>Book</span>
-                      </a>
+                        <div className="grid grid-cols-2 gap-2">
+                          <Link
+                            href={`/packages/${pkg.slug}`}
+                            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold tracking-wide transition-colors"
+                          >
+                            <span>Full Details</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+
+                          <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-200 text-black text-xs font-semibold tracking-wide transition-colors shadow-sm"
+                          >
+                            <WhatsAppIcon className="w-3.5 h-3.5 text-black" />
+                            <span>Book Now</span>
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </article>
+                </div>
               );
             })}
           </div>

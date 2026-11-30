@@ -1,8 +1,10 @@
+import AmbientCanvas from "@/components/common/AmbientCanvas";
 import HeroSection from "@/components/home/HeroSection";
 import DestinationsSection from "@/components/home/DestinationsSection";
 import ResortDiscoverySection from "@/components/home/ResortDiscoverySection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import TourPackagesSection from "@/components/home/TourPackagesSection";
+import ReviewsBentoSection from "@/components/home/ReviewsBentoSection";
 import GetawayCtaSection from "@/components/home/GetawayCtaSection";
 import ResortGallerySection from "@/components/home/ResortGallerySection";
 import AboutSection from "@/components/home/AboutSection";
@@ -11,31 +13,37 @@ import HomeEnquirySection from "@/components/home/HomeEnquirySection";
 export default function HomePage() {
   return (
     <>
-      {/* 1. Cinematic Hero Section (#home) */}
+      {/* Nightingale Interactive Luxury Ambient Particle Canvas */}
+      <AmbientCanvas />
+
+      {/* 1. Cinematic Hero Section with Floating Showcase Cards (#home) */}
       <HeroSection />
 
       {/* 2. Popular Destinations Carousel (#destinations-section) */}
       <DestinationsSection />
 
-      {/* 3. Featured Resorts Showcase with Quick-View (#featured-resorts-section) */}
+      {/* 3. Featured Resorts & Pool Villas Showcase (#featured-resorts-section) */}
       <ResortDiscoverySection />
 
-      {/* 4. Why Choose Planet Root Benefits (#why-choose-section) */}
-      <WhyChooseSection />
-
-      {/* 5. Our Travel Packages (#packages-section) */}
+      {/* 4. Handcrafted Tour Packages with 3D Flip Itinerary Cards (#packages-section) */}
       <TourPackagesSection />
 
-      {/* 6. Let's Plan Your Next Getaway Stats & WhatsApp CTA */}
+      {/* 5. Why Choose Planet Root Benefits (#why-choose-section) */}
+      <WhyChooseSection />
+
+      {/* 6. Customer Reviews Bento Section (#reviews-section) */}
+      <ReviewsBentoSection />
+
+      {/* 7. Let's Plan Your Next Escape Stats & WhatsApp CTA */}
       <GetawayCtaSection />
 
-      {/* 7. Resort & Villa Gallery (#resort-gallery-section) */}
+      {/* 8. Resort, Villa & Tour Gallery (#resort-gallery-section) */}
       <ResortGallerySection />
 
-      {/* 8. About Planet Root Travels (#about-section) */}
+      {/* 9. About Planet Root Travels (#about-section) */}
       <AboutSection />
 
-      {/* 9. Main WhatsApp Enquiry Form & Contact for Enquiry (#enquiry-section) */}
+      {/* 10. Main WhatsApp Enquiry Form & Official Directory (#enquiry-section) */}
       <HomeEnquirySection />
     </>
   );
