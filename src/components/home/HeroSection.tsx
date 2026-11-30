@@ -70,8 +70,22 @@ const FEATURED_CARDS = [
 export default function HeroSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
   const { openEnquiryModal } = useEnquiryModal();
+  const heroRef = useRef<HTMLElement>(null);
   const scrollTrackRef = useRef<HTMLDivElement>(null);
   const [activeCardIndex, setActiveCardIndex] = useState(0);
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!heroRef.current) return;
+    const rect = heroRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setMouseOffset({ x, y });
+  };
+
+  const handleMouseLeave = () => {
+    setMouseOffset({ x: 0, y: 0 });
+  };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -98,24 +112,48 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="relative w-full bg-[#040d1a] text-white overflow-hidden pt-24 sm:pt-28 pb-14">
-      {/* Background Media Layer */}
-      <div className="absolute inset-0 z-0 bg-[#040d1a]">
+    <section
+      ref={heroRef}
+      id="home"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative w-full bg-[#040d1a] text-white overflow-hidden pt-24 sm:pt-28 pb-14"
+    >
+      {/* Background Media Layer with Cinematic Pan */}
+      <div className="absolute inset-0 z-0 bg-[#040d1a] overflow-hidden">
         <Image
           src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=80"
           alt="Kerala luxury backwaters and holiday escapes by Planet Root Travels"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center filter brightness-[0.45] scale-105 transition-transform duration-1000 ease-out"
+          className="object-cover object-center filter brightness-[0.45] animate-cinematic-pan"
         />
         {/* Nightingale deep navy overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/85 via-[#040d1a]/65 to-[#040d1a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/85 via-[#040d1a]/60 to-[#040d1a]" />
+      </div>
+
+      {/* 3D Cinematic Volumetric Light Aurora */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute w-[600px] sm:w-[900px] h-[350px] sm:h-[500px] rounded-full blur-[90px] sm:blur-[120px] animate-cinematic-glow transition-transform duration-700 ease-out"
+          style={{
+            top: "28%",
+            left: "50%",
+            transform: `translate(-50%, -50%) translate3d(${mouseOffset.x * 45}px, ${mouseOffset.y * 35}px, 0)`,
+            background: "radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(56, 189, 248, 0.08) 45%, rgba(4, 13, 26, 0) 75%)",
+          }}
+        />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Main Hero Header */}
-        <div className="text-center max-w-4xl mx-auto pt-8 sm:pt-14 pb-6 sm:pb-10">
+        {/* Main Hero Header with 3D Depth Perspective */}
+        <div
+          className="text-center max-w-4xl mx-auto pt-8 sm:pt-14 pb-6 sm:pb-10 transition-transform duration-300 ease-out"
+          style={{
+            transform: `perspective(1000px) rotateY(${mouseOffset.x * 5}deg) rotateX(${-mouseOffset.y * 5}deg) translateZ(12px)`,
+          }}
+        >
           {/* Eyebrow */}
           <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-300 mb-6 backdrop-blur-md">
             <span>PLANET ROOT TRAVELS</span>
@@ -248,7 +286,7 @@ export default function HeroSection() {
                     scrollTo("packages-section");
                   }
                 }}
-                className="group relative flex-none w-[240px] sm:w-[260px] lg:w-[270px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#071324]/90 border border-white/15 shadow-xl hover:border-white/40 transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between"
+                className="group relative flex-none w-[240px] sm:w-[260px] lg:w-[270px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#071324]/90 border border-white/15 shadow-xl hover:border-white/40 card-3d-depth cursor-pointer snap-start flex flex-col justify-between"
               >
                 {/* Compact Image Box */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">

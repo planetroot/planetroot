@@ -221,4 +221,49 @@
   animation: floatGentle 6s ease-in-out infinite 1.5s;
 }
 
+/* 3D Cinematic Hero Animations */
+@keyframes cinematicPan {
+  0% {
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(1%, -0.5%, 0);
+  }
+}
+
+.animate-cinematic-pan {
+  animation: cinematicPan 24s cubic-bezier(0.25, 1, 0.5, 1) infinite alternate;
+  will-change: transform;
+}
+
+@keyframes cinematicGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.animate-cinematic-glow {
+  animation: cinematicGlow 8s ease-in-out infinite;
+}
+
+/* 3D Card Hover Depth */
+.card-3d-depth {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.card-3d-depth:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
 
