@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import Link from "next/link";
+import { useRef, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { DESTINATIONS } from "@/data/destinations";
@@ -19,17 +18,59 @@ const DEST_LABELS: Record<string, string> = {
 
 export default function DestinationsSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
+
+  // Seamless continuous infinite right scroll animation
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    let animId: number;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const delta = now - lastTime;
+      lastTime = now;
+
+      if (!isHoveredRef.current && el) {
+        // ~45px per second buttery continuous glide
+        el.scrollLeft += delta * 0.045;
+
+        // When scrolled past one full set of items, wrap seamlessly without jump
+        const singleSetWidth = el.scrollWidth / 3;
+        if (singleSetWidth > 0 && el.scrollLeft >= singleSetWidth * 2) {
+          el.scrollLeft -= singleSetWidth;
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, []);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const scrollAmount = 320;
+      isHoveredRef.current = true;
+      const scrollAmount = 300;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
       });
+      setTimeout(() => {
+        isHoveredRef.current = false;
+      }, 3000);
     }
   };
+
+  // Tripled list for infinite continuous loop
+  const continuousDestinations = [
+    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set1-${d.id}` })),
+    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set2-${d.id}` })),
+    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set3-${d.id}` })),
+  ];
 
   return (
     <section id="destinations-section" className="py-16 sm:py-20 bg-[#fdfcf8] relative reveal-on-scroll">
@@ -81,16 +122,24 @@ export default function DestinationsSection() {
             <ChevronRight className="w-5 h-5" />
           </button>
 
-          {/* Scrollable Destination Cards Row */}
+          {/* Smooth Continuous Scrollable Destination Cards Row */}
           <div
             ref={scrollRef}
-            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+            onMouseEnter={() => (isHoveredRef.current = true)}
+            onMouseLeave={() => (isHoveredRef.current = false)}
+            onTouchStart={() => (isHoveredRef.current = true)}
+            onTouchEnd={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2500);
+            }}
+            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0"
           >
-            {DESTINATIONS.map((dest) => {
+            {continuousDestinations.map((dest) => {
               const label = DEST_LABELS[dest.slug] || "Resorts";
               return (
                 <div
-                  key={dest.id}
+                  key={dest.uniqueKey}
                   onClick={() => openEnquiryModal({ destination: dest.name })}
                   className="group relative shrink-0 w-[200px] sm:w-[220px] aspect-3/4 rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
                 >

@@ -132,13 +132,6 @@ export default function TourPackagesSection() {
                           <TourTag category={pkg.category} size="sm" />
                         </div>
 
-                        {/* Duration Pill - Reduced Height */}
-                        <div className="absolute top-2.5 right-2.5 z-10">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 text-white text-[9px] font-medium backdrop-blur-md">
-                            <span>{pkg.duration.split("/")[0].trim()}</span>
-                          </span>
-                        </div>
-
                         {/* Destination Bar */}
                         <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
                           <p className="text-[11px] font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
@@ -167,10 +160,10 @@ export default function TourPackagesSection() {
                             </span>
                           </div>
 
-                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#040d1a] bg-stone-100 px-2.5 py-1 rounded-full hover:bg-stone-200 transition-colors">
-                            <span>Itinerary</span>
-                            <RotateCw className="w-2.5 h-2.5 text-stone-600" />
-                          </span>
+                          <div className="flex items-center gap-1 text-[11px] text-stone-400 font-medium">
+                            <span>{pkg.duration}</span>
+                            <RotateCw className="w-2.5 h-2.5 text-stone-400 ml-1" />
+                          </div>
                         </div>
                       </div>
                     </div>

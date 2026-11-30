@@ -36,20 +36,24 @@ export default function ResortDiscoverySection() {
     const interval = setInterval(() => {
       if (isHoveredRef.current || !scrollRef.current) return;
       const el = scrollRef.current;
+      const firstCard = el.firstElementChild as HTMLElement | null;
+      const step = firstCard ? firstCard.offsetWidth + 20 : 320;
       const maxScroll = el.scrollWidth - el.clientWidth;
+
       if (el.scrollLeft >= maxScroll - 15) {
         el.scrollTo({ left: 0, behavior: "smooth" });
       } else {
-        el.scrollBy({ left: 340, behavior: "smooth" });
+        el.scrollBy({ left: step, behavior: "smooth" });
       }
-    }, 3800);
+    }, 3200);
 
     return () => clearInterval(interval);
   }, []);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
-      const scrollAmount = 340;
+      const firstCard = scrollRef.current.firstElementChild as HTMLElement | null;
+      const scrollAmount = firstCard ? firstCard.offsetWidth + 20 : 320;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -116,7 +120,7 @@ export default function ResortDiscoverySection() {
               isHoveredRef.current = false;
             }, 2000);
           }}
-          className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+          className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
         >
           {resorts.map((resort) => {
             const waUrl = createWhatsAppUrl(
@@ -126,7 +130,7 @@ export default function ResortDiscoverySection() {
             return (
               <article
                 key={resort.id}
-                className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between"
+                className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
               >
                 <div
                   onClick={() => setSelectedResort(resort)}
@@ -146,12 +150,6 @@ export default function ResortDiscoverySection() {
                     {/* Distinct Resort & Villa Tag */}
                     <div className="absolute top-2.5 left-2.5 z-10">
                       <TourTag category={resort.category || "Resort"} size="sm" />
-                    </div>
-
-                    <div className="absolute top-2.5 right-2.5 z-10">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[9px] text-white font-medium">
-                        Verified
-                      </span>
                     </div>
 
                     <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
@@ -181,9 +179,6 @@ export default function ResortDiscoverySection() {
                         {resort.pricePerNight}
                       </p>
                     </div>
-                    <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">
-                      Best Price
-                    </span>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
