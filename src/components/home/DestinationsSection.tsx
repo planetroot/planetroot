@@ -32,7 +32,7 @@ export default function DestinationsSection() {
   };
 
   return (
-    <section id="destinations-section" className="py-16 sm:py-20 bg-[#fdfcf8] relative">
+    <section id="destinations-section" className="py-16 sm:py-20 bg-[#fdfcf8] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">

@@ -55,7 +55,7 @@ export default function TourPackagesSection() {
   const displayPackages = filtered.slice(0, 6);
 
   return (
-    <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a] relative">
+    <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -70,8 +70,8 @@ export default function TourPackagesSection() {
           </p>
         </div>
 
-        {/* Nightingale-Style Filter Pills */}
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-3 mb-10 sm:mb-12 gap-2 no-scrollbar">
+        {/* Nightingale-Style Filter Pills - Compact height */}
+        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-2 mb-8 sm:mb-10 gap-2 no-scrollbar">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.value;
             return (
@@ -82,10 +82,10 @@ export default function TourPackagesSection() {
                   setActiveTab(tab.value);
                   setFlippedCardId(null);
                 }}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-[#040d1a] text-white shadow-md scale-102"
-                    : "bg-white border border-stone-200/90 text-stone-600 hover:text-black hover:border-stone-400"
+                    ? "bg-[#040d1a] text-white shadow-sm"
+                    : "bg-white border border-stone-200 text-stone-600 hover:text-black hover:border-stone-400"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -127,30 +127,29 @@ export default function TourPackagesSection() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
-                        {/* Distinct Category Tag */}
-                        <div className="absolute top-3 left-3 z-10">
+                        {/* Distinct Category Tag - Reduced Height */}
+                        <div className="absolute top-2.5 left-2.5 z-10">
                           <TourTag category={pkg.category} size="sm" />
                         </div>
 
-                        {/* Duration Pill */}
-                        <div className="absolute top-3 right-3 z-10">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 text-white text-[10px] font-medium backdrop-blur-md">
-                            <Clock className="w-3 h-3 text-stone-300" />
+                        {/* Duration Pill - Reduced Height */}
+                        <div className="absolute top-2.5 right-2.5 z-10">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 text-white text-[9px] font-medium backdrop-blur-md">
                             <span>{pkg.duration.split("/")[0].trim()}</span>
                           </span>
                         </div>
 
                         {/* Destination Bar */}
-                        <div className="absolute bottom-3 left-3 right-3 text-white">
-                          <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
-                            <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
+                        <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                          <p className="text-[11px] font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
+                            <MapPin className="w-3 h-3 text-white shrink-0" />
                             <span className="truncate">{pkg.destination}</span>
                           </p>
                         </div>
                       </div>
 
                       {/* Front Body - Minimal and uncluttered */}
-                      <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
                           <h3 className="text-base sm:text-lg font-sans font-semibold text-[#0f172a] leading-snug line-clamp-2">
                             {pkg.title}
@@ -158,19 +157,19 @@ export default function TourPackagesSection() {
                         </div>
 
                         {/* Bottom Strip with Starting Price and Flip Hint */}
-                        <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
+                        <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between">
                           <div>
-                            <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
+                            <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
                               Starting Price
                             </span>
-                            <span className="text-base font-bold text-[#0f172a]">
+                            <span className="text-sm sm:text-base font-bold text-[#0f172a]">
                               {pkg.startingPrice}
                             </span>
                           </div>
 
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#040d1a] bg-stone-100 px-3 py-1.5 rounded-full">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#040d1a] bg-stone-100 px-2.5 py-1 rounded-full hover:bg-stone-200 transition-colors">
                             <span>Itinerary</span>
-                            <RotateCw className="w-3 h-3 text-stone-600" />
+                            <RotateCw className="w-2.5 h-2.5 text-stone-600" />
                           </span>
                         </div>
                       </div>

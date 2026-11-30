@@ -22,7 +22,7 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function HomeEnquirySection() {
   return (
-    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#fcfbf7] relative">
+    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#fcfbf7] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Contacts (5 cols) */}

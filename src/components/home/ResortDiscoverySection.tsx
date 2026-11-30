@@ -14,6 +14,7 @@ export default function ResortDiscoverySection() {
   const [resorts, setResorts] = useState<Resort[]>(RESORTS);
   const [selectedResort, setSelectedResort] = useState<Resort | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
 
   useEffect(() => {
@@ -30,6 +31,22 @@ export default function ResortDiscoverySection() {
       .catch(() => {});
   }, []);
 
+  // Automatic smooth right scroll
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (isHoveredRef.current || !scrollRef.current) return;
+      const el = scrollRef.current;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (el.scrollLeft >= maxScroll - 15) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        el.scrollBy({ left: 340, behavior: "smooth" });
+      }
+    }, 3800);
+
+    return () => clearInterval(interval);
+  }, []);
+
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
       const scrollAmount = 340;
@@ -41,7 +58,7 @@ export default function ResortDiscoverySection() {
   };
 
   return (
-    <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white">
+    <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Left/Right Scroll Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
@@ -88,9 +105,17 @@ export default function ResortDiscoverySection() {
           </div>
         </div>
 
-        {/* Horizontal Right-Scroll Resort Cards (Reduced Height) */}
+        {/* Horizontal Right-Scroll Resort Cards (Auto-scrolls right) */}
         <div
           ref={scrollRef}
+          onMouseEnter={() => (isHoveredRef.current = true)}
+          onMouseLeave={() => (isHoveredRef.current = false)}
+          onTouchStart={() => (isHoveredRef.current = true)}
+          onTouchEnd={() => {
+            setTimeout(() => {
+              isHoveredRef.current = false;
+            }, 2000);
+          }}
           className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
         >
           {resorts.map((resort) => {
@@ -150,7 +175,7 @@ export default function ResortDiscoverySection() {
                   <div className="flex items-center justify-between mb-2.5">
                     <div>
                       <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
-                        Direct Partner Rate
+                        Starting Price
                       </span>
                       <p className="text-xs sm:text-sm font-bold text-[#0f172a]">
                         {resort.pricePerNight}
@@ -240,7 +265,7 @@ export default function ResortDiscoverySection() {
               {/* Pricing & Tagline */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Starting Rate</p>
+                  <p className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Starting Price</p>
                   <p className="text-2xl font-bold text-[#18221d]">{selectedResort.pricePerNight}</p>
                 </div>
 

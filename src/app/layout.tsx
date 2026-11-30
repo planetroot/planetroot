@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
+import ScrollObserver from "@/components/common/ScrollObserver";
 import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 
@@ -74,8 +75,14 @@ export const metadata: Metadata = {
     type: "website",
   },
   icons: {
-    icon: "/images/planet-root-logo.png",
-    apple: "/images/planet-root-logo.png",
+    icon: [
+      { url: "/images/planet-root-logo.png", sizes: "any" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/planet-root-logo.png" },
+    ],
+    shortcut: "/images/planet-root-logo.png",
   },
 };
 
@@ -97,6 +104,7 @@ export default function RootLayout({
           <Footer />
           <FloatingWhatsApp />
           <EnquiryModal />
+          <ScrollObserver />
         </EnquiryModalProvider>
       </body>
     </html>
