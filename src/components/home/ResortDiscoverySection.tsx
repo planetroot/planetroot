@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, X, Check, FileText } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X, Check, FileText } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
@@ -12,8 +12,8 @@ import { createWhatsAppUrl } from "@/config/site";
 
 export default function ResortDiscoverySection() {
   const [resorts, setResorts] = useState<Resort[]>(RESORTS);
-  const [showAll, setShowAll] = useState(false);
   const [selectedResort, setSelectedResort] = useState<Resort | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const { openEnquiryModal } = useEnquiryModal();
 
   useEffect(() => {
@@ -27,23 +27,29 @@ export default function ResortDiscoverySection() {
           setResorts(data);
         }
       })
-      .catch((err) => {
-        // Silently keep default RESORTS if fetch fails
-      });
+      .catch(() => {});
   }, []);
 
-  const displayResorts = showAll ? resorts : resorts.slice(0, 3);
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      const scrollAmount = 340;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
-    <section id="featured-resorts-section" className="py-16 sm:py-24 bg-white">
+    <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 sm:mb-12 gap-4">
+        {/* Section Header with Left/Right Scroll Controls */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
           <div>
             <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1">
               VERIFIED LUXURY STAYS
             </p>
-            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
               Featured <span className="font-semibold text-[#040d1a]">Resorts &amp; Villas</span>
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
@@ -51,21 +57,43 @@ export default function ResortDiscoverySection() {
             </p>
           </div>
 
-          <div>
-            <button
-              type="button"
-              onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#040d1a] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer"
+          <div className="flex items-center gap-2.5 self-start sm:self-auto">
+            {/* Scroll Navigation Arrows */}
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleScroll("left")}
+                className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-stone-700 transition-colors cursor-pointer shadow-xs"
+                aria-label="Scroll left"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll("right")}
+                className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-stone-700 transition-colors cursor-pointer shadow-xs"
+                aria-label="Scroll right"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <Link
+              href="/stays"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#040d1a] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer"
             >
-              <span>{showAll ? "Show Top Stays" : "View All Resorts"}</span>
+              <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </Link>
           </div>
         </div>
 
-        {/* Featured Resort Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {displayResorts.map((resort) => {
+        {/* Horizontal Right-Scroll Resort Cards (Reduced Height) */}
+        <div
+          ref={scrollRef}
+          className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
+        >
+          {resorts.map((resort) => {
             const waUrl = createWhatsAppUrl(
               `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
             );
@@ -73,62 +101,62 @@ export default function ResortDiscoverySection() {
             return (
               <article
                 key={resort.id}
-                className="group bg-white border border-stone-200/90 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between"
               >
                 <div
                   onClick={() => setSelectedResort(resort)}
                   className="block cursor-pointer"
                 >
-                  {/* Resort Photograph */}
-                  <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
+                  {/* Resort Photograph (Compact Height) */}
+                  <div className="relative h-[165px] sm:h-[180px] w-full overflow-hidden bg-slate-900">
                     <Image
                       src={resort.heroImage}
                       alt={resort.name}
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes="320px"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
 
                     {/* Distinct Resort & Villa Tag */}
-                    <div className="absolute top-3 left-3 z-10">
+                    <div className="absolute top-2.5 left-2.5 z-10">
                       <TourTag category={resort.category || "Resort"} size="sm" />
                     </div>
 
-                    <div className="absolute top-3 right-3 z-10">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] text-white font-medium">
+                    <div className="absolute top-2.5 right-2.5 z-10">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[9px] text-white font-medium">
                         Verified
                       </span>
                     </div>
 
-                    <div className="absolute bottom-3 left-3 right-3 text-white">
-                      <p className="text-xs font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
-                        <MapPin className="w-3.5 h-3.5 text-white shrink-0" />
-                        <span className="truncate">{resort.destination}</span>
+                    <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
+                      <p className="text-[11px] font-medium flex items-center gap-1 drop-shadow-md text-stone-200 truncate">
+                        <MapPin className="w-3 h-3 text-white shrink-0" />
+                        <span>{resort.destination}</span>
                       </p>
                     </div>
                   </div>
 
                   {/* Minimal Title Bar */}
-                  <div className="p-5 sm:p-6 pb-2">
-                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1">
+                  <div className="p-4 pb-1">
+                    <h3 className="text-sm sm:text-base font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1">
                       {resort.name}
                     </h3>
                   </div>
                 </div>
 
-                {/* Bottom Price & Dual Actions */}
-                <div className="p-5 sm:p-6 pt-3 border-t border-stone-100 mt-2">
-                  <div className="flex items-center justify-between mb-3">
+                {/* Bottom Price & Dual Actions (Compact) */}
+                <div className="p-4 pt-2.5 border-t border-stone-100 mt-2">
+                  <div className="flex items-center justify-between mb-2.5">
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
+                      <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
                         Direct Partner Rate
                       </span>
-                      <p className="text-sm sm:text-base font-bold text-[#0f172a]">
+                      <p className="text-xs sm:text-sm font-bold text-[#0f172a]">
                         {resort.pricePerNight}
                       </p>
                     </div>
-                    <span className="text-[11px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">
+                    <span className="text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">
                       Best Price
                     </span>
                   </div>
@@ -137,7 +165,7 @@ export default function ResortDiscoverySection() {
                     <button
                       type="button"
                       onClick={() => setSelectedResort(resort)}
-                      className="w-full inline-flex items-center justify-center gap-1 px-3 py-2.5 rounded-xl border border-stone-300 hover:border-black text-stone-800 hover:text-black text-xs font-semibold tracking-wide transition-all cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg border border-stone-300 hover:border-black text-stone-800 hover:text-black text-[11px] font-semibold tracking-wide transition-all cursor-pointer"
                     >
                       <span>Quick View</span>
                     </button>
@@ -146,7 +174,7 @@ export default function ResortDiscoverySection() {
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#040d1a] hover:bg-black text-white text-xs font-semibold tracking-wide transition-all shadow-sm cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-[#040d1a] hover:bg-black text-white text-[11px] font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                       <span>WhatsApp</span>

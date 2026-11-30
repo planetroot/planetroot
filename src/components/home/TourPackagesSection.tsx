@@ -117,7 +117,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
                       {/* Photo Header */}
-                      <div className="relative h-[240px] sm:h-[250px] w-full overflow-hidden bg-slate-900 shrink-0">
+                      <div className="relative h-[200px] sm:h-[210px] w-full overflow-hidden bg-slate-900 shrink-0">
                         <Image
                           src={pkg.heroImage}
                           alt={pkg.title}

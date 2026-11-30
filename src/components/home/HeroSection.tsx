@@ -1,19 +1,8 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
-import {
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Sparkles,
-  MapPin,
-  Clock,
-  Globe,
-  Building2,
-  Heart,
-  Compass,
-} from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
@@ -78,14 +67,6 @@ const FEATURED_CARDS = [
   },
 ];
 
-const CATEGORY_TABS = [
-  { label: "All Experiences", target: "packages-section" },
-  { label: "Resorts & Villas", target: "featured-resorts-section" },
-  { label: "Domestic Tours", target: "packages-section" },
-  { label: "International Tours", target: "packages-section" },
-  { label: "Honeymoon Specials", target: "packages-section" },
-];
-
 export default function HeroSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
   const { openEnquiryModal } = useEnquiryModal();
@@ -134,33 +115,30 @@ export default function HeroSection() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Hero Header */}
-        <div className="text-center max-w-4xl mx-auto pt-8 sm:pt-14 pb-8 sm:pb-12">
+        <div className="text-center max-w-4xl mx-auto pt-8 sm:pt-14 pb-6 sm:pb-10">
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-200 mb-6 backdrop-blur-md">
+          <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-300 mb-6 backdrop-blur-md">
             <span>PLANET ROOT TRAVELS</span>
           </div>
 
-          {/* Headline inspired by Nightingale Holidays */}
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-light tracking-tight text-white leading-[1.12] mb-5">
-            Journey Beyond <br />
-            <span className="font-semibold text-transparent bg-clip-text bg-gradient-to-r from-white via-stone-100 to-stone-300">
-              Every Destination
-            </span>
+          {/* Minimal Luxury Headline */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-sans font-light tracking-tight text-white leading-[1.08] mb-4">
+            Beyond <span className="font-semibold text-white">borders.</span>
           </h1>
 
           {/* Subtitle */}
           <p className="text-sm sm:text-base md:text-lg text-stone-300 font-light max-w-2xl mx-auto leading-relaxed mb-8">
-            Personally verified luxury resorts, private pool villas, and bespoke domestic &amp; international holiday packages with direct WhatsApp coordination.
+            Personally verified luxury resorts, private pool villas, and bespoke holiday packages with direct WhatsApp coordination.
           </p>
 
-          {/* Action Buttons: White Solid + Transparent Glass */}
+          {/* Action Buttons: Solid White + Glass */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-7">
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-white hover:bg-stone-200 text-black font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 shadow-xl hover:scale-105 cursor-pointer"
             >
-              <span>Explore Packages &amp; Stays</span>
+              <span>Explore Stays &amp; Packages</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -175,62 +153,57 @@ export default function HeroSection() {
             </a>
           </div>
 
-          {/* Quick Service Buttons (International Packages, Domestic Trips, Resort Booking, Honeymoon Specials, Custom Plans) */}
+          {/* Clean Minimal Service Buttons - Icon-free & refined */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl mx-auto">
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-sky-300"
             >
-              <Globe className="w-3.5 h-3.5 text-sky-400" />
-              <span>International Packages</span>
+              International Packages
             </button>
 
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-emerald-300"
             >
-              <Compass className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Domestic Trips</span>
+              Domestic Trips
             </button>
 
             <button
               type="button"
               onClick={() => scrollTo("featured-resorts-section")}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-amber-300"
             >
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Resort Booking</span>
+              Resort Booking
             </button>
 
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-rose-300"
             >
-              <Heart className="w-3.5 h-3.5 text-rose-400" />
-              <span>Honeymoon Specials</span>
+              Honeymoon Specials
             </button>
 
             <button
               type="button"
               onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 border border-white/20 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-white/40"
             >
-              <Sparkles className="w-3.5 h-3.5 text-stone-300" />
-              <span>Custom Plans</span>
+              Custom Plans
             </button>
           </div>
         </div>
 
         {/* ========================================================= */}
-        {/* FLOATING SHOWCASE CARDS (Nightingale Holidays Signature) */}
+        {/* FLOATING SHOWCASE CARDS (Compact, Minimal & Right-Scroll) */}
         {/* ========================================================= */}
-        <div className="mt-4 sm:mt-8 pt-4">
-          <div className="flex items-center justify-between mb-4 px-1">
+        <div className="mt-4 sm:mt-6 pt-3">
+          <div className="flex items-center justify-between mb-3 px-1">
             <div>
-              <p className="text-[11px] font-semibold tracking-widest uppercase text-stone-400">
+              <p className="text-[10px] sm:text-[11px] font-semibold tracking-widest uppercase text-stone-400">
                 FEATURED HIGHLIGHTS
               </p>
               <p className="text-xs text-stone-300 font-light">
@@ -239,31 +212,31 @@ export default function HeroSection() {
             </div>
 
             {/* Scroll Navigation Arrows */}
-            <div className="hidden sm:flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => handleScroll("left")}
-                className="w-8 h-8 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
                 aria-label="Previous card"
               >
-                <ChevronLeft className="w-4 h-4" />
+                <ChevronLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               <button
                 type="button"
                 onClick={() => handleScroll("right")}
-                className="w-8 h-8 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/20 bg-white/5 hover:bg-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
                 aria-label="Next card"
               >
-                <ChevronRight className="w-4 h-4" />
+                <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
           </div>
 
-          {/* Cards Carousel Track */}
+          {/* Cards Carousel Track - Reduced height & sleek layout */}
           <div
             ref={scrollTrackRef}
             onScroll={onTrackScroll}
-            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar snap-x snap-mandatory"
+            className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory scroll-smooth"
           >
             {FEATURED_CARDS.map((card) => (
               <div
@@ -275,36 +248,36 @@ export default function HeroSection() {
                     scrollTo("packages-section");
                   }
                 }}
-                className="group relative flex-none w-[260px] sm:w-[280px] lg:w-[290px] rounded-2xl overflow-hidden bg-[#071324]/90 border border-white/15 shadow-xl hover:border-white/40 transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between"
+                className="group relative flex-none w-[240px] sm:w-[260px] lg:w-[270px] rounded-xl sm:rounded-2xl overflow-hidden bg-[#071324]/90 border border-white/15 shadow-xl hover:border-white/40 transition-all duration-300 cursor-pointer snap-start flex flex-col justify-between"
               >
-                {/* Image Aspect Box */}
-                <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
+                {/* Compact Image Box */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-900">
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
-                    sizes="300px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                    sizes="270px"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#071324] via-[#071324]/30 to-transparent" />
 
                   {/* Distinct Tour / Resort Tag */}
-                  <div className="absolute top-3 left-3 z-10">
+                  <div className="absolute top-2.5 left-2.5 z-10">
                     <TourTag category={card.category} size="sm" />
                   </div>
 
-                  {/* Duration or Price Badge */}
-                  <div className="absolute top-3 right-3 z-10">
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[10px] text-white font-medium">
+                  {/* Duration Badge */}
+                  <div className="absolute top-2.5 right-2.5 z-10">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md text-[9px] text-white font-medium">
                       {card.duration}
                     </span>
                   </div>
                 </div>
 
-                {/* Content Box */}
-                <div className="p-4 flex-1 flex flex-col justify-between">
+                {/* Content Box - Reduced Height */}
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-sm sm:text-base font-semibold text-white group-hover:text-amber-200 transition-colors line-clamp-1">
+                    <h3 className="text-sm font-semibold text-white group-hover:text-amber-200 transition-colors line-clamp-1">
                       {card.title}
                     </h3>
 
@@ -312,17 +285,13 @@ export default function HeroSection() {
                       <MapPin className="w-3 h-3 text-stone-400 shrink-0" />
                       <span className="truncate">{card.destination}</span>
                     </p>
-
-                    <p className="mt-2 text-[11px] text-stone-300 font-light line-clamp-2 leading-relaxed">
-                      {card.subtitle}
-                    </p>
                   </div>
 
                   {/* Starting Price and Quick Action */}
-                  <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
+                  <div className="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between">
                     <div>
                       <span className="text-[9px] uppercase tracking-wider text-stone-400 block font-medium">
-                        {card.category === "Resort" ? "Starting Rate" : "Package From"}
+                        {card.category === "Resort" ? "Starting Rate" : "From"}
                       </span>
                       <span className="text-xs sm:text-sm font-semibold text-white">
                         {card.price}
@@ -345,25 +314,9 @@ export default function HeroSection() {
               <span
                 key={i}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeCardIndex === i ? "w-6 bg-white" : "w-1.5 bg-white/30"
+                  activeCardIndex === i ? "w-5 bg-white" : "w-1.5 bg-white/30"
                 }`}
               />
-            ))}
-          </div>
-        </div>
-
-        {/* Quick Category Navigation Strip */}
-        <div className="mt-8 pt-4 border-t border-white/10">
-          <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 no-scrollbar">
-            {CATEGORY_TABS.map((tab) => (
-              <button
-                key={tab.label}
-                type="button"
-                onClick={() => scrollTo(tab.target)}
-                className="px-4 py-2 rounded-full text-xs font-medium tracking-wide bg-white/5 hover:bg-white/15 text-stone-300 hover:text-white border border-white/10 transition-colors whitespace-nowrap cursor-pointer"
-              >
-                {tab.label}
-              </button>
             ))}
           </div>
         </div>
