@@ -117,7 +117,7 @@ export default function HeroSection() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full bg-[#040d1a] text-white overflow-hidden pt-24 sm:pt-28 pb-14"
+      className="relative w-full bg-[#040d1a] text-white overflow-hidden min-h-[100svh] sm:min-h-0 flex flex-col justify-between pt-22 sm:pt-28 pb-8 sm:pb-14"
     >
       {/* Background Media Layer with Cinematic Pan */}
       <div className="absolute inset-0 z-0 bg-[#040d1a] overflow-hidden">
@@ -146,31 +146,26 @@ export default function HeroSection() {
         />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-1 flex flex-col justify-between">
         {/* Main Hero Header with 3D Depth Perspective */}
         <div
-          className="text-center max-w-4xl mx-auto pt-8 sm:pt-14 pb-6 sm:pb-10 transition-transform duration-300 ease-out"
+          className="text-center max-w-4xl mx-auto pt-6 sm:pt-14 pb-6 sm:pb-10 transition-transform duration-300 ease-out my-auto"
           style={{
             transform: `perspective(1000px) rotateY(${mouseOffset.x * 5}deg) rotateX(${-mouseOffset.y * 5}deg) translateZ(12px)`,
           }}
         >
-          {/* Eyebrow */}
-          <div className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-300 mb-6 backdrop-blur-md">
-            <span>PLANET ROOT TRAVELS</span>
-          </div>
-
           {/* Minimal Luxury Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-sans font-light tracking-tight text-white leading-[1.08] mb-4">
             Beyond <span className="font-semibold text-white">borders.</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base md:text-lg text-stone-300 font-light max-w-2xl mx-auto leading-relaxed mb-8">
-            Personally verified luxury resorts, private pool villas, and bespoke holiday packages with direct WhatsApp coordination.
+          <p className="text-sm sm:text-base md:text-lg text-stone-300 font-light max-w-2xl mx-auto leading-relaxed mb-7 sm:mb-8">
+            Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
           </p>
 
           {/* Action Buttons: Solid White + Glass */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-7">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-6 sm:mb-7">
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
@@ -191,12 +186,12 @@ export default function HeroSection() {
             </a>
           </div>
 
-          {/* Clean Minimal Service Buttons - Icon-free & refined */}
+          {/* Clean Minimal Service Buttons - Unified Transparent White */}
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl mx-auto">
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 border border-sky-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-sky-300"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer"
             >
               International Packages
             </button>
@@ -204,7 +199,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 border border-emerald-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-emerald-300"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer"
             >
               Domestic Trips
             </button>
@@ -212,7 +207,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => scrollTo("featured-resorts-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-amber-300"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer"
             >
               Resort Booking
             </button>
@@ -220,7 +215,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/25 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-rose-300"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer"
             >
               Honeymoon Specials
             </button>
@@ -228,9 +223,9 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 border border-white/20 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer hover:border-white/40"
+              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white/90 hover:text-white border border-white/20 hover:border-white/40 text-[11px] sm:text-xs font-medium tracking-wide transition-all backdrop-blur-md cursor-pointer"
             >
-              Custom Plans
+              Custom Plan
             </button>
           </div>
         </div>
