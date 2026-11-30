@@ -39,8 +39,12 @@ export default function DestinationsSection() {
 
         // When scrolled past one full set of items, wrap seamlessly without jump
         const singleSetWidth = el.scrollWidth / 3;
-        if (singleSetWidth > 0 && el.scrollLeft >= singleSetWidth * 2) {
-          el.scrollLeft -= singleSetWidth;
+        if (singleSetWidth > 0) {
+          if (el.scrollLeft >= singleSetWidth * 2) {
+            el.scrollLeft -= singleSetWidth;
+          } else if (el.scrollLeft <= 5) {
+            el.scrollLeft += singleSetWidth;
+          }
         }
       }
 
@@ -101,7 +105,7 @@ export default function DestinationsSection() {
         </div>
 
         {/* Carousel Container with Left/Right Arrow Buttons */}
-        <div className="relative group/carousel">
+        <div className="relative group/carousel overflow-hidden">
           {/* Left Arrow Button */}
           <button
             type="button"
@@ -133,7 +137,12 @@ export default function DestinationsSection() {
                 isHoveredRef.current = false;
               }, 2500);
             }}
-            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0"
+            onTouchCancel={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2000);
+            }}
+            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x overscroll-x-contain"
           >
             {continuousDestinations.map((dest) => {
               const label = DEST_LABELS[dest.slug] || "Resorts";

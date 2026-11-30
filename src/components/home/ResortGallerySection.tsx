@@ -1,12 +1,62 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
+import { X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { GALLERY_ITEMS } from "@/data/gallery";
 
 export default function ResortGallerySection() {
   const [selectedItemIndex, setSelectedItemIndex] = useState<number | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isHoveredRef = useRef(false);
+
+  // Seamless continuous infinite right scroll animation
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    let animId: number;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const delta = now - lastTime;
+      lastTime = now;
+
+      if (!isHoveredRef.current && el) {
+        // ~42px per second smooth continuous glide
+        el.scrollLeft += delta * 0.042;
+
+        const singleSetWidth = el.scrollWidth / 3;
+        if (singleSetWidth > 0) {
+          if (el.scrollLeft >= singleSetWidth * 2) {
+            el.scrollLeft -= singleSetWidth;
+          } else if (el.scrollLeft <= 5) {
+            el.scrollLeft += singleSetWidth;
+          }
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
+  const handleScroll = (direction: "left" | "right") => {
+    if (scrollRef.current) {
+      isHoveredRef.current = true;
+      const scrollAmount = 350;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
+      setTimeout(() => {
+        isHoveredRef.current = false;
+      }, 3000);
+    }
+  };
 
   // Keyboard navigation for Lightbox
   useEffect(() => {
@@ -33,11 +83,18 @@ export default function ResortGallerySection() {
   const activeItem =
     selectedItemIndex !== null ? GALLERY_ITEMS[selectedItemIndex] : null;
 
+  // Tripled list for infinite continuous loop
+  const continuousGallery = [
+    ...GALLERY_ITEMS.map((item, idx) => ({ ...item, uniqueKey: `g1-${item.id}-${idx}`, originalIndex: idx })),
+    ...GALLERY_ITEMS.map((item, idx) => ({ ...item, uniqueKey: `g2-${item.id}-${idx}`, originalIndex: idx })),
+    ...GALLERY_ITEMS.map((item, idx) => ({ ...item, uniqueKey: `g3-${item.id}-${idx}`, originalIndex: idx })),
+  ];
+
   return (
-    <section id="resort-gallery-section" className="py-20 sm:py-28 bg-[#fdfcf8]">
+    <section id="resort-gallery-section" className="py-20 sm:py-28 bg-[#fdfcf8] overflow-hidden reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1.5">
             VISUAL GALLERY
           </p>
@@ -49,23 +106,74 @@ export default function ResortGallerySection() {
           </p>
         </div>
 
-        {/* Pure Photography Grid (No filters, No text detailing) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {GALLERY_ITEMS.map((item, index) => (
-            <div
-              key={item.id}
-              onClick={() => setSelectedItemIndex(index)}
-              className="group relative aspect-16/11 overflow-hidden rounded-2xl bg-[#e8e0d2] cursor-pointer border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-500"
-            >
-              <Image
-                src={item.image}
-                alt="Planet Root Resort & Villa Gallery photograph"
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-            </div>
-          ))}
+        {/* Carousel Container with Left/Right Arrow Buttons */}
+        <div className="relative group/carousel overflow-hidden">
+          {/* Left Arrow Button */}
+          <button
+            type="button"
+            onClick={() => handleScroll("left")}
+            aria-label="Scroll left"
+            className="hidden sm:flex absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          {/* Right Arrow Button */}
+          <button
+            type="button"
+            onClick={() => handleScroll("right")}
+            aria-label="Scroll right"
+            className="hidden sm:flex absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
+          {/* Smooth Continuous Scrollable Gallery Row */}
+          <div
+            ref={scrollRef}
+            onMouseEnter={() => (isHoveredRef.current = true)}
+            onMouseLeave={() => (isHoveredRef.current = false)}
+            onTouchStart={() => (isHoveredRef.current = true)}
+            onTouchEnd={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2500);
+            }}
+            onTouchCancel={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2000);
+            }}
+            className="flex items-center gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x overscroll-x-contain"
+          >
+            {continuousGallery.map((item) => (
+              <div
+                key={item.uniqueKey}
+                onClick={() => setSelectedItemIndex(item.originalIndex)}
+                className="group relative shrink-0 w-[270px] sm:w-[340px] aspect-16/11 overflow-hidden rounded-2xl bg-[#e8e0d2] cursor-pointer border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-500"
+              >
+                <Image
+                  src={item.image}
+                  alt="Planet Root Resort & Villa Gallery photograph"
+                  fill
+                  sizes="(max-width: 640px) 280px, 350px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* View All Button at the bottom of the section */}
+        <div className="mt-10 sm:mt-12 flex justify-center">
+          <Link
+            href="/stays"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-stone-300 hover:border-black bg-white hover:bg-[#040d1a] text-stone-800 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
+          >
+            <span>View All Photos</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </div>
 

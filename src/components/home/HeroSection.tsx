@@ -73,14 +73,6 @@ export default function HeroSection() {
             transform: `perspective(1000px) rotateY(${mouseOffset.x * 4}deg) rotateX(${-mouseOffset.y * 4}deg) translateZ(10px)`,
           }}
         >
-          {/* Subtle Luxury Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-4 sm:mb-6 shadow-xs">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-            <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.22em] uppercase text-stone-200">
-              Bespoke Journeys &amp; Private Stays
-            </span>
-          </div>
-
           {/* Minimal Luxury Headline */}
           <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-sans font-light tracking-tight text-white leading-[1.08] mb-4 sm:mb-6">
             Beyond{" "}

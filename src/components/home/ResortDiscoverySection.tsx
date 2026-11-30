@@ -31,35 +31,60 @@ export default function ResortDiscoverySection() {
       .catch(() => {});
   }, []);
 
-  // Automatic smooth right scroll
+  // Seamless continuous infinite right scroll animation
   useEffect(() => {
-    const interval = setInterval(() => {
-      if (isHoveredRef.current || !scrollRef.current) return;
-      const el = scrollRef.current;
-      const firstCard = el.firstElementChild as HTMLElement | null;
-      const step = firstCard ? firstCard.offsetWidth + 20 : 320;
-      const maxScroll = el.scrollWidth - el.clientWidth;
+    const el = scrollRef.current;
+    if (!el) return;
 
-      if (el.scrollLeft >= maxScroll - 15) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        el.scrollBy({ left: step, behavior: "smooth" });
+    let animId: number;
+    let lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const delta = now - lastTime;
+      lastTime = now;
+
+      if (!isHoveredRef.current && el) {
+        // ~38px per second smooth continuous glide
+        el.scrollLeft += delta * 0.038;
+
+        const singleSetWidth = el.scrollWidth / 3;
+        if (singleSetWidth > 0) {
+          if (el.scrollLeft >= singleSetWidth * 2) {
+            el.scrollLeft -= singleSetWidth;
+          } else if (el.scrollLeft <= 5) {
+            el.scrollLeft += singleSetWidth;
+          }
+        }
       }
-    }, 3200);
 
-    return () => clearInterval(interval);
-  }, []);
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, [resorts]);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
+      isHoveredRef.current = true;
       const firstCard = scrollRef.current.firstElementChild as HTMLElement | null;
       const scrollAmount = firstCard ? firstCard.offsetWidth + 20 : 320;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
       });
+      setTimeout(() => {
+        isHoveredRef.current = false;
+      }, 3000);
     }
   };
+
+  // Tripled list for infinite continuous loop
+  const continuousResorts = [
+    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s1-${r.id}-${i}` })),
+    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s2-${r.id}-${i}` })),
+    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s3-${r.id}-${i}` })),
+  ];
 
   return (
     <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white reveal-on-scroll">
@@ -109,29 +134,35 @@ export default function ResortDiscoverySection() {
           </div>
         </div>
 
-        {/* Horizontal Right-Scroll Resort Cards (Auto-scrolls right) */}
-        <div
-          ref={scrollRef}
-          onMouseEnter={() => (isHoveredRef.current = true)}
-          onMouseLeave={() => (isHoveredRef.current = false)}
-          onTouchStart={() => (isHoveredRef.current = true)}
-          onTouchEnd={() => {
-            setTimeout(() => {
-              isHoveredRef.current = false;
-            }, 2000);
-          }}
-          className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
-          {resorts.map((resort) => {
-            const waUrl = createWhatsAppUrl(
-              `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
-            );
+        {/* Horizontal Right-Scroll Resort Cards (Continuous Smooth Auto-Scroll) */}
+        <div className="relative group/carousel overflow-hidden">
+          <div
+            ref={scrollRef}
+            onMouseEnter={() => (isHoveredRef.current = true)}
+            onMouseLeave={() => (isHoveredRef.current = false)}
+            onTouchStart={() => (isHoveredRef.current = true)}
+            onTouchEnd={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2500);
+            }}
+            onTouchCancel={() => {
+              setTimeout(() => {
+                isHoveredRef.current = false;
+              }, 2000);
+            }}
+            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x overscroll-x-contain"
+          >
+            {continuousResorts.map((resort) => {
+              const waUrl = createWhatsAppUrl(
+                `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
+              );
 
-            return (
-              <article
-                key={resort.id}
-                className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
-              >
+              return (
+                <article
+                  key={resort.uniqueCardKey}
+                  className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                >
                 <div
                   onClick={() => setSelectedResort(resort)}
                   className="block cursor-pointer"
@@ -204,6 +235,7 @@ export default function ResortDiscoverySection() {
               </article>
             );
           })}
+          </div>
         </div>
       </div>
 

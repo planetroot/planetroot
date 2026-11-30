@@ -97,10 +97,10 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${playfair.variable} ${outfit.variable} ${cormorant.variable} font-sans-luxury scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#040d1a] text-[#18221d] selection:bg-white selection:text-black antialiased">
+      <body className="min-h-screen flex flex-col bg-[#040d1a] text-[#18221d] selection:bg-white selection:text-black antialiased w-full max-w-full overflow-x-clip">
         <EnquiryModalProvider>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>
           <Footer />
           <FloatingWhatsApp />
           <EnquiryModal />
