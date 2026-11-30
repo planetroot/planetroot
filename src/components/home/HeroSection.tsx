@@ -100,9 +100,9 @@ export default function HeroSection() {
   return (
     <section id="home" className="relative w-full bg-[#040d1a] text-white overflow-hidden pt-24 sm:pt-28 pb-14">
       {/* Background Media Layer */}
-      <div className="absolute inset-0 z-0">
+      <div className="absolute inset-0 z-0 bg-[#040d1a]">
         <Image
-          src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=2560&q=85"
+          src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=80"
           alt="Kerala luxury backwaters and holiday escapes by Planet Root Travels"
           fill
           priority
@@ -110,7 +110,7 @@ export default function HeroSection() {
           className="object-cover object-center filter brightness-[0.45] scale-105 transition-transform duration-1000 ease-out"
         />
         {/* Nightingale deep navy overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/80 via-[#040d1a]/60 to-[#040d1a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/85 via-[#040d1a]/65 to-[#040d1a]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -236,7 +236,7 @@ export default function HeroSection() {
           <div
             ref={scrollTrackRef}
             onScroll={onTrackScroll}
-            className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory scroll-smooth"
+            className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto pb-3 no-scrollbar snap-x snap-mandatory scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {FEATURED_CARDS.map((card) => (
               <div

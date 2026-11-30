@@ -32,14 +32,14 @@
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: var(--color-ivory);
+    background-color: #040d1a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: #040d1a;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: hidden;
@@ -129,6 +129,7 @@
 .flip-card-lux {
   background-color: transparent;
   perspective: 1500px;
+  -webkit-perspective: 1500px;
 }
 
 .flip-card-lux-inner {
@@ -138,6 +139,7 @@
   text-align: left;
   transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 @media (hover: hover) {
@@ -162,10 +164,13 @@
   backface-visibility: hidden;
   border-radius: 1.25rem;
   overflow: hidden;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
 }
 
 .flip-card-lux-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translate3d(0, 0, 0);
+  -webkit-transform: rotateY(180deg) translate3d(0, 0, 0);
   background: #071324;
 }
 

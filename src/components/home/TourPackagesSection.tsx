@@ -107,7 +107,7 @@ export default function TourPackagesSection() {
                 <div
                   key={pkg.id}
                   onClick={() => toggleFlip(pkg.id)}
-                  className={`flip-card-lux w-full h-[460px] sm:h-[480px] cursor-pointer ${
+                  className={`flip-card-lux w-full h-[360px] sm:h-[390px] cursor-pointer ${
                     isFlipped ? "flipped" : ""
                   }`}
                 >
@@ -117,7 +117,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
                       {/* Photo Header */}
-                      <div className="relative h-[200px] sm:h-[210px] w-full overflow-hidden bg-slate-900 shrink-0">
+                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-slate-900 shrink-0">
                         <Image
                           src={pkg.heroImage}
                           alt={pkg.title}
@@ -200,7 +200,7 @@ export default function TourPackagesSection() {
                         {/* Scrollable Day-by-Day Itinerary */}
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="nightingale-scroll max-h-[220px] sm:max-h-[240px] overflow-y-auto space-y-2.5 pr-1.5"
+                          className="nightingale-scroll max-h-[160px] sm:max-h-[185px] overflow-y-auto space-y-2 pr-1"
                         >
                           {pkg.dayByDay && pkg.dayByDay.length > 0 ? (
                             pkg.dayByDay.map((day) => (

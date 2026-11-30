@@ -66,7 +66,7 @@ export default function DestinationsSection() {
             type="button"
             onClick={() => handleScroll("left")}
             aria-label="Scroll left"
-            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 flex items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
+            className="hidden sm:flex absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -76,7 +76,7 @@ export default function DestinationsSection() {
             type="button"
             onClick={() => handleScroll("right")}
             aria-label="Scroll right"
-            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 flex items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
+            className="hidden sm:flex absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -84,7 +84,7 @@ export default function DestinationsSection() {
           {/* Scrollable Destination Cards Row */}
           <div
             ref={scrollRef}
-            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth"
+            className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar scroll-smooth -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {DESTINATIONS.map((dest) => {
               const label = DEST_LABELS[dest.slug] || "Resorts";

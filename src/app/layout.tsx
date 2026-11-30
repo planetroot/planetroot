@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Outfit, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -6,6 +6,14 @@ import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
+
+export const viewport: Viewport = {
+  themeColor: "#040d1a",
+  colorScheme: "dark light",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -82,7 +90,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${playfair.variable} ${outfit.variable} ${cormorant.variable} font-sans-luxury scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#fcfbf7] text-[#18221d] selection:bg-[#0a291e] selection:text-[#fcfbf7]">
+      <body className="min-h-screen flex flex-col bg-[#040d1a] text-[#18221d] selection:bg-white selection:text-black antialiased">
         <EnquiryModalProvider>
           <Navbar />
           <main className="flex-1">{children}</main>
