@@ -2,7 +2,18 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import { ArrowRight, ChevronLeft, ChevronRight, Sparkles, MapPin, Clock } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+  MapPin,
+  Clock,
+  Globe,
+  Building2,
+  Heart,
+  Compass,
+} from "lucide-react";
 import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
@@ -143,7 +154,7 @@ export default function HeroSection() {
           </p>
 
           {/* Action Buttons: White Solid + Transparent Glass */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-7">
             <button
               type="button"
               onClick={() => scrollTo("packages-section")}
@@ -162,6 +173,54 @@ export default function HeroSection() {
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>For Enquiry</span>
             </a>
+          </div>
+
+          {/* Quick Service Buttons (International Packages, Domestic Trips, Resort Booking, Honeymoon Specials, Custom Plans) */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-3xl mx-auto">
+            <button
+              type="button"
+              onClick={() => scrollTo("packages-section")}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+            >
+              <Globe className="w-3.5 h-3.5 text-sky-400" />
+              <span>International Packages</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("packages-section")}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+            >
+              <Compass className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Domestic Trips</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("featured-resorts-section")}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+            >
+              <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              <span>Resort Booking</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("packages-section")}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+            >
+              <Heart className="w-3.5 h-3.5 text-rose-400" />
+              <span>Honeymoon Specials</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-stone-200 border border-white/20 text-[11px] sm:text-xs font-semibold tracking-wide transition-all backdrop-blur-md cursor-pointer hover:scale-105 shadow-xs"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-stone-300" />
+              <span>Custom Plans</span>
+            </button>
           </div>
         </div>
 

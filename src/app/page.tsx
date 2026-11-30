@@ -4,7 +4,6 @@ import DestinationsSection from "@/components/home/DestinationsSection";
 import ResortDiscoverySection from "@/components/home/ResortDiscoverySection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import TourPackagesSection from "@/components/home/TourPackagesSection";
-import ReviewsBentoSection from "@/components/home/ReviewsBentoSection";
 import GetawayCtaSection from "@/components/home/GetawayCtaSection";
 import ResortGallerySection from "@/components/home/ResortGallerySection";
 import AboutSection from "@/components/home/AboutSection";
@@ -31,19 +30,16 @@ export default function HomePage() {
       {/* 5. Why Choose Planet Root Benefits (#why-choose-section) */}
       <WhyChooseSection />
 
-      {/* 6. Customer Reviews Bento Section (#reviews-section) */}
-      <ReviewsBentoSection />
-
-      {/* 7. Let's Plan Your Next Escape Stats & WhatsApp CTA */}
+      {/* 6. Let's Plan Your Next Escape Stats & WhatsApp CTA */}
       <GetawayCtaSection />
 
-      {/* 8. Resort, Villa & Tour Gallery (#resort-gallery-section) */}
+      {/* 7. Resort, Villa & Tour Gallery (#resort-gallery-section) */}
       <ResortGallerySection />
 
-      {/* 9. About Planet Root Travels (#about-section) */}
+      {/* 8. About Planet Root Travels (#about-section) */}
       <AboutSection />
 
-      {/* 10. Main WhatsApp Enquiry Form & Official Directory (#enquiry-section) */}
+      {/* 9. Main WhatsApp Enquiry Form & Official Directory (#enquiry-section) */}
       <HomeEnquirySection />
     </>
   );

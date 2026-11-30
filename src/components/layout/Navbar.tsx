@@ -8,13 +8,10 @@ import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, SITE_CONFIG } from "@/conf
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home", targetId: "home" },
-  { label: "Resorts & Villas", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
-  { label: "Tour Packages", href: "#packages-section", targetId: "packages-section" },
+  { label: "Resorts", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
+  { label: "Packages", href: "#packages-section", targetId: "packages-section" },
   { label: "Destinations", href: "#destinations-section", targetId: "destinations-section" },
-  { label: "Reviews", href: "#reviews-section", targetId: "reviews-section" },
-  { label: "Why Us", href: "#why-choose-section", targetId: "why-choose-section" },
-  { label: "Gallery", href: "#resort-gallery-section", targetId: "resort-gallery-section" },
+  { label: "About", href: "#about-section", targetId: "about-section" },
   { label: "Contact", href: "#enquiry-section", targetId: "enquiry-section" },
 ];
 

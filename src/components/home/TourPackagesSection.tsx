@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, RotateCw, CheckCircle2 } from "lucide-react";
+import { ArrowRight, MapPin, Clock, RotateCw } from "lucide-react";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
@@ -149,26 +149,12 @@ export default function TourPackagesSection() {
                         </div>
                       </div>
 
-                      {/* Front Body */}
+                      {/* Front Body - Minimal and uncluttered */}
                       <div className="p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#0f172a] leading-snug line-clamp-1 mb-1.5">
+                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#0f172a] leading-snug line-clamp-2">
                             {pkg.title}
                           </h3>
-
-                          <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-2 mb-3">
-                            {pkg.overview}
-                          </p>
-
-                          {/* Quick Highlights */}
-                          <div className="space-y-1 pt-1">
-                            {pkg.highlights.slice(0, 2).map((h, i) => (
-                              <div key={i} className="flex items-center gap-2 text-[11px] text-stone-700">
-                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                                <span className="truncate">{h}</span>
-                              </div>
-                            ))}
-                          </div>
                         </div>
 
                         {/* Bottom Strip with Starting Price and Flip Hint */}

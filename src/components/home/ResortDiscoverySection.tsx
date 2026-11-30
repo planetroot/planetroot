@@ -109,30 +109,11 @@ export default function ResortDiscoverySection() {
                     </div>
                   </div>
 
-                  {/* Content */}
+                  {/* Minimal Title Bar */}
                   <div className="p-5 sm:p-6 pb-2">
-                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-1.5">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1">
                       {resort.name}
                     </h3>
-
-                    <p className="text-xs text-stone-600 font-light leading-relaxed line-clamp-2 mb-3">
-                      {resort.tagline || resort.description}
-                    </p>
-
-                    {/* Verified Amenities */}
-                    {resort.verifiedAmenities && resort.verifiedAmenities.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {resort.verifiedAmenities.slice(0, 3).map((amenity, idx) => (
-                          <span
-                            key={idx}
-                            className="text-[10px] text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md flex items-center gap-1 font-medium"
-                          >
-                            <Check className="w-3 h-3 text-emerald-600" />
-                            <span>{amenity}</span>
-                          </span>
-                        ))}
-                      </div>
-                    )}
                   </div>
                 </div>
 
