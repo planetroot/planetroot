@@ -14,8 +14,6 @@ const NO_CACHE_HEADERS = {
 function revalidateDestinationRoutes() {
   try {
     revalidatePath("/");
-    revalidatePath("/destinations");
-    revalidatePath("/destinations/[slug]", "page");
   } catch {
     // Ignore revalidation errors outside Next.js request context
   }

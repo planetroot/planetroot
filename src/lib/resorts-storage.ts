@@ -103,7 +103,6 @@ export function createResort(newResortData: Partial<Resort>): Resort {
       childPolicy: "Children welcome. Safe enclosed properties.",
     },
     featured: Boolean(newResortData.featured ?? true),
-    brochurePdf: newResortData.brochurePdf || undefined,
   };
 
   // Add new resort to beginning of list
@@ -133,7 +132,6 @@ export function updateResort(id: string, updates: Partial<Resort>): Resort | nul
     destination,
     destinationSlug,
     locationSummary: updates.locationSummary || `${destination}, India.`,
-    brochurePdf: updates.brochurePdf !== undefined ? updates.brochurePdf : existing.brochurePdf,
   };
 
   const nextList = [...current];

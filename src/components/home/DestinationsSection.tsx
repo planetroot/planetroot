@@ -2,7 +2,6 @@
 
 import { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { DESTINATIONS, Destination } from "@/data/destinations";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
@@ -130,13 +129,14 @@ export default function DestinationsSection() {
           </div>
 
           <div>
-            <Link
-              href="/destinations"
+            <button
+              type="button"
+              onClick={() => openEnquiryModal({ destination: "Popular Destinations" })}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-black hover:text-black text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+            </button>
           </div>
         </div>
 

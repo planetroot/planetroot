@@ -368,11 +368,11 @@ export default function DestinationsAdmin({
         </div>
 
         <Link
-          href="/destinations"
+          href="/#destinations-section"
           target="_blank"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e3826] hover:underline"
         >
-          <span>View Public Destinations Page</span>
+          <span>View on Homepage</span>
           <Eye className="w-3.5 h-3.5" />
         </Link>
       </div>
@@ -727,7 +727,7 @@ export default function DestinationsAdmin({
                 {editingDestId ? `Save updates to "${name}"?` : "Ready to publish destination?"}
               </p>
               <p className="text-xs text-stone-500">
-                Express Sync updates homepage Popular Destinations and /destinations immediately.
+                Express Sync updates homepage Popular Destinations immediately.
               </p>
             </div>
 
@@ -849,15 +849,6 @@ export default function DestinationsAdmin({
                       <Pencil className="w-3.5 h-3.5" />
                       <span>Edit</span>
                     </button>
-
-                    <Link
-                      href={`/destinations/${dest.slug}`}
-                      target="_blank"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:text-[#0e3826] text-xs font-medium"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>View</span>
-                    </Link>
 
                     <button
                       type="button"

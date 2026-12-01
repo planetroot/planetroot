@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X, Check, FileText } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
@@ -317,19 +317,6 @@ export default function ResortDiscoverySection() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  {selectedResort.brochurePdf && (
-                    <a
-                      href={selectedResort.brochurePdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      download
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-stone-50 text-[#0a291e] border border-[#0a291e]/30 text-xs font-semibold tracking-wider transition-all shadow-xs"
-                    >
-                      <FileText className="w-4 h-4 text-[#c5a059]" />
-                      <span>Brochure (PDF)</span>
-                    </a>
-                  )}
-
                   <button
                     type="button"
                     onClick={() => {

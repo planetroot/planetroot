@@ -2,41 +2,70 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE, SITE_CONFIG } from "@/config/site";
+import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 const NAV_LINKS = [
-  { label: "Resorts", href: "#featured-resorts-section", targetId: "featured-resorts-section" },
-  { label: "Packages", href: "#packages-section", targetId: "packages-section" },
-  { label: "Destinations", href: "#destinations-section", targetId: "destinations-section" },
-  { label: "About", href: "#about-section", targetId: "about-section" },
-  { label: "Contact", href: "#enquiry-section", targetId: "enquiry-section" },
+  { label: "Destinations", href: "/#destinations-section", targetId: "destinations-section" },
+  { label: "Resorts", href: "/#featured-resorts-section", targetId: "featured-resorts-section" },
+  { label: "Packages", href: "/#packages-section", targetId: "packages-section" },
+  { label: "About", href: "/#about-section", targetId: "about-section" },
+  { label: "Contact", href: "/#enquiry-section", targetId: "enquiry-section" },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const pathname = usePathname();
+  const router = useRouter();
   const { openEnquiryModal } = useEnquiryModal();
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
+  // Close mobile drawer when route changes
   useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Accurate scroll-spy on homepage & route matching on subpages
+  useEffect(() => {
+    if (pathname !== "/") {
+      if (pathname.startsWith("/stays")) setActiveSection("featured-resorts-section");
+      else if (pathname.startsWith("/packages")) setActiveSection("packages-section");
+      else if (pathname.startsWith("/about")) setActiveSection("about-section");
+      else if (pathname.startsWith("/contact")) setActiveSection("enquiry-section");
+      else setActiveSection("");
+      return;
+    }
+
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
-      for (let i = NAV_LINKS.length - 1; i >= 0; i--) {
-        const el = document.getElementById(NAV_LINKS[i].targetId);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(NAV_LINKS[i].targetId);
+      const sections = NAV_LINKS.map((link) => {
+        const el = document.getElementById(link.targetId);
+        return {
+          id: link.targetId,
+          top: el ? el.offsetTop : Number.MAX_SAFE_INTEGER,
+        };
+      })
+        .filter((s) => s.top < Number.MAX_SAFE_INTEGER)
+        .sort((a, b) => a.top - b.top);
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        if (sections[i].top <= scrollPos) {
+          setActiveSection(sections[i].id);
           return;
         }
       }
       setActiveSection("home");
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [pathname]);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -50,12 +79,22 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
+
+    if (pathname === "/") {
+      if (targetId === "home") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const el = document.getElementById(targetId);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      }
+    } else {
+      router.push(targetId === "home" ? "/" : `/#${targetId}`);
     }
   };
 
@@ -65,9 +104,9 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
-            <a
-              href="#home"
-              onClick={(e) => scrollTo(e, "home")}
+            <Link
+              href="/"
+              onClick={(e) => handleNavClick(e, "home")}
               className="flex items-center transition-opacity duration-300 hover:opacity-85 py-0.5 cursor-pointer"
             >
               <Image
@@ -78,17 +117,17 @@ export default function Navbar() {
                 priority
                 className="h-9 sm:h-11 w-auto object-contain drop-shadow-sm"
               />
-            </a>
+            </Link>
 
             {/* Desktop Minimal Navigation Links */}
             <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
               {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.targetId;
                 return (
-                  <a
+                  <Link
                     key={link.label}
                     href={link.href}
-                    onClick={(e) => scrollTo(e, link.targetId)}
+                    onClick={(e) => handleNavClick(e, link.targetId)}
                     className={`text-xs tracking-wider uppercase transition-all duration-200 relative py-1 cursor-pointer font-medium ${
                       isActive
                         ? "text-white font-semibold"
@@ -99,7 +138,7 @@ export default function Navbar() {
                     {isActive && (
                       <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white rounded-full animate-fadeIn" />
                     )}
-                  </a>
+                  </Link>
                 );
               })}
             </nav>
@@ -139,8 +178,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-1.5 text-stone-300 hover:text-white hover:bg-white/10 rounded-md transition-colors"
+                className="p-2 text-stone-200 hover:text-white hover:bg-white/10 rounded-md transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -151,25 +191,26 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#040d1a] text-white animate-fadeIn">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#040d1a] text-white min-h-[100dvh]">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-black/40">
-            <a
-              href="#home"
-              onClick={(e) => scrollTo(e, "home")}
-              className="py-1 cursor-pointer"
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-black/40">
+            <Link
+              href="/"
+              onClick={(e) => handleNavClick(e, "home")}
+              className="py-0.5 cursor-pointer"
             >
               <Image
                 src="/images/planet-root-logo-gold.png"
                 alt="Planet Root Travels"
                 width={190}
                 height={42}
-                className="h-8 sm:h-9 w-auto object-contain drop-shadow-sm"
+                className="h-9 w-auto object-contain drop-shadow-sm"
               />
-            </a>
+            </Link>
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-stone-300 hover:text-white hover:bg-white/10 rounded-md"
+              className="p-2 text-stone-300 hover:text-white hover:bg-white/10 rounded-md cursor-pointer"
               aria-label="Close menu"
             >
               <X className="w-5 h-5" />
@@ -181,25 +222,25 @@ export default function Navbar() {
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
-                  onClick={(e) => scrollTo(e, link.targetId)}
-                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-1.5 ${
-                    isActive ? "text-white font-semibold" : "text-stone-300/80 hover:text-white"
+                  onClick={(e) => handleNavClick(e, link.targetId)}
+                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-2 border-b border-white/5 ${
+                    isActive ? "text-white font-semibold" : "text-stone-300/85 hover:text-white"
                   }`}
                 >
                   {link.label}
-                </a>
+                </Link>
               );
             })}
 
-            <div className="pt-6 border-t border-white/10 space-y-3">
+            <div className="pt-6 space-y-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-stone-200"
+                className="w-full py-3.5 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-stone-200"
               >
                 <WhatsAppIcon className="w-4 h-4 text-black" />
                 <span>Chat on WhatsApp</span>
@@ -211,7 +252,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   openEnquiryModal({});
                 }}
-                className="w-full py-3 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/20 transition-colors"
+                className="w-full py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/25 transition-colors cursor-pointer"
               >
                 <span>For Enquiry</span>
               </button>

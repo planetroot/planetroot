@@ -11,7 +11,6 @@ function revalidateResortRoutes() {
     revalidatePath("/");
     revalidatePath("/stays");
     revalidatePath("/stays/[slug]", "page");
-    revalidatePath("/destinations/[slug]", "page");
   } catch {
     // Ignore outside Next.js request context
   }

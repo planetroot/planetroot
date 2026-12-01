@@ -8,7 +8,7 @@ export async function POST(request: Request) {
 
     if (!file) {
       return NextResponse.json(
-        { error: "No file provided" },
+        { error: "No image file provided" },
         { status: 400 }
       );
     }
@@ -18,32 +18,26 @@ export async function POST(request: Request) {
 
     const originalName = file.name || "upload";
     const ext = path.extname(originalName).toLowerCase();
-    const isPdf = ext === ".pdf" || file.type === "application/pdf";
+    const validExts = [".jpg", ".jpeg", ".png", ".webp", ".avif"];
+
+    if (!validExts.includes(ext) && !file.type.startsWith("image/")) {
+      return NextResponse.json(
+        { error: "Only image files (JPG, PNG, WEBP, AVIF) are supported" },
+        { status: 400 }
+      );
+    }
 
     const baseName =
       path
         .basename(originalName, ext)
         .toLowerCase()
         .replace(/[^a-z0-9_-]/g, "-")
-        .slice(0, 30) || "document";
+        .slice(0, 30) || "photo";
 
-    const fileType = isPdf ? "pdf" : "image";
-    let mimeType: string;
+    const cleanExt = validExts.includes(ext) ? ext.replace(".", "") : "jpeg";
+    const mimeType = cleanExt === "jpg" ? "image/jpeg" : `image/${cleanExt}`;
+    const uniqueName = `resort-${baseName}-${Date.now()}${ext || ".jpg"}`;
 
-    if (isPdf) {
-      mimeType = "application/pdf";
-    } else {
-      const cleanExt = [".jpg", ".jpeg", ".png", ".webp", ".avif"].includes(ext)
-        ? ext.replace(".", "")
-        : "jpeg";
-      mimeType = cleanExt === "jpg" ? "image/jpeg" : `image/${cleanExt}`;
-    }
-
-    const uniqueName = isPdf
-      ? `brochure-${baseName}-${Date.now()}.pdf`
-      : `resort-${baseName}-${Date.now()}${ext || ".jpg"}`;
-
-    // Base64 Data URL (100% Vercel & serverless compatible without filesystem writes)
     const base64Data = buffer.toString("base64");
     const publicUrl = `data:${mimeType};base64,${base64Data}`;
 
@@ -51,12 +45,12 @@ export async function POST(request: Request) {
       success: true,
       url: publicUrl,
       fileName: uniqueName,
-      fileType,
+      fileType: "image",
     });
   } catch (error) {
     console.error("Upload error:", error);
     return NextResponse.json(
-      { error: "Failed to upload file" },
+      { error: "Failed to upload image" },
       { status: 500 }
     );
   }

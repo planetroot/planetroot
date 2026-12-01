@@ -33,8 +33,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
           {/* 1. Brand Column (Span 5) */}
           <div className="lg:col-span-5 space-y-4">
-            <a
-              href="#home"
+            <Link
+              href="/#home"
               className="inline-block transition-opacity hover:opacity-85 cursor-pointer"
             >
               <Image
@@ -44,7 +44,7 @@ export default function Footer() {
                 height={55}
                 className="h-9 sm:h-10 w-auto object-contain drop-shadow-sm"
               />
-            </a>
+            </Link>
 
             <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-stone-300 font-medium">
               CURATED RESORTS &amp; BESPOKE TOUR PACKAGES
@@ -75,29 +75,29 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
               <li>
-                <a href="#featured-resorts-section" className="hover:text-white transition-colors">
+                <Link href="/#featured-resorts-section" className="hover:text-white transition-colors">
                   Resorts &amp; Pool Villas
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Domestic Tours
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   International Tours
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Honeymoon Escapes
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Custom Travel Plans
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -109,29 +109,29 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Munnar &amp; Wayanad
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Kashmir &amp; Manali
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Maldives &amp; Bali
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-white transition-colors">
                   Dubai &amp; Singapore
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#destinations-section" className="hover:text-white transition-colors">
+                <Link href="/#destinations-section" className="hover:text-white transition-colors">
                   Alleppey Backwaters
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

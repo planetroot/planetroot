@@ -22,8 +22,6 @@ import {
   X,
   CheckCircle2,
   Pencil,
-  FileUp,
-  FileCheck,
   RotateCcw,
   Compass,
   Globe2,
@@ -141,7 +139,6 @@ export default function AdminPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isUploadingBrochure, setIsUploadingBrochure] = useState(false);
   const [notification, setNotification] = useState<{
     type: "success" | "error";
     message: string;
@@ -165,7 +162,6 @@ export default function AdminPage() {
     "/images/zeno-village/zeno-wooden-suite.jpg",
     "/images/zeno-village/zeno-aframe-glass-cabin.jpg",
   ]);
-  const [brochurePdf, setBrochurePdf] = useState<string>("");
   const [description, setDescription] = useState("");
   const [longDescription, setLongDescription] = useState("");
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([
@@ -185,7 +181,6 @@ export default function AdminPage() {
   const [imageSelectorMode, setImageSelectorMode] = useState<"preset" | "upload" | "url">("preset");
   const [customUrlInput, setCustomUrlInput] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const brochureInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch resorts
   const fetchResorts = async () => {
@@ -239,7 +234,6 @@ export default function AdminPage() {
       "/images/zeno-village/zeno-wooden-suite.jpg",
       "/images/zeno-village/zeno-aframe-glass-cabin.jpg",
     ]);
-    setBrochurePdf("");
     setDescription("");
     setLongDescription("");
     setSelectedAmenities([
@@ -281,7 +275,6 @@ export default function AdminPage() {
         ? resort.galleryImages
         : [resort.heroImage || "/images/zeno-village/zeno-infinity-pool-valley.jpg"]
     );
-    setBrochurePdf(resort.brochurePdf || "");
     setDescription(resort.description || "");
     setLongDescription(resort.longDescription || "");
     setSelectedAmenities(resort.verifiedAmenities || []);
@@ -344,40 +337,7 @@ export default function AdminPage() {
     }
   };
 
-  // Handle PDF Brochure upload
-  const handleBrochureUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.name.toLowerCase().endsWith(".pdf") && file.type !== "application/pdf") {
-      showNotification("error", "Please upload a valid PDF file");
-      return;
-    }
-
-    try {
-      setIsUploadingBrochure(true);
-      const formData = new FormData();
-      formData.append("file", file);
-
-      const res = await fetch("/api/admin/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.url) {
-        throw new Error(data.error || "Brochure upload failed");
-      }
-
-      setBrochurePdf(data.url);
-      showNotification("success", "Resort brochure PDF uploaded successfully!");
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to upload brochure PDF");
-    } finally {
-      setIsUploadingBrochure(false);
-      if (brochureInputRef.current) brochureInputRef.current.value = "";
-    }
-  };
+  // Handle PDF Brochure removed — clean amenity toggle below
 
   // Toggle amenity
   const toggleAmenity = (amenity: string) => {
@@ -427,7 +387,6 @@ export default function AdminPage() {
         featured,
         heroImage,
         galleryImages: galleryImages.length > 0 ? galleryImages : [heroImage],
-        brochurePdf: brochurePdf.trim() || undefined,
         description:
           description.trim() ||
           `Escape into pure luxury at ${name.trim()}, nestled in the tranquil beauty of ${finalDestination}. Designed for discerning travelers seeking privacy, comfort, and nature.`,
@@ -616,10 +575,10 @@ export default function AdminPage() {
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-stone-400 font-normal">
                 {adminSection === "resorts"
-                  ? "Add, edit, and delete luxury resorts, pool villas, and brochures."
+                  ? "Add, edit, and delete luxury resorts and private pool villas."
                   : adminSection === "packages"
                   ? "Add, edit, and delete holiday packages, itineraries, and pricing."
-                  : "Add, edit, and delete destinations synced across homepage & directory."}
+                  : "Add, edit, and delete destinations synced across homepage showcase."}
               </p>
             </div>
 
@@ -630,7 +589,7 @@ export default function AdminPage() {
                     ? "/stays"
                     : adminSection === "packages"
                     ? "/packages"
-                    : "/destinations"
+                    : "/#destinations-section"
                 }
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 hover:text-white border border-stone-700 text-xs font-medium tracking-wide transition-colors"
               >
@@ -1239,107 +1198,6 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Card 6: Resort Brochure (PDF) */}
-            <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
-              <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
-                  <FileUp className="w-4 h-4" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">6. Resort Brochure (PDF)</h2>
-                  <p className="text-xs text-stone-500">
-                    Attach a downloadable guest brochure or presentation PDF for travelers
-                  </p>
-                </div>
-              </div>
-
-              {/* Current Brochure State */}
-              {brochurePdf ? (
-                <div className="p-4 rounded-xl bg-[#0e3826]/5 border border-[#0e3826]/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-                      PDF
-                    </div>
-                    <div>
-                      <p className="text-xs font-semibold text-[#0e3826] uppercase tracking-wider flex items-center gap-1.5">
-                        <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Brochure Attached</span>
-                      </p>
-                      <p className="text-xs text-stone-600 font-mono mt-0.5 break-all max-w-md">
-                        {brochurePdf}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <a
-                      href={brochurePdf}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-white border border-stone-200 hover:border-[#0e3826] text-stone-700 hover:text-[#0e3826] text-xs font-medium transition-colors"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Preview PDF</span>
-                    </a>
-
-                    <button
-                      type="button"
-                      onClick={() => setBrochurePdf("")}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-medium transition-colors cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Remove</span>
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <div className="p-6 border-2 border-dashed border-stone-300 rounded-xl bg-stone-50/50 text-center mb-4">
-                  <FileUp className="w-8 h-8 text-stone-400 mx-auto mb-2" />
-                  <p className="text-sm font-medium text-stone-700 mb-1">
-                    Upload PDF Brochure from Device
-                  </p>
-                  <p className="text-xs text-stone-400 mb-4">
-                    Guests can view or download this brochure on the resort details card
-                  </p>
-
-                  <input
-                    type="file"
-                    ref={brochureInputRef}
-                    accept=".pdf,application/pdf"
-                    onChange={handleBrochureUpload}
-                    className="hidden"
-                    id="brochure-file-input"
-                  />
-                  <label
-                    htmlFor="brochure-file-input"
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-900 text-white text-xs font-medium cursor-pointer hover:bg-black transition-colors ${
-                      isUploadingBrochure ? "opacity-50 pointer-events-none" : ""
-                    }`}
-                  >
-                    {isUploadingBrochure ? "Uploading PDF..." : "Select PDF Brochure"}
-                  </label>
-                </div>
-              )}
-
-              {/* Direct PDF Link or Quick Preset */}
-              <div className="flex flex-col sm:flex-row gap-2 pt-2">
-                <input
-                  type="text"
-                  value={brochurePdf}
-                  onChange={(e) => setBrochurePdf(e.target.value)}
-                  placeholder="Or enter direct PDF path/URL (e.g. /brochures/resort-brochure.pdf)"
-                  className="flex-1 px-3.5 py-2 rounded-lg border border-stone-200 text-xs text-[#181d1a]"
-                />
-                <button
-                  type="button"
-                  onClick={() => setBrochurePdf("/brochures/zeno-village-resort-brochure.pdf")}
-                  className="px-3 py-2 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-medium transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  Use Zeno Village PDF Preset
-                </button>
-              </div>
-            </div>
-
             {/* Submit Action Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-white rounded-2xl border border-stone-200/80 shadow-md">
               <div>
@@ -1454,18 +1312,6 @@ export default function AdminPage() {
                             <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#c5a059]/15 text-[#8c6b2d]">
                               Featured
                             </span>
-                          )}
-                          {resort.brochurePdf && (
-                            <a
-                              href={resort.brochurePdf}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-red-100 text-red-700 hover:bg-red-200 transition-colors"
-                              title="Click to view Brochure PDF"
-                            >
-                              <FileText className="w-2.5 h-2.5" />
-                              <span>Brochure PDF</span>
-                            </a>
                           )}
                         </div>
 

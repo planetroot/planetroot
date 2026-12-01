@@ -11,7 +11,6 @@ function revalidatePackageRoutes() {
     revalidatePath("/");
     revalidatePath("/packages");
     revalidatePath("/packages/[slug]", "page");
-    revalidatePath("/destinations/[slug]", "page");
   } catch {
     // Ignore outside Next.js request context
   }

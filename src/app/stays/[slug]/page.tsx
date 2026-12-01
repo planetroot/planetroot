@@ -10,7 +10,6 @@ import {
   Maximize2,
   Phone,
   Mail,
-  FileText,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
@@ -106,21 +105,8 @@ export default async function ResortDetailPage({ params }: PageProps) {
               </div>
             )}
 
-            {/* Actions: WhatsApp Enquiry & Brochure PDF */}
+            {/* Action: WhatsApp Enquiry */}
             <div className="flex flex-wrap items-center gap-2 mt-1">
-              {resort.brochurePdf && (
-                <a
-                  href={resort.brochurePdf}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  download
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-white text-[#0e3826] border border-[#0e3826]/30 hover:bg-[#f6f1e8] text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors shadow-xs"
-                >
-                  <FileText className="w-3.5 h-3.5 text-[#c5a86a]" />
-                  <span>Brochure (PDF)</span>
-                </a>
-              )}
-
               <a
                 href={directWhatsAppUrl}
                 target="_blank"
