@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/common/FloatingWhatsApp";
 import ScrollObserver from "@/components/common/ScrollObserver";
+import InitialLoader from "@/components/common/InitialLoader";
 import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 
@@ -98,6 +99,7 @@ export default function RootLayout({
       className={`${playfair.variable} ${outfit.variable} ${cormorant.variable} font-sans-luxury scroll-smooth`}
     >
       <body className="min-h-screen flex flex-col bg-[#040d1a] text-[#18221d] selection:bg-white selection:text-black antialiased w-full max-w-full overflow-x-clip">
+        <InitialLoader />
         <EnquiryModalProvider>
           <Navbar />
           <main className="flex-1 w-full max-w-full overflow-x-clip">{children}</main>

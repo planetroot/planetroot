@@ -2,21 +2,19 @@ import Image from "next/image";
 
 export default function RootLoading() {
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#040d1a] text-white">
-      <div className="relative flex flex-col items-center animate-pulse">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040d1a] text-white">
+      <div className="flex flex-col items-center animate-logo-reveal">
         <Image
           src="/images/planet-root-logo-gold.png"
           alt="Planet Root Travels"
           width={220}
-          height={50}
+          height={56}
           priority
-          className="h-10 sm:h-12 w-auto object-contain drop-shadow-md mb-4"
+          className="h-11 sm:h-14 w-auto object-contain drop-shadow-[0_0_25px_rgba(212,175,55,0.22)] mb-6"
         />
-        <div className="flex items-center gap-2 mt-2">
-          <div className="w-1.5 h-1.5 rounded-full bg-white/40 animate-ping" />
-          <span className="text-[11px] uppercase tracking-[0.25em] text-stone-400 font-medium">
-            Beyond borders
-          </span>
+
+        <div className="w-28 sm:w-32 h-[1.5px] bg-white/10 rounded-full overflow-hidden">
+          <div className="h-full w-1/2 bg-gradient-to-r from-transparent via-amber-200/90 to-transparent animate-loader-sweep" />
         </div>
       </div>
     </div>

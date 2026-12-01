@@ -36,7 +36,7 @@ export default function HeroSection() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full bg-[#040d1a] text-white overflow-hidden min-h-[100svh] flex flex-col justify-center items-center text-center px-4 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-16"
+      className="relative w-full bg-[#040d1a] text-white overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-4 sm:px-6 pt-20 sm:pt-24 pb-10 sm:pb-16"
     >
       {/* Background Media Layer with Cinematic Pan */}
       <div className="absolute inset-0 z-0 bg-[#040d1a] overflow-hidden">
@@ -74,7 +74,7 @@ export default function HeroSection() {
           }}
         >
           {/* Minimal Luxury Headline */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-sans font-light tracking-tight text-white leading-[1.08] mb-4 sm:mb-6">
+          <h1 className="text-[3.4rem] sm:text-6xl md:text-7xl lg:text-8xl font-sans font-light tracking-tight text-white leading-[1.04] mb-5 sm:mb-6">
             Beyond{" "}
             <span className="font-semibold bg-gradient-to-r from-white via-stone-100 to-amber-200/90 bg-clip-text text-transparent">
               borders.

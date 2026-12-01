@@ -31,28 +31,40 @@ export default function ResortDiscoverySection() {
       .catch(() => {});
   }, []);
 
-  // Seamless continuous infinite right scroll animation
+  // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
 
     let animId: number;
     let lastTime = performance.now();
+    let carry = 0;
 
     const tick = (now: number) => {
-      const delta = now - lastTime;
+      const delta = Math.min(now - lastTime, 50);
       lastTime = now;
 
       if (!isHoveredRef.current && el) {
-        // ~38px per second smooth continuous glide
-        el.scrollLeft += delta * 0.038;
+        carry += delta * 0.048;
+        const step = Math.floor(carry);
 
-        const singleSetWidth = el.scrollWidth / 3;
-        if (singleSetWidth > 0) {
-          if (el.scrollLeft >= singleSetWidth * 2) {
-            el.scrollLeft -= singleSetWidth;
-          } else if (el.scrollLeft <= 5) {
-            el.scrollLeft += singleSetWidth;
+        if (step >= 1) {
+          carry -= step;
+          el.scrollLeft += step;
+
+          const firstChild = el.children[0] as HTMLElement | undefined;
+          const secondSetChild = el.children[resorts.length] as HTMLElement | undefined;
+          const loopWidth =
+            firstChild && secondSetChild
+              ? secondSetChild.offsetLeft - firstChild.offsetLeft
+              : el.scrollWidth / 3;
+
+          if (loopWidth > 20) {
+            if (el.scrollLeft >= loopWidth * 2) {
+              el.scrollLeft -= loopWidth;
+            } else if (el.scrollLeft <= 2) {
+              el.scrollLeft += loopWidth;
+            }
           }
         }
       }
@@ -151,7 +163,7 @@ export default function ResortDiscoverySection() {
                 isHoveredRef.current = false;
               }, 2000);
             }}
-            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 touch-pan-x overscroll-x-contain"
+            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousResorts.map((resort) => {
               const waUrl = createWhatsAppUrl(
