@@ -1,15 +1,31 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { getAllPackages, createPackage, updatePackage, deletePackageById } from "@/lib/packages-storage";
+
+const NO_CACHE_HEADERS = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
+function revalidatePackageRoutes() {
+  try {
+    revalidatePath("/");
+    revalidatePath("/packages");
+    revalidatePath("/packages/[slug]", "page");
+    revalidatePath("/destinations/[slug]", "page");
+  } catch {
+    // Ignore outside Next.js request context
+  }
+}
 
 export async function GET() {
   try {
     const packages = getAllPackages();
-    return NextResponse.json(packages);
+    return NextResponse.json(packages, { headers: NO_CACHE_HEADERS });
   } catch (error) {
     console.error("GET /api/packages error:", error);
     return NextResponse.json(
       { error: "Failed to fetch packages" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }
@@ -21,20 +37,22 @@ export async function POST(request: Request) {
     if (!body.title || !body.destination) {
       return NextResponse.json(
         { error: "Package title and destination are required" },
-        { status: 400 }
+        { status: 400, headers: NO_CACHE_HEADERS }
       );
     }
 
     const newPackage = createPackage(body);
+    revalidatePackageRoutes();
+
     return NextResponse.json(
       { success: true, package: newPackage },
-      { status: 201 }
+      { status: 201, headers: NO_CACHE_HEADERS }
     );
   } catch (error) {
     console.error("POST /api/packages error:", error);
     return NextResponse.json(
       { error: "Failed to create package" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }
@@ -47,7 +65,7 @@ export async function PUT(request: Request) {
     if (!id) {
       return NextResponse.json(
         { error: "Package id is required for updating" },
-        { status: 400 }
+        { status: 400, headers: NO_CACHE_HEADERS }
       );
     }
 
@@ -55,16 +73,20 @@ export async function PUT(request: Request) {
     if (!updated) {
       return NextResponse.json(
         { error: "Package not found" },
-        { status: 404 }
+        { status: 404, headers: NO_CACHE_HEADERS }
       );
     }
 
-    return NextResponse.json({ success: true, package: updated });
+    revalidatePackageRoutes();
+    return NextResponse.json(
+      { success: true, package: updated },
+      { headers: NO_CACHE_HEADERS }
+    );
   } catch (error) {
     console.error("PUT /api/packages error:", error);
     return NextResponse.json(
       { error: "Failed to update package" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }
@@ -83,7 +105,7 @@ export async function DELETE(request: Request) {
     if (!id) {
       return NextResponse.json(
         { error: "Package id is required for deletion" },
-        { status: 400 }
+        { status: 400, headers: NO_CACHE_HEADERS }
       );
     }
 
@@ -91,16 +113,20 @@ export async function DELETE(request: Request) {
     if (!success) {
       return NextResponse.json(
         { error: "Failed to delete package" },
-        { status: 500 }
+        { status: 404, headers: NO_CACHE_HEADERS }
       );
     }
 
-    return NextResponse.json({ success: true, deletedId: id });
+    revalidatePackageRoutes();
+    return NextResponse.json(
+      { success: true, deletedId: id },
+      { headers: NO_CACHE_HEADERS }
+    );
   } catch (error) {
     console.error("DELETE /api/packages error:", error);
     return NextResponse.json(
       { error: "Failed to delete package" },
-      { status: 500 }
+      { status: 500, headers: NO_CACHE_HEADERS }
     );
   }
 }

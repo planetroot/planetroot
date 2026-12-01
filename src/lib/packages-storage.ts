@@ -5,32 +5,43 @@ import defaultPackages from "@/data/packages.json";
 
 const PACKAGES_FILE_PATH = path.join(process.cwd(), "src", "data", "packages.json");
 
-let inMemoryPackages: TourPackage[] | null = null;
+type GlobalPackagesStore = typeof globalThis & {
+  __planetroot_packages?: TourPackage[];
+  __planetroot_packages_mtime?: number;
+};
+
+const g = globalThis as GlobalPackagesStore;
 
 export function getAllPackages(): TourPackage[] {
-  if (inMemoryPackages) {
-    return inMemoryPackages;
-  }
-
   try {
     if (fs.existsSync(PACKAGES_FILE_PATH)) {
+      const stat = fs.statSync(PACKAGES_FILE_PATH);
+      if (g.__planetroot_packages && g.__planetroot_packages_mtime === stat.mtimeMs) {
+        return g.__planetroot_packages;
+      }
       const data = fs.readFileSync(PACKAGES_FILE_PATH, "utf-8");
-      inMemoryPackages = JSON.parse(data) as TourPackage[];
-      return inMemoryPackages;
+      g.__planetroot_packages = JSON.parse(data) as TourPackage[];
+      g.__planetroot_packages_mtime = stat.mtimeMs;
+      return g.__planetroot_packages;
     }
-  } catch (error) {
+  } catch {
     // Graceful fallback for read-only serverless environments
   }
 
-  inMemoryPackages = (defaultPackages as TourPackage[]).slice();
-  return inMemoryPackages;
+  if (g.__planetroot_packages) {
+    return g.__planetroot_packages;
+  }
+
+  g.__planetroot_packages = (defaultPackages as TourPackage[]).slice();
+  return g.__planetroot_packages;
 }
 
 export function saveAllPackages(packages: TourPackage[]): boolean {
-  inMemoryPackages = packages;
+  g.__planetroot_packages = packages;
   try {
     fs.writeFileSync(PACKAGES_FILE_PATH, JSON.stringify(packages, null, 2), "utf-8");
-  } catch (error) {
+    g.__planetroot_packages_mtime = fs.statSync(PACKAGES_FILE_PATH).mtimeMs;
+  } catch {
     // Graceful catch for read-only serverless environments like Vercel
   }
   return true;
@@ -133,11 +144,18 @@ export function updatePackage(id: string, updates: Partial<TourPackage>): TourPa
   }
 
   const existing = current[index];
+  const nextDest = updates.destination || existing.destination;
+  const nextDestSlug = updates.destination
+    ? nextDest.toLowerCase().split(",")[0].trim().replace(/\s+/g, "-")
+    : existing.destinationSlug;
+
   const updatedPkg: TourPackage = {
     ...existing,
     ...updates,
     id: existing.id, // Preserve permanent ID
     slug: updates.slug || existing.slug,
+    destination: nextDest,
+    destinationSlug: nextDestSlug,
   };
 
   const nextList = [...current];

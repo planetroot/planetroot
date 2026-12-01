@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X, Check, FileText } from "lucide-react";
@@ -9,6 +9,7 @@ import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { createWhatsAppUrl } from "@/config/site";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
 export default function ResortDiscoverySection() {
   const [resorts, setResorts] = useState<Resort[]>(RESORTS);
@@ -17,24 +18,29 @@ export default function ResortDiscoverySection() {
   const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
 
-  useEffect(() => {
-    fetch("/api/resorts")
+  const fetchLatestResorts = useCallback(() => {
+    fetch("/api/resorts", { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("Network response was not ok");
         return res.json();
       })
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setResorts(data);
         }
       })
       .catch(() => {});
   }, []);
 
+  useEffect(() => {
+    fetchLatestResorts();
+    return subscribeExpressSync("resorts", fetchLatestResorts);
+  }, [fetchLatestResorts]);
+
   // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el) return;
+    if (!el || resorts.length === 0) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -97,6 +103,8 @@ export default function ResortDiscoverySection() {
     ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s2-${r.id}-${i}` })),
     ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s3-${r.id}-${i}` })),
   ];
+
+  if (resorts.length === 0) return null;
 
   return (
     <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white reveal-on-scroll">

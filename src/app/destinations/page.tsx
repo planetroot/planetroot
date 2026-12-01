@@ -1,14 +1,33 @@
 "use client";
 
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { DESTINATIONS } from "@/data/destinations";
+import { DESTINATIONS, Destination } from "@/data/destinations";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
 export default function DestinationsPage() {
+  const [destinations, setDestinations] = useState<Destination[]>(DESTINATIONS);
   const { openEnquiryModal } = useEnquiryModal();
+
+  const fetchLatestDestinations = useCallback(() => {
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setDestinations(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetchLatestDestinations();
+    return subscribeExpressSync("destinations", fetchLatestDestinations);
+  }, [fetchLatestDestinations]);
 
   return (
     <div className="pt-28 pb-24 bg-[#fcfbf7] min-h-screen">
@@ -16,13 +35,13 @@ export default function DestinationsPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a059] mb-2.5">
-            KERALA DESTINATIONS
+            CURATED DESTINATIONS
           </p>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#181d1a] tracking-tight">
             Popular <span className="text-[#c5a059]">Destinations</span>
           </h1>
           <p className="mt-3 text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
-            Explore beautiful Kerala destinations — from mist-veiled tea highlands in Munnar and rainforests in Wayanad to tranquil backwaters in Alleppey and beaches in Kovalam.
+            Explore handpicked destinations across India and international escapes — from misty highlands and rainforests to backwaters and coastal villas.
           </p>
         </div>
       </section>
@@ -30,7 +49,7 @@ export default function DestinationsPage() {
       {/* Destinations Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {DESTINATIONS.map((dest) => (
+          {destinations.map((dest) => (
             <article
               key={dest.id}
               className="group bg-white border border-[#0e3826]/12 flex flex-col justify-between overflow-hidden rounded-xs transition-all duration-500 hover:shadow-xl hover:border-[#0e3826]/30"
@@ -54,7 +73,7 @@ export default function DestinationsPage() {
                 <div className="p-6 sm:p-7">
                   <div className="flex items-center gap-1.5 text-xs text-[#c5a86a] font-medium tracking-wider uppercase mb-1.5">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
-                    <span>Kerala, India</span>
+                    <span>{dest.country || "Kerala, India"}</span>
                   </div>
 
                   <h2 className="text-2xl font-serif-luxury text-[#181d1a] group-hover:text-[#0e3826] transition-colors leading-snug mb-2">

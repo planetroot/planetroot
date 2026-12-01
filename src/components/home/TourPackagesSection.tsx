@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Clock, RotateCw } from "lucide-react";
@@ -9,6 +9,7 @@ import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
 import { TOUR_PACKAGES, type TourPackage } from "@/data/packages";
 import { createWhatsAppUrl } from "@/config/site";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
 type FilterTab = "All" | "Domestic" | "International" | "Kerala" | "Honeymoon" | "Custom";
 
@@ -27,16 +28,21 @@ export default function TourPackagesSection() {
   const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
   const { openEnquiryModal } = useEnquiryModal();
 
-  useEffect(() => {
-    fetch("/api/packages")
+  const fetchLatestPackages = useCallback(() => {
+    fetch("/api/packages", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setAllPackages(data);
         }
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    fetchLatestPackages();
+    return subscribeExpressSync("packages", fetchLatestPackages);
+  }, [fetchLatestPackages]);
 
   const toggleFlip = (id: string) => {
     setFlippedCardId((prev) => (prev === id ? null : id));
@@ -52,7 +58,7 @@ export default function TourPackagesSection() {
     return true;
   });
 
-  const displayPackages = filtered.slice(0, 6);
+  const displayPackages = filtered.slice(0, 9);
 
   return (
     <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a] relative reveal-on-scroll">

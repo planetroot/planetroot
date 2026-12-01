@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, Calendar, Compass, AlertCircle, ShieldCheck, MapPin } from "lucide-react";
-import { DESTINATIONS, Destination } from "@/data/destinations";
-import { RESORTS } from "@/data/resorts";
-import { TOUR_PACKAGES } from "@/data/packages";
+import { getAllDestinations, getDestinationBySlug } from "@/lib/destinations-storage";
+import { getAllResorts } from "@/lib/resorts-storage";
+import { getAllPackages } from "@/lib/packages-storage";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 
 interface PageProps {
@@ -13,14 +13,14 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return DESTINATIONS.map((d) => ({
+  return getAllDestinations().map((d) => ({
     slug: d.slug,
   }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const dest = DESTINATIONS.find((d) => d.slug === slug);
+  const dest = getDestinationBySlug(slug);
   if (!dest) return { title: "Destination Not Found" };
 
   return {
@@ -36,18 +36,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DestinationDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const destination = DESTINATIONS.find((d) => d.slug === slug);
+  const destination = getDestinationBySlug(slug);
 
   if (!destination) {
     notFound();
   }
 
-  // Find relevant resorts & packages for this destination
-  const destinationResorts = RESORTS.filter(
+  // Find relevant resorts & packages for this destination dynamically
+  const destinationResorts = getAllResorts().filter(
     (r) => r.destinationSlug === destination.slug || (destination.slug === "luxury-resorts" && r.category === "Private Pool Villa")
   );
 
-  const destinationPackages = TOUR_PACKAGES.filter(
+  const destinationPackages = getAllPackages().filter(
     (p) => p.destinationSlug === destination.slug || (destination.slug === "luxury-resorts" && p.slug.includes("luxury"))
   );
 

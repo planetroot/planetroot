@@ -26,9 +26,12 @@ import {
   FileCheck,
   RotateCcw,
   Compass,
+  Globe2,
 } from "lucide-react";
-import { Resort } from "@/data/resorts";
+import { Resort, ResortVilla } from "@/data/resorts";
 import PackagesAdmin from "@/components/admin/PackagesAdmin";
+import DestinationsAdmin from "@/components/admin/DestinationsAdmin";
+import { broadcastExpressSync } from "@/lib/express-sync";
 
 const PRESET_DESTINATIONS = [
   "Wayanad, Kerala",
@@ -129,9 +132,12 @@ const PRESET_PHOTOS = [
 ];
 
 export default function AdminPage() {
-  const [adminSection, setAdminSection] = useState<"resorts" | "packages">("resorts");
-  const [activeTab, setActiveTab] = useState<"add" | "list">("add");
+  const [adminSection, setAdminSection] = useState<"resorts" | "packages" | "destinations">("resorts");
+  const [activeTab, setActiveTab] = useState<"add" | "list">("list");
   const [resorts, setResorts] = useState<Resort[]>([]);
+  const [packageCount, setPackageCount] = useState<number | null>(null);
+  const [destinationCount, setDestinationCount] = useState<number | null>(null);
+  const [editingExtraVillas, setEditingExtraVillas] = useState<ResortVilla[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -199,6 +205,14 @@ export default function AdminPage() {
 
   useEffect(() => {
     fetchResorts();
+    fetch("/api/packages", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => Array.isArray(d) && setPackageCount(d.length))
+      .catch(() => {});
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((d) => Array.isArray(d) && setDestinationCount(d.length))
+      .catch(() => {});
   }, []);
 
   const showNotification = (type: "success" | "error", message: string) => {
@@ -240,6 +254,7 @@ export default function AdminPage() {
     setVillaName("Signature Luxury Pool Villa");
     setVillaSize("850 sq.ft.");
     setVillaView("Panoramic Forest & Valley Vista");
+    setEditingExtraVillas([]);
   };
 
   // Populate form to edit existing resort
@@ -277,10 +292,12 @@ export default function AdminPage() {
       setVillaName(resort.villas[0].name || "");
       setVillaSize(resort.villas[0].size || "");
       setVillaView(resort.villas[0].view || "");
+      setEditingExtraVillas(resort.villas.slice(1));
     } else {
       setVillaName(`${resort.name} Signature Villa`);
       setVillaSize("850 sq.ft.");
       setVillaView("Panoramic Nature Vista");
+      setEditingExtraVillas([]);
     }
 
     setActiveTab("add");
@@ -431,6 +448,7 @@ export default function AdminPage() {
             priceIndication: pricePerNight.trim() || "₹ 15,000 / Night",
             image: heroImage,
           },
+          ...(editingResortId ? editingExtraVillas : []),
         ],
         policies: {
           checkIn: "2:00 PM",
@@ -453,7 +471,8 @@ export default function AdminPage() {
           throw new Error(data.error || "Failed to update resort");
         }
 
-        showNotification("success", `"${name}" updated successfully!`);
+        broadcastExpressSync("resorts");
+        showNotification("success", `"${name}" updated & synced live!`);
       } else {
         // CREATE new resort
         const res = await fetch("/api/resorts", {
@@ -467,11 +486,12 @@ export default function AdminPage() {
           throw new Error(data.error || "Failed to create resort");
         }
 
-        showNotification("success", `"${name}" published to Planet Root Travels!`);
+        broadcastExpressSync("resorts");
+        showNotification("success", `"${name}" published & synced live!`);
       }
 
       resetForm();
-      fetchResorts();
+      await fetchResorts();
       setActiveTab("list");
     } catch (err: any) {
       showNotification("error", err.message || "Failed to save resort");
@@ -494,7 +514,8 @@ export default function AdminPage() {
       if (!res.ok) {
         throw new Error(data.error || "Failed to delete resort");
       }
-      showNotification("success", `"${resortName}" removed successfully.`);
+      broadcastExpressSync("resorts");
+      showNotification("success", `"${resortName}" removed & synced.`);
       setResorts(resorts.filter((r) => r.id !== id));
       if (editingResortId === id) {
         resetForm();
@@ -533,7 +554,7 @@ export default function AdminPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Header Card */}
         <div className="bg-[#111315] text-white rounded-2xl p-6 sm:p-7 mb-8 border border-stone-800 shadow-sm relative">
-          {/* Section Switcher: Resorts vs Tour Packages */}
+          {/* Section Switcher: Resorts vs Tour Packages vs Destinations */}
           <div className="flex flex-wrap items-center gap-2 mb-6 bg-stone-900/90 p-1.5 rounded-xl border border-stone-800 w-fit">
             <button
               type="button"
@@ -558,7 +579,20 @@ export default function AdminPage() {
               }`}
             >
               <Compass className="w-4 h-4" />
-              <span>Tour Packages</span>
+              <span>Tour Packages{packageCount !== null ? ` (${packageCount})` : ""}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAdminSection("destinations")}
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
+                adminSection === "destinations"
+                  ? "bg-white text-stone-950 shadow-sm"
+                  : "text-stone-400 hover:text-white hover:bg-stone-800/50"
+              }`}
+            >
+              <Globe2 className="w-4 h-4" />
+              <span>Destinations{destinationCount !== null ? ` (${destinationCount})` : ""}</span>
             </button>
           </div>
 
@@ -566,31 +600,48 @@ export default function AdminPage() {
             <div>
               <div className="flex items-center gap-3 mb-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-medium tracking-wide bg-stone-800 text-stone-300 border border-stone-700">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                  Admin Dashboard
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                  Express Sync Active
                 </span>
                 <span className="text-xs text-stone-400">Planet Root Travels</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 {adminSection === "resorts" ? (
                   <>Resort &amp; Villa Management</>
-                ) : (
+                ) : adminSection === "packages" ? (
                   <>Tour Package Management</>
+                ) : (
+                  <>Destination Management</>
                 )}
               </h1>
               <p className="mt-1 text-xs sm:text-sm text-stone-400 font-normal">
                 {adminSection === "resorts"
-                  ? "Add, edit, and manage verified luxury resorts, pool villas, and brochures."
-                  : "Add, edit, and manage holiday packages, day-by-day itineraries, and pricing."}
+                  ? "Add, edit, and delete luxury resorts, pool villas, and brochures."
+                  : adminSection === "packages"
+                  ? "Add, edit, and delete holiday packages, itineraries, and pricing."
+                  : "Add, edit, and delete destinations synced across homepage & directory."}
               </p>
             </div>
 
             <div className="flex items-center gap-3">
               <Link
-                href={adminSection === "resorts" ? "/#featured-resorts-section" : "/packages"}
+                href={
+                  adminSection === "resorts"
+                    ? "/stays"
+                    : adminSection === "packages"
+                    ? "/packages"
+                    : "/destinations"
+                }
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-stone-800 hover:bg-stone-700 text-stone-200 hover:text-white border border-stone-700 text-xs font-medium tracking-wide transition-colors"
               >
-                <span>View Live {adminSection === "resorts" ? "Resorts" : "Packages"}</span>
+                <span>
+                  View Live{" "}
+                  {adminSection === "resorts"
+                    ? "Resorts"
+                    : adminSection === "packages"
+                    ? "Packages"
+                    : "Destinations"}
+                </span>
                 <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
               </Link>
             </div>
@@ -639,7 +690,10 @@ export default function AdminPage() {
         </div>
 
         {/* SECTION: TOUR PACKAGES */}
-        {adminSection === "packages" && <PackagesAdmin />}
+        {adminSection === "packages" && <PackagesAdmin onCountChange={setPackageCount} />}
+
+        {/* SECTION: DESTINATIONS */}
+        {adminSection === "destinations" && <DestinationsAdmin onCountChange={setDestinationCount} />}
 
         {/* SECTION: RESORTS (TAB 1: ADD OR EDIT RESORT) */}
         {adminSection === "resorts" && activeTab === "add" && (

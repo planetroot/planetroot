@@ -1,30 +1,52 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { DESTINATIONS } from "@/data/destinations";
+import { DESTINATIONS, Destination } from "@/data/destinations";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
-// Exact category label mapping matching reference image
+// Fallback category label mapping
 const DEST_LABELS: Record<string, string> = {
-    wayanad: "Domestic • Resorts",
-    munnar: "Domestic • Highlands",
-    vagamon: "Domestic • Meadows",
-    alleppey: "Domestic • Backwaters",
-    thekkady: "Domestic • Nature Stays",
-    kovalam: "Domestic • Beach Stays",
+  wayanad: "Domestic • Resorts",
+  munnar: "Domestic • Highlands",
+  vagamon: "Domestic • Meadows",
+  alleppey: "Domestic • Backwaters",
+  thekkady: "Domestic • Nature Stays",
+  kovalam: "Domestic • Beach Stays",
 };
 
 export default function DestinationsSection() {
+  const [destinations, setDestinations] = useState<Destination[]>(DESTINATIONS);
   const scrollRef = useRef<HTMLDivElement>(null);
   const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
 
+  const fetchLatestDestinations = useCallback(() => {
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (Array.isArray(data)) {
+          setDestinations(data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    fetchLatestDestinations();
+    return subscribeExpressSync("destinations", fetchLatestDestinations);
+  }, [fetchLatestDestinations]);
+
+  const activeDestinations = destinations.filter((d) => d.featured !== false);
+  const displayList = activeDestinations.length > 0 ? activeDestinations : destinations;
+
   // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el) return;
+    if (!el || displayList.length === 0) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -44,7 +66,7 @@ export default function DestinationsSection() {
           el.scrollLeft += step;
 
           const firstChild = el.children[0] as HTMLElement | undefined;
-          const secondSetChild = el.children[DESTINATIONS.length] as HTMLElement | undefined;
+          const secondSetChild = el.children[displayList.length] as HTMLElement | undefined;
           const loopWidth =
             firstChild && secondSetChild
               ? secondSetChild.offsetLeft - firstChild.offsetLeft
@@ -65,7 +87,7 @@ export default function DestinationsSection() {
 
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
-  }, []);
+  }, [displayList.length]);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -83,10 +105,12 @@ export default function DestinationsSection() {
 
   // Tripled list for infinite continuous loop
   const continuousDestinations = [
-    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set1-${d.id}` })),
-    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set2-${d.id}` })),
-    ...DESTINATIONS.map((d) => ({ ...d, uniqueKey: `set3-${d.id}` })),
+    ...displayList.map((d) => ({ ...d, uniqueKey: `set1-${d.id}` })),
+    ...displayList.map((d) => ({ ...d, uniqueKey: `set2-${d.id}` })),
+    ...displayList.map((d) => ({ ...d, uniqueKey: `set3-${d.id}` })),
   ];
+
+  if (displayList.length === 0) return null;
 
   return (
     <section id="destinations-section" className="py-16 sm:py-20 bg-[#fdfcf8] relative reveal-on-scroll">
@@ -106,13 +130,13 @@ export default function DestinationsSection() {
           </div>
 
           <div>
-            <a
-              href="#destinations-section"
+            <Link
+              href="/destinations"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-black hover:text-black text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -157,7 +181,7 @@ export default function DestinationsSection() {
             className="flex items-center gap-4 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousDestinations.map((dest) => {
-              const label = DEST_LABELS[dest.slug] || "Resorts";
+              const label = dest.categoryLabel || DEST_LABELS[dest.slug] || "Resorts";
               return (
                 <div
                   key={dest.uniqueKey}

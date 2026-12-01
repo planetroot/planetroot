@@ -27,6 +27,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { TourPackage, PackageCategory, ItineraryDay } from "@/data/packages";
+import { broadcastExpressSync } from "@/lib/express-sync";
 
 const PRESET_CATEGORIES: PackageCategory[] = [
   "Kerala",
@@ -81,7 +82,11 @@ const PRESET_PHOTOS = [
   },
 ];
 
-export default function PackagesAdmin() {
+export default function PackagesAdmin({
+  onCountChange,
+}: {
+  onCountChange?: (count: number) => void;
+}) {
   const [activeTab, setActiveTab] = useState<"add" | "list">("list");
   const [packages, setPackages] = useState<TourPackage[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -195,6 +200,7 @@ export default function PackagesAdmin() {
       if (res.ok) {
         const data = await res.json();
         setPackages(data);
+        onCountChange?.(Array.isArray(data) ? data.length : 0);
       }
     } catch (err) {
       console.error("Failed to load packages:", err);
@@ -453,15 +459,16 @@ export default function PackagesAdmin() {
         throw new Error(data.error || "Failed to save package");
       }
 
+      broadcastExpressSync("packages");
       showNotification(
         "success",
         editingPkgId
-          ? `Package "${title}" updated successfully!`
-          : `Package "${title}" created and published!`
+          ? `Package "${title}" updated & synced live!`
+          : `Package "${title}" created & synced live!`
       );
 
       resetForm();
-      fetchPackages();
+      await fetchPackages();
       setActiveTab("list");
     } catch (err: any) {
       showNotification("error", err.message || "Failed to save package");
@@ -486,9 +493,10 @@ export default function PackagesAdmin() {
         throw new Error(data.error || "Failed to delete package");
       }
 
-      showNotification("success", `Package "${pkgTitle}" deleted.`);
+      broadcastExpressSync("packages");
+      showNotification("success", `Package "${pkgTitle}" deleted & synced.`);
       if (editingPkgId === id) resetForm();
-      fetchPackages();
+      await fetchPackages();
     } catch (err: any) {
       showNotification("error", err.message || "Failed to delete package");
     }

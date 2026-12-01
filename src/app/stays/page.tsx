@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Check, ArrowRight } from "lucide-react";
@@ -9,6 +9,7 @@ import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { createWhatsAppUrl } from "@/config/site";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
 const CATEGORIES = [
   "All Stays",
@@ -18,6 +19,7 @@ const CATEGORIES = [
   "Rainforest Treehouse",
   "Mountain Chalet",
   "Beachfront Stay",
+  "Luxury Resort",
 ];
 
 export default function StaysPage() {
@@ -25,19 +27,24 @@ export default function StaysPage() {
   const [selectedCategory, setSelectedCategory] = useState("All Stays");
   const { openEnquiryModal } = useEnquiryModal();
 
-  useEffect(() => {
-    fetch("/api/resorts")
+  const fetchLatestResorts = useCallback(() => {
+    fetch("/api/resorts", { cache: "no-store" })
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch");
         return res.json();
       })
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setResorts(data);
         }
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    fetchLatestResorts();
+    return subscribeExpressSync("resorts", fetchLatestResorts);
+  }, [fetchLatestResorts]);
 
   const filteredResorts =
     selectedCategory === "All Stays"

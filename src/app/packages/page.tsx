@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin, ArrowRight, CheckCircle2 } from "lucide-react";
@@ -9,6 +9,7 @@ import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
 import { createWhatsAppUrl } from "@/config/site";
+import { subscribeExpressSync } from "@/lib/express-sync";
 
 type FilterTab = "All" | "Domestic" | "International" | "Kerala" | "Honeymoon" | "Custom";
 
@@ -26,16 +27,21 @@ export default function PackagesPage() {
   const [packages, setPackages] = useState<TourPackage[]>(TOUR_PACKAGES);
   const { openEnquiryModal } = useEnquiryModal();
 
-  useEffect(() => {
-    fetch("/api/packages")
+  const fetchLatestPackages = useCallback(() => {
+    fetch("/api/packages", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           setPackages(data);
         }
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    fetchLatestPackages();
+    return subscribeExpressSync("packages", fetchLatestPackages);
+  }, [fetchLatestPackages]);
 
   const filteredPackages = packages.filter((pkg) => {
     if (activeTab === "All") return true;

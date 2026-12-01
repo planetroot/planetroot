@@ -5,32 +5,43 @@ import defaultResorts from "@/data/resorts.json";
 
 const RESORTS_FILE_PATH = path.join(process.cwd(), "src", "data", "resorts.json");
 
-let inMemoryResorts: Resort[] | null = null;
+type GlobalResortsStore = typeof globalThis & {
+  __planetroot_resorts?: Resort[];
+  __planetroot_resorts_mtime?: number;
+};
+
+const g = globalThis as GlobalResortsStore;
 
 export function getAllResorts(): Resort[] {
-  if (inMemoryResorts) {
-    return inMemoryResorts;
-  }
-
   try {
     if (fs.existsSync(RESORTS_FILE_PATH)) {
+      const stat = fs.statSync(RESORTS_FILE_PATH);
+      if (g.__planetroot_resorts && g.__planetroot_resorts_mtime === stat.mtimeMs) {
+        return g.__planetroot_resorts;
+      }
       const data = fs.readFileSync(RESORTS_FILE_PATH, "utf-8");
-      inMemoryResorts = JSON.parse(data) as Resort[];
-      return inMemoryResorts;
+      g.__planetroot_resorts = JSON.parse(data) as Resort[];
+      g.__planetroot_resorts_mtime = stat.mtimeMs;
+      return g.__planetroot_resorts;
     }
-  } catch (error) {
+  } catch {
     // Graceful fallback for read-only serverless environments
   }
 
-  inMemoryResorts = (defaultResorts as Resort[]).slice();
-  return inMemoryResorts;
+  if (g.__planetroot_resorts) {
+    return g.__planetroot_resorts;
+  }
+
+  g.__planetroot_resorts = (defaultResorts as Resort[]).slice();
+  return g.__planetroot_resorts;
 }
 
 export function saveAllResorts(resorts: Resort[]): boolean {
-  inMemoryResorts = resorts;
+  g.__planetroot_resorts = resorts;
   try {
     fs.writeFileSync(RESORTS_FILE_PATH, JSON.stringify(resorts, null, 2), "utf-8");
-  } catch (error) {
+    g.__planetroot_resorts_mtime = fs.statSync(RESORTS_FILE_PATH).mtimeMs;
+  } catch {
     // Graceful catch for read-only serverless environments like Vercel
   }
   return true;
@@ -125,13 +136,15 @@ export function updateResort(id: string, updates: Partial<Resort>): Resort | nul
     brochurePdf: updates.brochurePdf !== undefined ? updates.brochurePdf : existing.brochurePdf,
   };
 
-  current[index] = updated;
-  saveAllResorts(current);
+  const nextList = [...current];
+  nextList[index] = updated;
+  saveAllResorts(nextList);
   return updated;
 }
 
 export function deleteResortById(id: string): boolean {
   const current = getAllResorts();
   const updated = current.filter((r) => r.id !== id);
+  if (updated.length === current.length) return false;
   return saveAllResorts(updated);
 }
