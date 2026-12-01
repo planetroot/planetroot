@@ -26,10 +26,6 @@ export default function AboutSection() {
 
           {/* Minimal Professional Composition (Right 6 Columns) */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-2">
-              ABOUT US
-            </p>
-
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#040d1a] tracking-tight leading-[1.12] mb-5">
               Curated Stays &amp; <br />
               <span className="italic font-normal text-stone-700">Seamless Global Journeys.</span>

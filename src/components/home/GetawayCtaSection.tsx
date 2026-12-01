@@ -28,9 +28,6 @@ export default function GetawayCtaSection() {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 text-center lg:text-left">
           {/* Left: Refined Headline & Editorial Copy */}
           <div className="max-w-2xl">
-            <p className="text-[11px] font-medium tracking-[0.3em] uppercase text-stone-400 mb-2.5">
-              BEGIN YOUR JOURNEY
-            </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-light text-white leading-[1.18]">
               Ready to Plan Your <br className="hidden sm:inline" />
               <span className="font-semibold text-white">Next Escape?</span>

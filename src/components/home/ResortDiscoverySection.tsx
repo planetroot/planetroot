@@ -112,9 +112,6 @@ export default function ResortDiscoverySection() {
         {/* Section Header with Left/Right Scroll Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1">
-              VERIFIED LUXURY STAYS
-            </p>
             <h2 className="text-2xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
               Featured <span className="font-semibold text-[#040d1a]">Resorts &amp; Villas</span>
             </h2>

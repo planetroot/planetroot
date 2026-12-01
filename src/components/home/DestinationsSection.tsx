@@ -117,9 +117,6 @@ export default function DestinationsSection() {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1">
-              DISCOVER INSPIRING PLACES
-            </p>
             <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
               Popular <span className="font-semibold text-[#040d1a]">Destinations</span>
             </h2>

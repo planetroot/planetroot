@@ -37,9 +37,6 @@ export default function WhyChooseSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <p className="text-[11px] font-medium tracking-[0.25em] uppercase text-stone-400 mb-2.5">
-            WHY PLANET ROOT
-          </p>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-light tracking-tight text-white">
             Why Travel With <span className="font-semibold text-white">Planet Root</span>
           </h2>

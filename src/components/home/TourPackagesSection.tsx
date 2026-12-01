@@ -65,9 +65,6 @@ export default function TourPackagesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <p className="text-[11px] font-semibold tracking-[0.28em] uppercase text-stone-500 mb-2">
-            CURATED HOLIDAY PACKAGES
-          </p>
           <h2 className="text-3xl sm:text-5xl font-sans font-light tracking-tight text-[#0f172a] leading-tight">
             Handcrafted <span className="font-semibold text-[#040d1a]">Tour Packages</span>
           </h2>

@@ -3,8 +3,6 @@
 import {
   Phone,
   Mail,
-  Clock,
-  ShieldCheck,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import EnquiryForm from "@/components/forms/EnquiryForm";
@@ -28,9 +26,6 @@ export default function HomeEnquirySection() {
           {/* Left Column: Direct Contacts (5 cols) */}
           <div className="lg:col-span-5 space-y-7">
             <div>
-              <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-1.5">
-                CONTACT &amp; ENQUIRIES
-              </p>
               <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight leading-tight">
                 Plan Your Journey With <span className="font-semibold text-[#040d1a]">Our Specialists</span>
               </h2>
@@ -133,22 +128,6 @@ export default function HomeEnquirySection() {
                     Daily travel stories and destination previews
                   </p>
                 </div>
-              </div>
-            </div>
-
-            {/* Operating Hours & Guarantee */}
-            <div className="pt-2 space-y-2.5">
-              <div className="flex items-center gap-2.5 text-xs text-[#56655e]">
-                <Clock className="w-4 h-4 text-stone-700 shrink-0" />
-                <span>
-                  <strong>Operating Hours:</strong> {SITE_CONFIG.workingHours} (24/7 on-trip assistance)
-                </span>
-              </div>
-              <div className="flex items-start gap-2.5 text-xs text-[#56655e] leading-relaxed">
-                <ShieldCheck className="w-4 h-4 text-stone-700 shrink-0 mt-0.5" />
-                <span>
-                  <strong>Verified Availability:</strong> We confirm live availability, room views, and partner rates before you make any commitment.
-                </span>
               </div>
             </div>
           </div>

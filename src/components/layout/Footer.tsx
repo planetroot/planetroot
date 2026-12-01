@@ -51,7 +51,7 @@ export default function Footer() {
             </p>
 
             <p className="text-xs sm:text-sm text-stone-400 font-light leading-relaxed max-w-sm">
-              Handpicked luxury resorts, private pool villas, domestic circuits, and international holiday packages arranged with direct WhatsApp assistance.
+              Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
             </p>
 
             {/* Direct WhatsApp Action: Clean Transparent Button */}
@@ -68,8 +68,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 2. Quick Navigation (Span 2, offset) */}
-          <div className="lg:col-span-2 lg:col-start-7 space-y-3.5">
+          {/* 2. Quick Navigation (Span 3, offset) */}
+          <div className="lg:col-span-3 lg:col-start-7 space-y-3.5">
             <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
               EXPERIENCES
             </h4>
@@ -102,42 +102,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* 3. Top Destinations (Span 2) */}
-          <div className="lg:col-span-2 space-y-3.5">
-            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
-              DESTINATIONS
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Munnar &amp; Wayanad
-                </Link>
-              </li>
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Kashmir &amp; Manali
-                </Link>
-              </li>
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Maldives &amp; Bali
-                </Link>
-              </li>
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Dubai &amp; Singapore
-                </Link>
-              </li>
-              <li>
-                <Link href="/#destinations-section" className="hover:text-white transition-colors">
-                  Alleppey Backwaters
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* 4. Enquiry Directory (Span 2) */}
-          <div className="lg:col-span-2 space-y-3.5">
+          {/* 3. Enquiry Directory (Span 3) */}
+          <div className="lg:col-span-3 space-y-3.5">
             <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
               FOR ENQUIRY
             </h4>
