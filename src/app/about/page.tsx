@@ -36,8 +36,8 @@ export default function AboutPage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="relative aspect-4/3 w-full overflow-hidden rounded-xs border border-[#0e3826]/10 shadow-md">
               <Image
-                src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=85"
-                alt="Luxury Kerala backwater resort curated by Planet Root Travels"
+                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85"
+                alt="Architectural luxury resort curated by Planet Root Travels"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -69,15 +69,15 @@ export default function AboutPage() {
           {/* Editorial Content */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-[#525a55] font-light text-base leading-relaxed font-sans-luxury">
             <p className="text-xl sm:text-2xl font-serif-luxury text-[#181d1a] leading-relaxed">
-              Planet Root Travels brings together exceptional stays, inspiring destinations, and thoughtfully planned holiday experiences.
+              Planet Root Travels curates luxury resort stays, domestic getaways, and bespoke international holiday itineraries.
             </p>
 
             <p>
-              From premium resort escapes, private pool villas, and misty highland chalets in Munnar and Vagamon to serene backwater houseboats in Alleppey and ancient rainforest sanctuaries in Wayanad, we help travelers discover the true, soulful essence of God’s Own Country and beyond.
+              From verified private pool villas and hill retreats across India to tailor-made international tours around the globe, every journey is designed around comfort, privacy, and seamless logistics.
             </p>
 
             <p>
-              Our goal is to make every journey feel effortless, every stay feel special, and every experience become a lasting memory. We operate with a dedicated approach for every enquiry — engaging directly on WhatsApp to listen to your preferences, verify resort standards, and tailor stays to your budget.
+              We work directly with travelers on WhatsApp to understand preferences, secure trusted partner rates, and coordinate every detail from departure to return.
             </p>
 
             <div className="p-6 bg-[#f6f1e8] border border-[#0e3826]/10 rounded-xs my-6">
