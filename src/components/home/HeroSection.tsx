@@ -1,17 +1,44 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
+const HERO_BACKDROPS = [
+  {
+    src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85",
+    alt: "Oceanfront luxury infinity pool sanctuary by Planet Root Travels",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1920&q=85",
+    alt: "Overwater luxury villas and turquoise lagoon holiday escape",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=85",
+    alt: "Twilight architectural boutique resort and private pool retreat",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85",
+    alt: "Golden hour alpine mountain lake and domestic tour vistas",
+  },
+];
+
 export default function HeroSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
   const { openEnquiryModal } = useEnquiryModal();
   const heroRef = useRef<HTMLElement>(null);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_BACKDROPS.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     if (!heroRef.current) return;
@@ -38,18 +65,27 @@ export default function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative w-full bg-[#040d1a] text-white overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20"
     >
-      {/* Background Media Layer with Cinematic Pan */}
+      {/* Background Media Layer — Crossfading Premium Travel Backdrops */}
       <div className="absolute inset-0 z-0 bg-[#040d1a] overflow-hidden">
-        <Image
-          src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=80"
-          alt="Kerala luxury backwaters and holiday escapes by Planet Root Travels"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center filter brightness-[0.38] animate-cinematic-pan"
-        />
+        {HERO_BACKDROPS.map((bg, idx) => (
+          <div
+            key={bg.src}
+            className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${
+              idx === activeSlide ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <Image
+              src={bg.src}
+              alt={bg.alt}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center filter brightness-[0.48] animate-cinematic-pan"
+            />
+          </div>
+        ))}
         {/* Deep atmospheric navy vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/85 via-[#040d1a]/45 to-[#040d1a]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#040d1a]/80 via-[#040d1a]/38 to-[#040d1a]" />
       </div>
 
       {/* 3D Cinematic Volumetric Light Aurora */}
@@ -78,7 +114,7 @@ export default function HeroSection() {
           }
         >
           {/* Minimal Luxury Editorial Headline — Strictly Centered & Free */}
-          <h1 className="w-full font-serif-luxury tracking-[-0.02em] text-white leading-[0.98] mb-6 sm:mb-7 flex flex-col sm:flex-row items-center justify-center sm:gap-5 text-center">
+          <h1 className="w-full font-serif-luxury tracking-[-0.02em] text-white leading-[0.98] mb-9 sm:mb-7 flex flex-col sm:flex-row items-center justify-center sm:gap-5 text-center">
             <span className="text-[4.25rem] sm:text-7xl md:text-8xl font-normal text-white/95 block text-center">
               Beyond
             </span>
@@ -87,8 +123,8 @@ export default function HeroSection() {
             </span>
           </h1>
 
-          {/* Minimal Luxury Subtitle */}
-          <p className="text-[13.5px] sm:text-base md:text-lg text-stone-300/90 font-light max-w-[330px] sm:max-w-xl mx-auto text-center leading-relaxed mb-8 sm:mb-10">
+          {/* Minimal Luxury Subtitle (Desktop / Tablet only — hidden on mobile UI) */}
+          <p className="hidden sm:block text-base md:text-lg text-stone-300/90 font-light max-w-xl mx-auto text-center leading-relaxed mb-10">
             Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
           </p>
 
