@@ -17,51 +17,125 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative w-full bg-[#F7F6F4] text-[#181415] overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-28 sm:pt-32 pb-20 sm:pb-24"
+      className="relative w-full bg-[#FFFFFF] text-[#181415] overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-28 sm:pt-32 pb-20 sm:pb-24"
     >
-      {/* Elegant Minimal White Animated Diagonal Light-Silk Canvas */}
+      {/* Flowing Curvy White Background Animation (Endless Layered Silk Waves) */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-gradient-to-br from-[#F1F0EE] via-[#FFFFFF] to-[#ECEAE6]"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#FAFAFA] to-[#F5F4F2]"
         aria-hidden="true"
       >
-        {/* Diagonal Satin Beam 1 — Broad Luminous Pearl Highlight */}
-        <div
-          className="animate-satin-beam-1 absolute -top-[45%] -left-[35%] w-[180%] h-[190%] opacity-90"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 10%, rgba(255,255,255,0.92) 34%, rgba(230,226,220,0.42) 48%, rgba(255,255,255,0.95) 60%, transparent 82%)",
-          }}
-        />
+        {/* Wave Layer 1: Broad Upper-Mid Pearl Satin Wave */}
+        <div className="animate-curvy-wave-1 absolute inset-y-0 left-0 w-[200%] h-full">
+          <svg
+            viewBox="0 0 2880 900"
+            preserveAspectRatio="none"
+            className="w-full h-full"
+          >
+            <defs>
+              <linearGradient id="curvyRibbonGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#EBE9E5" stopOpacity="0.45" />
+                <stop offset="35%" stopColor="#F5F3F0" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,330 C360,210 720,460 1080,350 C1260,295 1350,310 1440,330 C1800,210 2160,460 2520,350 C2700,295 2790,310 2880,330 L2880,900 L0,900 Z"
+              fill="url(#curvyRibbonGrad1)"
+            />
+            <path
+              d="M0,330 C360,210 720,460 1080,350 C1260,295 1350,310 1440,330 C1800,210 2160,460 2520,350 C2700,295 2790,310 2880,330"
+              fill="none"
+              stroke="#E2DFDA"
+              strokeWidth="1.5"
+              strokeOpacity="0.7"
+            />
+          </svg>
+        </div>
 
-        {/* Diagonal Satin Beam 2 — Soft Architectural Shadow Fold */}
-        <div
-          className="animate-satin-beam-2 absolute -top-[45%] -left-[35%] w-[180%] h-[190%] opacity-85"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 18%, rgba(212,207,201,0.34) 38%, rgba(255,255,255,0.88) 52%, rgba(220,215,209,0.28) 66%, transparent 84%)",
-          }}
-        />
+        {/* Wave Layer 2: Counter-Gliding Intersecting Ribbon Fold */}
+        <div className="animate-curvy-wave-2 absolute inset-y-0 left-0 w-[200%] h-full">
+          <svg
+            viewBox="0 0 2880 900"
+            preserveAspectRatio="none"
+            className="w-full h-full"
+          >
+            <defs>
+              <linearGradient id="curvyRibbonGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stopColor="#E4E1DC" stopOpacity="0.48" />
+                <stop offset="40%" stopColor="#F4F2EE" stopOpacity="0.24" />
+                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0,450 C320,560 720,280 1120,420 C1280,475 1360,465 1440,450 C1760,560 2160,280 2560,420 C2720,475 2800,465 2880,450 L2880,900 L0,900 Z"
+              fill="url(#curvyRibbonGrad2)"
+            />
+            <path
+              d="M0,450 C320,560 720,280 1120,420 C1280,475 1360,465 1440,450 C1760,560 2160,280 2560,420 C2720,475 2800,465 2880,450"
+              fill="none"
+              stroke="#DEDAD3"
+              strokeWidth="1.25"
+              strokeOpacity="0.75"
+            />
+          </svg>
+        </div>
 
-        {/* Diagonal Satin Beam 3 — Crisp Architectural Sunbeam Streak */}
-        <div
-          className="animate-satin-beam-3 absolute -top-[40%] -left-[30%] w-[170%] h-[180%] opacity-80"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent 28%, rgba(255,255,255,0.96) 47%, rgba(184,125,59,0.05) 52%, rgba(255,255,255,0.9) 57%, transparent 74%)",
-          }}
-        />
+        {/* Wave Layer 3: Gentle Vertical-Floating Silky Contour Waves */}
+        <div className="animate-curvy-float absolute inset-0">
+          <div className="animate-curvy-wave-3 absolute inset-y-0 left-0 w-[200%] h-full">
+            <svg
+              viewBox="0 0 2880 900"
+              preserveAspectRatio="none"
+              className="w-full h-full"
+            >
+              <defs>
+                <linearGradient id="curvyRibbonGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#E9E6E0" stopOpacity="0.38" />
+                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.85" />
+                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0,560 C420,430 820,680 1200,520 C1320,470 1380,520 1440,560 C1860,430 2260,680 2640,520 C2760,470 2820,520 2880,560 L2880,900 L0,900 Z"
+                fill="url(#curvyRibbonGrad3)"
+              />
+              {/* Gossamer Curvy Hairline Strokes Matching Reference Flow */}
+              <path
+                d="M0,250 C360,150 720,340 1080,230 C1260,175 1350,220 1440,250 C1800,150 2160,340 2520,230 C2700,175 2790,220 2880,250"
+                fill="none"
+                stroke="#EAE7E2"
+                strokeWidth="1.2"
+                strokeOpacity="0.8"
+              />
+              <path
+                d="M0,560 C420,430 820,680 1200,520 C1320,470 1380,520 1440,560 C1860,430 2260,680 2640,520 C2760,470 2820,520 2880,560"
+                fill="none"
+                stroke="#DFDBD4"
+                strokeWidth="1.35"
+                strokeOpacity="0.68"
+              />
+              <path
+                d="M0,690 C380,770 760,570 1140,660 C1290,695 1370,695 1440,690 C1820,770 2200,570 2580,660 C2730,695 2810,695 2880,690"
+                fill="none"
+                stroke="#E5E1DA"
+                strokeWidth="1.2"
+                strokeOpacity="0.7"
+              />
+            </svg>
+          </div>
+        </div>
 
-        {/* Soft Studio Ambient Center Diffuser */}
+        {/* Soft Studio Luminance Center Diffuser */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 75% 60% at 50% 48%, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 75%)",
+              "radial-gradient(ellipse 70% 55% at 50% 47%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 78%)",
           }}
         />
 
-        {/* Seamless Alabaster Fade into Destinations Section */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
+        {/* Seamless Fade into Destinations Section */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
       </div>
 
       {/* Centered Editorial Content */}
@@ -96,7 +170,7 @@ export default function HeroSection() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/80 hover:bg-white text-[#141112] border border-[#181415]/15 hover:border-[#610D13]/45 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase transition-all duration-300 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.04)] cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/85 hover:bg-white text-[#141112] border border-[#181415]/15 hover:border-[#610D13]/45 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase transition-all duration-300 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.04)] cursor-pointer"
           >
             <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
             <span>For Enquiry</span>
@@ -108,7 +182,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/75 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
           >
             International Packages
           </button>
@@ -116,7 +190,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/75 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
           >
             Domestic Trips
           </button>
@@ -124,7 +198,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => scrollTo("featured-resorts-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/75 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
           >
             Resort Booking
           </button>
@@ -132,7 +206,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/75 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
           >
             Honeymoon Specials
           </button>
@@ -140,7 +214,7 @@ export default function HeroSection() {
           <button
             type="button"
             onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/75 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
           >
             Custom Plan
           </button>

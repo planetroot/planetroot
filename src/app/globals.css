@@ -236,46 +236,51 @@
   animation: floatGentle 6s ease-in-out infinite 1.5s;
 }
 
-/* 3D Cinematic & Elegant White Light-Wave Animations */
-@keyframes satinBeamSweepOne {
+/* Flowing Curvy White Wave Animations (Endless Seamless Loop) */
+@keyframes curvyWaveScroll {
   0% {
-    transform: translate3d(-16%, -6%, 0) rotate(-38deg);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(16%, 6%, 0) rotate(-38deg);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
-@keyframes satinBeamSweepTwo {
+@keyframes curvyWaveReverse {
   0% {
-    transform: translate3d(18%, 8%, 0) rotate(-38deg);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
-    transform: translate3d(-18%, -8%, 0) rotate(-38deg);
+    transform: translate3d(0, 0, 0);
   }
 }
 
-@keyframes satinBeamSweepThree {
-  0% {
-    transform: translate3d(-22%, 4%, 0) rotate(-38deg);
+@keyframes curvyWaveFloat {
+  0%, 100% {
+    transform: translate3d(0, -10px, 0);
   }
-  100% {
-    transform: translate3d(20%, -4%, 0) rotate(-38deg);
+  50% {
+    transform: translate3d(0, 12px, 0);
   }
 }
 
-.animate-satin-beam-1 {
-  animation: satinBeamSweepOne 22s ease-in-out infinite alternate;
+.animate-curvy-wave-1 {
+  animation: curvyWaveScroll 24s linear infinite;
   will-change: transform;
 }
 
-.animate-satin-beam-2 {
-  animation: satinBeamSweepTwo 28s ease-in-out infinite alternate;
+.animate-curvy-wave-2 {
+  animation: curvyWaveReverse 32s linear infinite;
   will-change: transform;
 }
 
-.animate-satin-beam-3 {
-  animation: satinBeamSweepThree 18s ease-in-out infinite alternate;
+.animate-curvy-wave-3 {
+  animation: curvyWaveScroll 19s linear infinite;
+  will-change: transform;
+}
+
+.animate-curvy-float {
+  animation: curvyWaveFloat 11s ease-in-out infinite;
   will-change: transform;
 }
 
