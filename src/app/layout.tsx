@@ -11,8 +11,8 @@ import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 
 export const viewport: Viewport = {
-  themeColor: "#110D0E",
-  colorScheme: "dark light",
+  themeColor: "#FAF8F5",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -117,7 +117,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${absans.variable} ${playfair.variable} ${outfit.variable} ${cormorant.variable} ${bodoni.variable} font-sans-luxury scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#110D0E] text-[#181415] selection:bg-[#610D13] selection:text-white antialiased w-full max-w-full overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#181415] selection:bg-[#610D13] selection:text-white antialiased w-full max-w-full overflow-x-clip">
         <InitialLoader />
         <EnquiryModalProvider>
           <Navbar />

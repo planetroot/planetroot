@@ -25,7 +25,7 @@ export default function InitialLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#110D0E] flex flex-col items-center justify-center transition-opacity duration-400 ease-out pointer-events-none select-none ${
+      className={`fixed inset-0 z-[100] bg-[#FAF8F5] flex flex-col items-center justify-center transition-opacity duration-400 ease-out pointer-events-none select-none ${
         phase === "fading" ? "opacity-0" : "opacity-100"
       }`}
       aria-hidden="true"
@@ -34,7 +34,7 @@ export default function InitialLoader() {
         {/* Crisp Logo Reveal */}
         <div className="animate-logo-reveal flex flex-col items-center">
           <Image
-            src="/images/planroot-logo-light.png"
+            src="/images/planroot-logo.png"
             alt="PlanRoot Travels"
             width={220}
             height={54}
@@ -44,7 +44,7 @@ export default function InitialLoader() {
 
           {/* Minimal Rotating Loader */}
           <svg
-            className="w-6 h-6 animate-loader-rotate text-[#E2BC84]"
+            className="w-6 h-6 animate-loader-rotate text-[#610D13]"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"

@@ -38,7 +38,7 @@
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: #110D0E;
+    background-color: #FAF8F5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -48,7 +48,7 @@
   }
 
   body {
-    background-color: #110D0E;
+    background-color: #FAF8F5;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: clip;
@@ -236,7 +236,49 @@
   animation: floatGentle 6s ease-in-out infinite 1.5s;
 }
 
-/* 3D Cinematic Hero Animations */
+/* 3D Cinematic & Elegant White Light-Wave Animations */
+@keyframes satinBeamSweepOne {
+  0% {
+    transform: translate3d(-16%, -6%, 0) rotate(-38deg);
+  }
+  100% {
+    transform: translate3d(16%, 6%, 0) rotate(-38deg);
+  }
+}
+
+@keyframes satinBeamSweepTwo {
+  0% {
+    transform: translate3d(18%, 8%, 0) rotate(-38deg);
+  }
+  100% {
+    transform: translate3d(-18%, -8%, 0) rotate(-38deg);
+  }
+}
+
+@keyframes satinBeamSweepThree {
+  0% {
+    transform: translate3d(-22%, 4%, 0) rotate(-38deg);
+  }
+  100% {
+    transform: translate3d(20%, -4%, 0) rotate(-38deg);
+  }
+}
+
+.animate-satin-beam-1 {
+  animation: satinBeamSweepOne 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-satin-beam-2 {
+  animation: satinBeamSweepTwo 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.animate-satin-beam-3 {
+  animation: satinBeamSweepThree 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 @keyframes cinematicPan {
   0% {
     transform: scale(1.05) translate3d(0, 0, 0);
