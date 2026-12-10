@@ -1,20 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 export default function InitialLoader() {
-  const [fading, setFading] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [phase, setPhase] = useState<"showing" | "fading" | "hidden">("showing");
 
   useEffect(() => {
     const fadeTimer = setTimeout(() => {
-      setFading(true);
-    }, 900);
+      setPhase("fading");
+    }, 650);
 
     const removeTimer = setTimeout(() => {
-      setVisible(false);
-    }, 1400);
+      setPhase("hidden");
+    }, 1050);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -22,59 +21,46 @@ export default function InitialLoader() {
     };
   }, []);
 
-  if (!visible) return null;
+  if (phase === "hidden") return null;
 
   return (
     <div
-      aria-hidden="true"
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1C0408] transition-opacity duration-500 ease-out ${
-        fading ? "opacity-0 pointer-events-none" : "opacity-100"
+      className={`fixed inset-0 z-[100] bg-[#110D0E] flex flex-col items-center justify-center transition-opacity duration-400 ease-out pointer-events-none select-none ${
+        phase === "fading" ? "opacity-0" : "opacity-100"
       }`}
+      aria-hidden="true"
     >
-      {/* Subtle burgundy-bronze ambient glow */}
-      <div
-        className="pointer-events-none absolute w-72 h-72 rounded-full blur-[95px]"
-        style={{
-          background: "radial-gradient(circle, rgba(184, 125, 59, 0.14) 0%, rgba(97, 13, 19, 0.12) 50%, transparent 75%)",
-        }}
-      />
+      <div className="relative flex flex-col items-center justify-center">
+        {/* Crisp Logo Reveal */}
+        <div className="animate-logo-reveal flex flex-col items-center">
+          <Image
+            src="/images/planroot-logo-light.png"
+            alt="PlanRoot Travels"
+            width={220}
+            height={54}
+            priority
+            className="h-11 sm:h-14 w-auto object-contain mb-5"
+          />
 
-      <div className="relative flex flex-col items-center animate-logo-reveal">
-        <Image
-          src="/images/planroot-logo-light.png"
-          alt="PlanRoot Travels"
-          width={240}
-          height={64}
-          priority
-          className="h-10 sm:h-12 w-auto object-contain mb-7"
-        />
-
-        {/* Minimal Precision Rotating Ring */}
-        <div className="relative w-7 h-7 sm:w-8 sm:h-8">
+          {/* Minimal Rotating Loader */}
           <svg
-            viewBox="0 0 36 36"
-            className="w-full h-full animate-loader-rotate"
+            className="w-6 h-6 animate-loader-rotate text-[#E2BC84]"
+            viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <defs>
-              <linearGradient id="planroot-spinner-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#E2BC84" stopOpacity="0" />
-                <stop offset="50%" stopColor="#B87D3B" stopOpacity="0.65" />
-                <stop offset="100%" stopColor="#FFF7ED" stopOpacity="1" />
-              </linearGradient>
-            </defs>
             <circle
-              cx="18"
-              cy="18"
-              r="15"
-              stroke="rgba(255,255,255,0.1)"
-              strokeWidth="1.5"
+              cx="12"
+              cy="12"
+              r="9.5"
+              stroke="currentColor"
+              strokeOpacity="0.16"
+              strokeWidth="1.6"
             />
             <path
-              d="M 18 3 A 15 15 0 0 1 33 18"
-              stroke="url(#planroot-spinner-grad)"
-              strokeWidth="1.5"
+              d="M12 2.5C17.2467 2.5 21.5 6.75329 21.5 12"
+              stroke="currentColor"
+              strokeWidth="1.6"
               strokeLinecap="round"
             />
           </svg>

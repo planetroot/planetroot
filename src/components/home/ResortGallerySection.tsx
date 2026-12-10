@@ -103,11 +103,11 @@ export default function ResortGallerySection() {
   ];
 
   return (
-    <section id="resort-gallery-section" className="py-20 sm:py-28 bg-[#FCF9F6] overflow-hidden reveal-on-scroll">
+    <section id="resort-gallery-section" className="py-20 sm:py-28 bg-[#FAF8F5] overflow-hidden reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight">
             Resorts, Villas &amp; <span className="font-semibold text-[#610D13]">Tours Gallery</span>
           </h2>
           <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
@@ -178,7 +178,7 @@ export default function ResortGallerySection() {
         <div className="mt-10 sm:mt-12 flex justify-center">
           <Link
             href="/stays"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-stone-300 hover:border-black bg-white hover:bg-[#1C0408] text-stone-800 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-stone-300 hover:border-black bg-white hover:bg-[#110D0E] text-stone-800 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
           >
             <span>View All Photos</span>
             <ArrowRight className="w-4 h-4" />

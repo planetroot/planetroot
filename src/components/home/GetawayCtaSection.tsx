@@ -11,7 +11,7 @@ export default function GetawayCtaSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
   return (
-    <section className="relative w-full py-18 sm:py-24 overflow-hidden bg-[#1C0408] text-white">
+    <section className="relative w-full py-18 sm:py-24 overflow-hidden bg-[#110D0E] text-white">
       {/* Background Image: Luxury cinematic escape */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -21,7 +21,7 @@ export default function GetawayCtaSection() {
           sizes="100vw"
           className="object-cover object-center opacity-25"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1C0408] via-[#1C0408]/85 to-[#1C0408]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#110D0E] via-[#110D0E]/85 to-[#110D0E]" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -43,9 +43,9 @@ export default function GetawayCtaSection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FCF9F6] hover:bg-[#E2BC84] text-[#1C0408] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-xl hover:scale-105 duration-200 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FAF8F5] hover:bg-[#E2BC84] text-[#110D0E] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-xl hover:scale-105 duration-200 whitespace-nowrap cursor-pointer"
             >
-              <WhatsAppIcon className="w-4 h-4 text-[#1C0408]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#110D0E]" />
               <span>Contact on WhatsApp</span>
             </a>
 

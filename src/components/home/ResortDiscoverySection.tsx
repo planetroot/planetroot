@@ -112,7 +112,7 @@ export default function ResortDiscoverySection() {
         {/* Section Header with Left/Right Scroll Controls */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+            <h2 className="text-2xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight">
               Featured <span className="font-semibold text-[#610D13]">Resorts &amp; Villas</span>
             </h2>
             <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
@@ -143,7 +143,7 @@ export default function ResortDiscoverySection() {
 
             <Link
               href="/stays"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#1C0408] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#110D0E] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer"
             >
               <span>View All</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -185,7 +185,7 @@ export default function ResortDiscoverySection() {
                   className="block cursor-pointer"
                 >
                   {/* Resort Photograph (Compact Height) */}
-                  <div className="relative h-[165px] sm:h-[180px] w-full overflow-hidden bg-[#24060B]">
+                  <div className="relative h-[165px] sm:h-[180px] w-full overflow-hidden bg-[#161112]">
                     <Image
                       src={resort.heroImage}
                       alt={resort.name}
@@ -210,7 +210,7 @@ export default function ResortDiscoverySection() {
 
                   {/* Minimal Title Bar */}
                   <div className="p-4 pb-1">
-                    <h3 className="text-sm sm:text-base font-sans font-semibold text-[#1F0B0E] group-hover:text-black transition-colors leading-snug line-clamp-1">
+                    <h3 className="text-sm sm:text-base font-sans font-semibold text-[#181415] group-hover:text-black transition-colors leading-snug line-clamp-1">
                       {resort.name}
                     </h3>
                   </div>
@@ -223,7 +223,7 @@ export default function ResortDiscoverySection() {
                       <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
                         Starting Price
                       </span>
-                      <p className="text-xs sm:text-sm font-bold text-[#1F0B0E]">
+                      <p className="text-xs sm:text-sm font-bold text-[#181415]">
                         {resort.pricePerNight}
                       </p>
                     </div>
@@ -242,7 +242,7 @@ export default function ResortDiscoverySection() {
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-[#610D13] hover:bg-[#1C0408] text-white text-[11px] font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-[#610D13] hover:bg-[#110D0E] text-white text-[11px] font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                       <span>WhatsApp</span>
@@ -310,7 +310,7 @@ export default function ResortDiscoverySection() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Starting Price</p>
-                  <p className="text-2xl font-bold text-[#1F0B0E]">{selectedResort.pricePerNight}</p>
+                  <p className="text-2xl font-bold text-[#181415]">{selectedResort.pricePerNight}</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
@@ -325,9 +325,9 @@ export default function ResortDiscoverySection() {
                         stayType: resortToEnquire.category,
                       });
                     }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B87D3B] hover:bg-[#E2BC84] text-[#24060B] text-xs font-semibold tracking-wider transition-all shadow-md cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B87D3B] hover:bg-[#E2BC84] text-[#161112] text-xs font-semibold tracking-wider transition-all shadow-md cursor-pointer"
                   >
-                    <WhatsAppIcon className="w-4 h-4 text-[#24060B]" />
+                    <WhatsAppIcon className="w-4 h-4 text-[#161112]" />
                     <span>Enquire on WhatsApp</span>
                   </button>
                 </div>

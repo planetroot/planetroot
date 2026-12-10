@@ -9,12 +9,14 @@ import { subscribeExpressSync } from "@/lib/express-sync";
 
 // Fallback category label mapping
 const DEST_LABELS: Record<string, string> = {
-  wayanad: "Domestic • Resorts",
-  munnar: "Domestic • Highlands",
-  vagamon: "Domestic • Meadows",
-  alleppey: "Domestic • Backwaters",
-  thekkady: "Domestic • Nature Stays",
-  kovalam: "Domestic • Beach Stays",
+  kerala: "Domestic • Backwaters & Hills",
+  goa: "Domestic • Coastal Villas",
+  dubai: "International • Skyline Luxury",
+  kashmir: "Domestic • Valleys & Lakes",
+  manali: "Domestic • Alpine Peaks",
+  rajasthan: "Domestic • Heritage Palaces",
+  maldives: "International • Overwater Villas",
+  bali: "International • Tropical Villas",
 };
 
 export default function DestinationsSection() {
@@ -112,15 +114,15 @@ export default function DestinationsSection() {
   if (displayList.length === 0) return null;
 
   return (
-    <section id="destinations-section" className="py-16 sm:py-20 bg-[#FCF9F6] relative reveal-on-scroll">
+    <section id="destinations-section" className="py-16 sm:py-20 bg-[#FAF8F5] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight">
               <span className="font-semibold text-[#610D13]">Destinations</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-[#5A4246] font-light">
+            <p className="mt-1 text-xs sm:text-sm text-[#5E5456] font-light">
               Experience handpicked destinations across South India, the Himalayas, and international getaways
             </p>
           </div>

@@ -5,7 +5,7 @@ import { EXPERIENCES } from "@/data/experiences";
 
 export default function ExperiencesSection() {
   return (
-    <section className="py-24 sm:py-32 bg-[#1C0408] text-[#FCF9F6] relative overflow-hidden">
+    <section className="py-24 sm:py-32 bg-[#110D0E] text-[#FAF8F5] relative overflow-hidden">
       {/* Decorative ambient lighting */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-[#610D13]/60 rounded-full blur-3xl pointer-events-none" />
 
@@ -18,7 +18,7 @@ export default function ExperiencesSection() {
           <h2 className="text-3xl sm:text-5xl font-serif-luxury text-white tracking-tight leading-tight">
             Curated Travel Experiences
           </h2>
-          <p className="mt-4 text-base sm:text-lg text-[#FCF9F6]/80 font-light leading-relaxed font-sans-luxury">
+          <p className="mt-4 text-base sm:text-lg text-[#FAF8F5]/80 font-light leading-relaxed font-sans-luxury">
             From secluded mountain pool villas and Ayurvedic wellness retreats to tranquil backwater houseboats and guided plantation walks.
           </p>
           <div className="divider-luxury-light w-32 mx-auto mt-6" />
@@ -42,11 +42,11 @@ export default function ExperiencesSection() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1C0408] via-[#1C0408]/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#110D0E] via-[#110D0E]/40 to-transparent" />
                 
                 {/* Floating Feeling Pill */}
                 <div className="absolute top-4 left-4">
-                  <span className="text-[10px] uppercase font-semibold tracking-widest px-3 py-1 bg-[#1C0408]/85 text-[#E2BC84] border border-[#B87D3B]/30 backdrop-blur-xs">
+                  <span className="text-[10px] uppercase font-semibold tracking-widest px-3 py-1 bg-[#110D0E]/85 text-[#E2BC84] border border-[#B87D3B]/30 backdrop-blur-xs">
                     {exp.feeling}
                   </span>
                 </div>
@@ -57,7 +57,7 @@ export default function ExperiencesSection() {
                 <h3 className="text-xl sm:text-2xl font-serif-luxury text-white mb-2 group-hover:text-[#E2BC84] transition-colors">
                   {exp.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#FCF9F6]/70 font-light leading-relaxed mb-4">
+                <p className="text-xs sm:text-sm text-[#FAF8F5]/70 font-light leading-relaxed mb-4">
                   {exp.editorialText}
                 </p>
 

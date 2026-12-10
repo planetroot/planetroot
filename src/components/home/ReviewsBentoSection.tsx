@@ -65,7 +65,7 @@ export default function ReviewsBentoSection() {
   const { openEnquiryModal } = useEnquiryModal();
 
   return (
-    <section id="reviews-section" className="py-20 sm:py-28 bg-[#1C0408] text-white relative overflow-hidden">
+    <section id="reviews-section" className="py-20 sm:py-28 bg-[#110D0E] text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -91,7 +91,7 @@ export default function ReviewsBentoSection() {
           {REVIEWS.map((review) => (
             <div
               key={review.id}
-              className={`${review.colSpan} relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#24060B]/90 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-xl flex flex-col justify-between group`}
+              className={`${review.colSpan} relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#161112]/90 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-xl flex flex-col justify-between group`}
             >
               <div>
                 {/* Top Row: Stars + Verified Badge */}

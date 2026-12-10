@@ -291,7 +291,7 @@ export default function EnquiryForm({
         <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-400 mb-1.5">
           BESPOKE RESERVATIONS
         </p>
-        <h3 className="text-2xl sm:text-3xl font-sans font-light text-[#1F0B0E] tracking-tight">
+        <h3 className="text-2xl sm:text-3xl font-sans font-light text-[#181415] tracking-tight">
           {formTitle}
         </h3>
         <p className="mt-2 text-xs sm:text-sm text-stone-500 font-light leading-relaxed font-sans">
@@ -317,7 +317,7 @@ export default function EnquiryForm({
                   href={generatedWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#1C0408] text-white text-xs font-semibold rounded-full hover:bg-black transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#110D0E] text-white text-xs font-semibold rounded-full hover:bg-black transition-colors"
                 >
                   <span>Re-open WhatsApp Chat</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -359,10 +359,10 @@ export default function EnquiryForm({
                   if (errors.fullName) setErrors({ ...errors, fullName: "" });
                 }}
                 placeholder="e.g. Rahul Sharma"
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1C0408]/10 transition-all ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#110D0E]/10 transition-all ${
                   errors.fullName
                     ? "border-red-400 focus:border-red-500"
-                    : "border-stone-200 focus:border-[#1C0408]"
+                    : "border-stone-200 focus:border-[#110D0E]"
                 }`}
               />
               {errors.fullName && (
@@ -382,7 +382,7 @@ export default function EnquiryForm({
                 <select
                   value={countryCode}
                   onChange={(e) => setCountryCode(e.target.value)}
-                  className="px-3 py-3 text-xs bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 font-medium shrink-0 cursor-pointer"
+                  className="px-3 py-3 text-xs bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 font-medium shrink-0 cursor-pointer"
                 >
                   {COUNTRY_CODES.map((c) => (
                     <option key={c.code} value={c.code}>
@@ -398,10 +398,10 @@ export default function EnquiryForm({
                     if (errors.whatsappNumber) setErrors({ ...errors, whatsappNumber: "" });
                   }}
                   placeholder="9876543210"
-                  className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1C0408]/10 transition-all ${
+                  className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#110D0E]/10 transition-all ${
                     errors.whatsappNumber
                       ? "border-red-400 focus:border-red-500"
-                    : "border-stone-200 focus:border-[#1C0408]"
+                    : "border-stone-200 focus:border-[#110D0E]"
                   }`}
                 />
               </div>
@@ -426,10 +426,10 @@ export default function EnquiryForm({
                   if (errors.email) setErrors({ ...errors, email: "" });
                 }}
                 placeholder="rahul@example.com"
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#1C0408]/10 transition-all ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#110D0E]/10 transition-all ${
                   errors.email
                     ? "border-red-400 focus:border-red-500"
-                    : "border-stone-200 focus:border-[#1C0408]"
+                    : "border-stone-200 focus:border-[#110D0E]"
                 }`}
               />
               {errors.email && (
@@ -462,7 +462,7 @@ export default function EnquiryForm({
                   setDestination(e.target.value);
                   if (errors.destination) setErrors({ ...errors, destination: "" });
                 }}
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 cursor-pointer ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 cursor-pointer ${
                   errors.destination ? "border-red-400" : "border-stone-200"
                 }`}
               >
@@ -491,7 +491,7 @@ export default function EnquiryForm({
                 value={resortOrProperty}
                 onChange={(e) => setResortOrProperty(e.target.value)}
                 placeholder="e.g. Zeno Village / Any suitable"
-                className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408]"
+                className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E]"
               />
             </div>
 
@@ -506,7 +506,7 @@ export default function EnquiryForm({
                   setTripType(e.target.value);
                   if (errors.tripType) setErrors({ ...errors, tripType: "" });
                 }}
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 cursor-pointer ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 cursor-pointer ${
                   errors.tripType ? "border-red-400" : "border-stone-200"
                 }`}
               >
@@ -532,7 +532,7 @@ export default function EnquiryForm({
               <select
                 value={stayType}
                 onChange={(e) => setStayType(e.target.value)}
-                className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 cursor-pointer"
+                className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 cursor-pointer"
               >
                 {STAY_TYPE_OPTIONS.map((st) => (
                   <option key={st} value={st}>
@@ -558,7 +558,7 @@ export default function EnquiryForm({
                     setCheckOutDate("");
                   }
                 }}
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 cursor-pointer ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 cursor-pointer ${
                   errors.checkInDate ? "border-red-400" : "border-stone-200"
                 }`}
               />
@@ -583,7 +583,7 @@ export default function EnquiryForm({
                   setCheckOutDate(e.target.value);
                   if (errors.checkOutDate) setErrors({ ...errors, checkOutDate: "" });
                 }}
-                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] text-stone-800 cursor-pointer ${
+                className={`w-full px-4 py-3 text-sm bg-stone-50/70 border rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] text-stone-800 cursor-pointer ${
                   errors.checkOutDate ? "border-red-400" : "border-stone-200"
                 }`}
               />
@@ -594,7 +594,7 @@ export default function EnquiryForm({
                 </p>
               )}
               {checkInDate && checkOutDate && checkOutDate > checkInDate && (
-                <p className="mt-1 text-[11px] text-[#1C0408] font-medium">
+                <p className="mt-1 text-[11px] text-[#110D0E] font-medium">
                   Stay duration: {calculateDurationNights()} night(s)
                 </p>
               )}
@@ -725,7 +725,7 @@ export default function EnquiryForm({
                   onClick={() => setBudgetBasis("Entire Stay")}
                   className={`px-3 py-1 text-xs font-medium transition-all rounded-full cursor-pointer ${
                     budgetBasis === "Entire Stay"
-                      ? "bg-[#1C0408] text-white shadow-xs"
+                      ? "bg-[#110D0E] text-white shadow-xs"
                       : "text-stone-600 hover:text-black"
                   }`}
                 >
@@ -736,7 +736,7 @@ export default function EnquiryForm({
                   onClick={() => setBudgetBasis("Per Night")}
                   className={`px-3 py-1 text-xs font-medium transition-all rounded-full cursor-pointer ${
                     budgetBasis === "Per Night"
-                      ? "bg-[#1C0408] text-white shadow-xs"
+                      ? "bg-[#110D0E] text-white shadow-xs"
                       : "text-stone-600 hover:text-black"
                   }`}
                 >
@@ -754,7 +754,7 @@ export default function EnquiryForm({
                   onClick={() => setBudget(opt)}
                   className={`px-3.5 py-2.5 text-xs font-medium rounded-xl border transition-all text-center cursor-pointer ${
                     budget === opt
-                      ? "bg-[#1C0408] text-white border-[#1C0408] shadow-sm font-semibold"
+                      ? "bg-[#110D0E] text-white border-[#110D0E] shadow-sm font-semibold"
                       : "bg-stone-50/70 text-stone-700 border-stone-200 hover:border-stone-400"
                   }`}
                 >
@@ -774,7 +774,7 @@ export default function EnquiryForm({
               value={specialRequirements}
               onChange={(e) => setSpecialRequirements(e.target.value)}
               placeholder="Tell us about your preferences, such as a private pool, honeymoon decoration, mountain view, children’s facilities, extra bed, or other requirements."
-              className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] placeholder:text-stone-400"
+              className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] placeholder:text-stone-400"
             />
           </div>
 
@@ -788,7 +788,7 @@ export default function EnquiryForm({
               value={additionalMessage}
               onChange={(e) => setAdditionalMessage(e.target.value)}
               placeholder="Any other details or questions you'd like our travel team to know?"
-              className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#1C0408] placeholder:text-stone-400"
+              className="w-full px-4 py-3 text-sm bg-stone-50/70 border border-stone-200 rounded-xl focus:bg-white focus:outline-hidden focus:border-[#110D0E] placeholder:text-stone-400"
             />
           </div>
         </div>
@@ -797,7 +797,7 @@ export default function EnquiryForm({
         <div className="pt-2">
           <button
             type="submit"
-            className="w-full py-3.5 sm:py-4 px-6 bg-[#610D13] hover:bg-[#1C0408] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2.5 group cursor-pointer"
+            className="w-full py-3.5 sm:py-4 px-6 bg-[#610D13] hover:bg-[#110D0E] text-white font-semibold text-xs sm:text-sm tracking-wider uppercase rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center justify-center gap-2.5 group cursor-pointer"
           >
             <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
             <span>Send Enquiry on WhatsApp</span>

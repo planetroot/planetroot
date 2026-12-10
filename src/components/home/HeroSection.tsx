@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
@@ -29,28 +29,14 @@ const HERO_BACKDROPS = [
 export default function HeroSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
   const { openEnquiryModal } = useEnquiryModal();
-  const heroRef = useRef<HTMLElement>(null);
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_BACKDROPS.length);
-    }, 5500);
+    }, 6000);
     return () => clearInterval(timer);
   }, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!heroRef.current) return;
-    const rect = heroRef.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setMouseOffset({ x, y });
-  };
-
-  const handleMouseLeave = () => {
-    setMouseOffset({ x: 0, y: 0 });
-  };
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -59,14 +45,11 @@ export default function HeroSection() {
 
   return (
     <section
-      ref={heroRef}
       id="home"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative w-full bg-[#1C0408] text-white overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20"
+      className="relative w-full bg-[#110D0E] text-[#FAF8F5] overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-28 sm:pt-32 pb-20 sm:pb-24"
     >
-      {/* Background Media Layer — Crossfading Premium Travel Backdrops */}
-      <div className="absolute inset-0 z-0 bg-[#1C0408] overflow-hidden">
+      {/* Background Media Layer — Film-Grade Hospitality Photography */}
+      <div className="absolute inset-0 z-0 bg-[#110D0E] overflow-hidden">
         {HERO_BACKDROPS.map((bg, idx) => (
           <div
             key={bg.src}
@@ -80,119 +63,115 @@ export default function HeroSection() {
               fill
               priority={idx === 0}
               sizes="100vw"
-              className="object-cover object-center filter brightness-[0.46] animate-cinematic-pan"
+              className="object-cover object-center brightness-[0.52] contrast-[1.04] animate-cinematic-pan"
             />
           </div>
         ))}
-        {/* Deep atmospheric burgundy vignette */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1C0408]/85 via-[#1C0408]/42 to-[#1C0408]" />
+        {/* Clean Architectural Vignette — Neutral Smoked Charcoal preserving true colors */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#110D0E]/75 via-[#110D0E]/28 to-[#110D0E]/92" />
       </div>
 
-      {/* 3D Cinematic Volumetric Light Aurora — Warm Bronze & Deep Burgundy */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div
-          className="absolute w-[520px] sm:w-[950px] h-[340px] sm:h-[520px] rounded-full blur-[90px] sm:blur-[130px] animate-cinematic-glow transition-transform duration-700 ease-out"
-          style={{
-            top: "44%",
-            left: "50%",
-            transform: `translate(-50%, -50%) translate3d(${mouseOffset.x * 40}px, ${mouseOffset.y * 30}px, 0)`,
-            background: "radial-gradient(circle, rgba(184, 125, 59, 0.2) 0%, rgba(126, 20, 28, 0.16) 45%, rgba(28, 4, 8, 0) 75%)",
-          }}
-        />
-      </div>
-
+      {/* Centered Editorial Content */}
       <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center justify-center text-center">
-        {/* Main Hero Header with subtle desktop-only 3D tilt */}
-        <div
-          className="transition-transform duration-300 ease-out w-full flex flex-col items-center justify-center text-center"
-          style={
-            mouseOffset.x !== 0 || mouseOffset.y !== 0
-              ? {
-                  transform: `perspective(1000px) rotateY(${mouseOffset.x * 4}deg) rotateX(${-mouseOffset.y * 4}deg)`,
-                }
-              : undefined
-          }
-        >
-          {/* Architectural Editorial Headline — Bodoni Moda Luxury Display */}
-          <h1 className="w-full font-hero-display tracking-[-0.025em] text-[#FCF9F6] leading-[0.96] mb-9 sm:mb-7 flex flex-col sm:flex-row items-center justify-center sm:gap-5 text-center">
-            <span className="text-[4.15rem] sm:text-7xl md:text-8xl font-normal text-[#FCF9F6] block text-center">
-              Beyond
-            </span>
-            <span className="text-[4.35rem] sm:text-7xl md:text-8xl italic font-medium bg-gradient-to-b from-[#FFFDFB] via-[#F4E6D6] to-[#D6A366] bg-clip-text text-transparent block text-center px-2 pb-1">
-              borders.
-            </span>
-          </h1>
+        {/* Absans Display Headline — Crisp Swiss-Architectural Hospitality Typography */}
+        <h1 className="w-full font-hero-display font-normal tracking-[-0.035em] leading-[0.94] mb-8 sm:mb-7 flex flex-col sm:flex-row items-center justify-center sm:gap-4 text-center">
+          <span className="text-[3.85rem] sm:text-7xl md:text-[5.5rem] text-[#FAF8F5] block text-center">
+            Beyond
+          </span>
+          <span className="text-[3.85rem] sm:text-7xl md:text-[5.5rem] text-[#E2BC84] block text-center">
+            borders.
+          </span>
+        </h1>
 
-          {/* Minimal Luxury Subtitle (Desktop / Tablet only — hidden on mobile UI) */}
-          <p className="hidden sm:block text-base md:text-lg text-stone-200/90 font-light max-w-xl mx-auto text-center leading-relaxed mb-10">
-            Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
-          </p>
+        {/* Minimal Luxury Subtitle (Desktop / Tablet only — hidden on mobile UI) */}
+        <p className="hidden sm:block text-[15px] md:text-[17px] text-[#FAF8F5]/85 font-light max-w-xl mx-auto text-center leading-relaxed tracking-[0.01em] mb-10">
+          Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
+        </p>
 
-          {/* Action Buttons: Luminous Champagne Bronze + Burgundy Glass */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-8 sm:mb-9 w-full max-w-[280px] sm:max-w-none mx-auto">
-            <button
-              type="button"
-              onClick={() => scrollTo("packages-section")}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#FCF9F6] hover:bg-[#E2BC84] text-[#1C0408] font-semibold text-[11px] sm:text-xs tracking-[0.14em] uppercase transition-all duration-300 shadow-xl hover:scale-105 cursor-pointer"
-            >
-              <span>Explore Stays &amp; Packages</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        {/* Primary Action Row — Crisp Architectural Contrast */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-9 sm:mb-10 w-full max-w-[285px] sm:max-w-none mx-auto">
+          <button
+            type="button"
+            onClick={() => scrollTo("packages-section")}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#FAF8F5] hover:bg-[#E2BC84] text-[#110D0E] font-semibold text-[11px] sm:text-xs tracking-[0.14em] uppercase transition-colors duration-300 shadow-lg cursor-pointer"
+          >
+            <span>Explore Stays &amp; Packages</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
 
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13]/40 hover:bg-[#610D13]/75 text-white border border-[#E2BC84]/40 hover:border-[#E2BC84] text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase transition-all duration-300 backdrop-blur-md cursor-pointer"
-            >
-              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-              <span>For Enquiry</span>
-            </a>
-          </div>
-
-          {/* Ultra-Minimal Transparent White Service Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-[360px] sm:max-w-2xl mx-auto">
-            <button
-              type="button"
-              onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#E2BC84]/25 text-white/90 hover:text-[#FFF7ED] border border-white/20 hover:border-[#E2BC84]/50 text-[11px] sm:text-xs font-normal tracking-wide transition-all backdrop-blur-md cursor-pointer"
-            >
-              International Packages
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#E2BC84]/25 text-white/90 hover:text-[#FFF7ED] border border-white/20 hover:border-[#E2BC84]/50 text-[11px] sm:text-xs font-normal tracking-wide transition-all backdrop-blur-md cursor-pointer"
-            >
-              Domestic Trips
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollTo("featured-resorts-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#E2BC84]/25 text-white/90 hover:text-[#FFF7ED] border border-white/20 hover:border-[#E2BC84]/50 text-[11px] sm:text-xs font-normal tracking-wide transition-all backdrop-blur-md cursor-pointer"
-            >
-              Resort Booking
-            </button>
-
-            <button
-              type="button"
-              onClick={() => scrollTo("packages-section")}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#E2BC84]/25 text-white/90 hover:text-[#FFF7ED] border border-white/20 hover:border-[#E2BC84]/50 text-[11px] sm:text-xs font-normal tracking-wide transition-all backdrop-blur-md cursor-pointer"
-            >
-              Honeymoon Specials
-            </button>
-
-            <button
-              type="button"
-              onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
-              className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 hover:bg-[#E2BC84]/25 text-white/90 hover:text-[#FFF7ED] border border-white/20 hover:border-[#E2BC84]/50 text-[11px] sm:text-xs font-normal tracking-wide transition-all backdrop-blur-md cursor-pointer"
-            >
-              Custom Plan
-            </button>
-          </div>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#110D0E]/55 hover:bg-[#610D13] text-[#FAF8F5] border border-[#E2BC84]/45 hover:border-[#E2BC84] text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase transition-all duration-300 backdrop-blur-md cursor-pointer"
+          >
+            <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+            <span>For Enquiry</span>
+          </a>
         </div>
+
+        {/* Single-Color Translucent White Service Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-[360px] sm:max-w-2xl mx-auto">
+          <button
+            type="button"
+            onClick={() => scrollTo("packages-section")}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/95 border border-white/25 hover:border-white/50 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md cursor-pointer"
+          >
+            International Packages
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollTo("packages-section")}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/95 border border-white/25 hover:border-white/50 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md cursor-pointer"
+          >
+            Domestic Trips
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollTo("featured-resorts-section")}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/95 border border-white/25 hover:border-white/50 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md cursor-pointer"
+          >
+            Resort Booking
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollTo("packages-section")}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/95 border border-white/25 hover:border-white/50 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md cursor-pointer"
+          >
+            Honeymoon Specials
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
+            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/[0.08] hover:bg-white/[0.18] text-white/95 border border-white/25 hover:border-white/50 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md cursor-pointer"
+          >
+            Custom Plan
+          </button>
+        </div>
+      </div>
+
+      {/* Subtle Architectural Slide Progress Rail */}
+      <div
+        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2"
+        aria-hidden="true"
+      >
+        {HERO_BACKDROPS.map((bg, idx) => (
+          <button
+            key={bg.src}
+            type="button"
+            onClick={() => setActiveSlide(idx)}
+            tabIndex={-1}
+            className={`h-[2px] rounded-full transition-all duration-500 cursor-pointer ${
+              idx === activeSlide
+                ? "w-8 bg-[#E2BC84]"
+                : "w-3 bg-white/30 hover:bg-white/50"
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

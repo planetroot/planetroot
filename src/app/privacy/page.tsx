@@ -8,31 +8,31 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="pt-28 pb-24 bg-[#FCF9F6] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#FAF8F5] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
             Legal & Governance
           </span>
-          <h1 className="text-3xl sm:text-5xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+          <h1 className="text-3xl sm:text-5xl font-serif-luxury text-[#181415] tracking-tight">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-xs uppercase tracking-widest text-[#8A6F73]">
+          <p className="mt-3 text-xs uppercase tracking-widest text-[#85797B]">
             Effective Date: October 2026 | PlanRoot Travels
           </p>
           <div className="w-24 h-[1px] bg-[#B87D3B] mt-6" />
         </div>
 
-        <div className="space-y-8 text-sm text-[#5A4246] font-light leading-relaxed font-sans-luxury">
+        <div className="space-y-8 text-sm text-[#5E5456] font-light leading-relaxed font-sans-luxury">
           <section className="space-y-3">
-            <h2 className="text-xl font-serif-luxury text-[#1F0B0E]">1. Commitment to Client Confidentiality</h2>
+            <h2 className="text-xl font-serif-luxury text-[#181415]">1. Commitment to Client Confidentiality</h2>
             <p>
               At PlanRoot Travels (“we”, “our”), we hold the privacy and trust of our travelers with highest reverence. This Privacy Policy outlines our transparent protocols regarding the collection, handling, and protection of your personal travel details when you interact with our website, submit holiday enquiries, or engage with our private travel directors.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-serif-luxury text-[#1F0B0E]">2. Information We Collect</h2>
+            <h2 className="text-xl font-serif-luxury text-[#181415]">2. Information We Collect</h2>
             <p>
               To curate bespoke stays and coordinate verified resort reservations, we collect the following information provided voluntarily by you:
             </p>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-serif-luxury text-[#1F0B0E]">3. How Your Information is Utilized</h2>
+            <h2 className="text-xl font-serif-luxury text-[#181415]">3. How Your Information is Utilized</h2>
             <p>
               Your personal data is utilized strictly for the purpose of fulfilling your luxury travel arrangements:
             </p>
@@ -56,14 +56,14 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-serif-luxury text-[#1F0B0E]">4. Data Security & Storage</h2>
+            <h2 className="text-xl font-serif-luxury text-[#181415]">4. Data Security & Storage</h2>
             <p>
               We implement industry-standard encryption protocols and secure internal access controls to safeguard your data against unauthorized access, disclosure, or accidental destruction.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-serif-luxury text-[#1F0B0E]">5. Inquiries & Data Rights</h2>
+            <h2 className="text-xl font-serif-luxury text-[#181415]">5. Inquiries & Data Rights</h2>
             <p>
               You maintain the absolute right to inspect, update, or request the deletion of your personal records from our active reservation systems at any time. For questions regarding this policy, please reach out to our team at:
             </p>

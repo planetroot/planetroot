@@ -20,13 +20,13 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function HomeEnquirySection() {
   return (
-    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#FCF9F6] relative reveal-on-scroll">
+    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#FAF8F5] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Contacts (5 cols) */}
           <div className="lg:col-span-5 space-y-7">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight leading-tight">
                 Plan Your Journey With <span className="font-semibold text-[#610D13]">Our Specialists</span>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
@@ -49,7 +49,7 @@ export default function HomeEnquirySection() {
                     href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
+                    className="text-base font-semibold text-[#181415] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
                     {SITE_CONFIG.whatsappDisplay}
                   </a>
@@ -72,7 +72,7 @@ export default function HomeEnquirySection() {
                   </p>
                   <a
                     href={`tel:${SITE_CONFIG.phone}`}
-                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
+                    className="text-base font-semibold text-[#181415] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
                     {SITE_CONFIG.phoneDisplay}
                   </a>
@@ -95,7 +95,7 @@ export default function HomeEnquirySection() {
                   </p>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors break-all block mt-0.5"
+                    className="text-base font-semibold text-[#181415] hover:text-[#610D13] transition-colors break-all block mt-0.5"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -120,7 +120,7 @@ export default function HomeEnquirySection() {
                     href={SITE_CONFIG.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
+                    className="text-sm font-semibold text-[#181415] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
                     @planroottravels
                   </a>

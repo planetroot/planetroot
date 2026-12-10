@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-28 pb-24 bg-[#FCF9F6] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#FAF8F5] min-h-screen">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] mb-2.5">
             ABOUT US
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#181415] tracking-tight">
             Rooted in Discovery. <span className="text-[#B87D3B]">Beyond Borders.</span>
           </h1>
           <p className="mt-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#610D13]">
@@ -67,8 +67,8 @@ export default function AboutPage() {
           </div>
 
           {/* Editorial Content */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-[#5A4246] font-light text-base leading-relaxed font-sans-luxury">
-            <p className="text-xl sm:text-2xl font-serif-luxury text-[#1F0B0E] leading-relaxed">
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-[#5E5456] font-light text-base leading-relaxed font-sans-luxury">
+            <p className="text-xl sm:text-2xl font-serif-luxury text-[#181415] leading-relaxed">
               PlanRoot Travels curates luxury resort stays, domestic getaways, and bespoke international holiday itineraries.
             </p>
 
@@ -80,19 +80,19 @@ export default function AboutPage() {
               We work directly with travelers on WhatsApp to understand preferences, secure trusted partner rates, and coordinate every detail from departure to return.
             </p>
 
-            <div className="p-6 bg-[#F5EDE5] border border-[#610D13]/10 rounded-xs my-6">
+            <div className="p-6 bg-[#F4EFE9] border border-[#610D13]/10 rounded-xs my-6">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-[#610D13] mb-2 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#610D13]" />
                 <span>Our Quality Standard</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#5A4246] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#5E5456] leading-relaxed">
                 Every property in our portfolio is evaluated for location quality, guest privacy, clean amenities, and dependable hospitality before we recommend it.
               </p>
             </div>
 
             <div className="pt-4 border-t border-[#610D13]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
-                <p className="text-xs uppercase tracking-widest text-[#8A6F73]">For Enquiry</p>
+                <p className="text-xs uppercase tracking-widest text-[#85797B]">For Enquiry</p>
                 <a
                   href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                   target="_blank"

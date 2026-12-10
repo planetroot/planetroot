@@ -2,37 +2,37 @@
 
 @layer base {
   :root {
-    /* PlanRoot Imperial Burgundy Palette */
-    --color-burgundy-deep: #1C0408;
+    /* PlanRoot Smoked Obsidian & Signature Burgundy Palette */
+    --color-burgundy-deep: #110D0E;
     --color-burgundy: #610D13;
-    --color-burgundy-surface: #2B070C;
+    --color-burgundy-surface: #1A1314;
     --color-burgundy-light: #7E141C;
 
     /* Warm Champagne Bronze-Gold (Logo Accent) */
     --color-gold: #B87D3B;
     --color-gold-light: #E2BC84;
     --color-gold-dark: #8E5B24;
-    --color-gold-pale: #F6ECE0;
+    --color-gold-pale: #F6EFE6;
 
-    /* Warm Porcelain & Ivory Surfaces */
-    --color-ivory: #FCF9F6;
-    --color-cream: #F5EDE5;
-    --color-cream-dark: #EDE2D8;
+    /* Architectural Alabaster & Warm Stone Surfaces */
+    --color-ivory: #FAF8F5;
+    --color-cream: #F4EFE9;
+    --color-cream-dark: #EAE2D9;
 
-    /* Deep Burgundy Charcoal Typography */
-    --color-charcoal: #1F0B0E;
-    --color-charcoal-mid: #3D1D22;
-    --color-charcoal-muted: #5A4246;
-    --color-charcoal-light: #8A6F73;
+    /* Executive Charcoal Typography */
+    --color-charcoal: #181415;
+    --color-charcoal-mid: #332B2C;
+    --color-charcoal-muted: #5E5456;
+    --color-charcoal-light: #85797B;
 
-    --border-subtle: rgba(97, 13, 19, 0.12);
+    --border-subtle: rgba(24, 20, 21, 0.09);
     --border-gold: rgba(184, 125, 59, 0.38);
   }
 
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: #1C0408;
+    background-color: #110D0E;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -42,7 +42,7 @@
   }
 
   body {
-    background-color: #1C0408;
+    background-color: #110D0E;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: clip;
@@ -60,7 +60,7 @@
 
 /* Editorial & Architectural Typography Styles */
 .font-hero-display {
-  font-family: var(--font-bodoni), var(--font-cormorant), "Bodoni Moda", "Didot", Georgia, serif;
+  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-serif-luxury {
@@ -86,7 +86,7 @@
   justify-content: center;
   gap: 0.5rem;
   background-color: #610D13;
-  color: #FCF9F6;
+  color: #FAF8F5;
   padding: 0.875rem 2rem;
   font-size: 0.875rem;
   font-weight: 500;
@@ -108,7 +108,7 @@
   justify-content: center;
   gap: 0.5rem;
   background-color: #B87D3B;
-  color: #1C0408;
+  color: #110D0E;
   padding: 0.875rem 2rem;
   font-size: 0.875rem;
   font-weight: 600;
@@ -180,7 +180,7 @@
 .flip-card-lux-back {
   transform: rotateY(180deg) translate3d(0, 0, 0);
   -webkit-transform: rotateY(180deg) translate3d(0, 0, 0);
-  background: #24060B;
+  background: #161112;
 }
 
 /* Custom subtle scrollbar */

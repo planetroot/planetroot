@@ -57,7 +57,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
   const directWhatsAppUrl = createWhatsAppUrl(quickEnquiryText);
 
   return (
-    <div className="pt-24 pb-24 bg-[#FCF9F6]">
+    <div className="pt-24 pb-24 bg-[#FAF8F5]">
       {/* Top Back Link */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
         <Link
@@ -83,24 +83,24 @@ export default async function PackageDetailPage({ params }: PageProps) {
                 <span>{pkg.destination}</span>
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#181415] tracking-tight">
               {pkg.title}
             </h1>
-            <p className="mt-2 text-sm text-[#5A4246] font-light">
-              Ideal for: <strong className="text-[#1F0B0E]">{pkg.idealFor}</strong>
+            <p className="mt-2 text-sm text-[#5E5456] font-light">
+              Ideal for: <strong className="text-[#181415]">{pkg.idealFor}</strong>
             </p>
           </div>
 
           <div className="lg:text-right flex flex-col items-start lg:items-end gap-2">
             <div>
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-[#8A6F73] block">
+              <span className="text-[10px] font-semibold tracking-widest uppercase text-[#85797B] block">
                 Starting Rate
               </span>
               <p className="text-2xl font-serif-luxury font-semibold text-[#610D13] mt-0.5">
                 {pkg.startingPrice}
               </p>
               {pkg.priceNote && (
-                <p className="text-[11px] text-[#5A4246] mt-1 max-w-xs">{pkg.priceNote}</p>
+                <p className="text-[11px] text-[#5E5456] mt-1 max-w-xs">{pkg.priceNote}</p>
               )}
             </div>
 
@@ -161,23 +161,23 @@ export default async function PackageDetailPage({ params }: PageProps) {
               <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                 Journey Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#1F0B0E] mb-4">
+              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#181415] mb-4">
                 The Narrative of the Trip
               </h2>
-              <p className="text-sm sm:text-base text-[#5A4246] font-light leading-relaxed font-sans-luxury">
+              <p className="text-sm sm:text-base text-[#5E5456] font-light leading-relaxed font-sans-luxury">
                 {pkg.overview}
               </p>
             </div>
 
             {/* 2. Advisory Notice (if any) */}
             {pkg.advisoryNotice && (
-              <div className="p-6 bg-[#F5EDE5] border border-[#B87D3B]/40 rounded-xs flex items-start gap-3">
+              <div className="p-6 bg-[#F4EFE9] border border-[#B87D3B]/40 rounded-xs flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-[#610D13] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-xs uppercase font-semibold text-[#610D13] tracking-wider">
                     Important Travel Requirement
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#5A4246] leading-relaxed mt-1">
+                  <p className="text-xs sm:text-sm text-[#5E5456] leading-relaxed mt-1">
                     {pkg.advisoryNotice}
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
               <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                 Detailed Itinerary
               </span>
-              <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-6">
+              <h2 className="text-2xl font-serif-luxury text-[#181415] mb-6">
                 Day-by-Day Experience
               </h2>
 
@@ -200,19 +200,19 @@ export default async function PackageDetailPage({ params }: PageProps) {
                     className="p-6 bg-white border border-[#610D13]/10 rounded-xs shadow-xs"
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#610D13] bg-[#F5EDE5] px-3 py-1 rounded-xs">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#610D13] bg-[#F4EFE9] px-3 py-1 rounded-xs">
                         Day {day.day}
                       </span>
-                      <span className="text-xs text-[#8A6F73]">
-                        Meals: <strong className="text-[#1F0B0E]">{day.mealsIncluded}</strong>
+                      <span className="text-xs text-[#85797B]">
+                        Meals: <strong className="text-[#181415]">{day.mealsIncluded}</strong>
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-serif-luxury text-[#1F0B0E] mb-2">
+                    <h3 className="text-lg font-serif-luxury text-[#181415] mb-2">
                       {day.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#5A4246] font-light leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-[#5E5456] font-light leading-relaxed mb-4">
                       {day.description}
                     </p>
 
@@ -220,7 +220,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
                       {day.highlights.map((item, idx) => (
                         <span
                           key={idx}
-                          className="text-[11px] text-[#610D13] bg-[#F5EDE5] px-2.5 py-1 rounded-xs"
+                          className="text-[11px] text-[#610D13] bg-[#F4EFE9] px-2.5 py-1 rounded-xs"
                         >
                           ✓ {item}
                         </span>
@@ -238,7 +238,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
                   <Check className="w-4 h-4 text-[#B87D3B]" />
                   <span>Curated Inclusions</span>
                 </h3>
-                <ul className="space-y-2 text-xs text-[#5A4246]">
+                <ul className="space-y-2 text-xs text-[#5E5456]">
                   {pkg.inclusions.map((inc, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#B87D3B] mt-1 shrink-0" />

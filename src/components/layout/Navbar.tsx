@@ -100,7 +100,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#1C0408]/92 backdrop-blur-xl border-b border-[#E2BC84]/15 text-white py-3 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#110D0E]/92 backdrop-blur-xl border-b border-[#E2BC84]/15 text-white py-3 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
@@ -149,7 +149,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E2BC84]/30 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#1C0408] text-xs font-medium tracking-wider transition-all duration-300 shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E2BC84]/30 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#110D0E] text-xs font-medium tracking-wider transition-all duration-300 shadow-xs cursor-pointer"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
@@ -158,7 +158,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => openEnquiryModal({})}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E2BC84] hover:bg-white text-[#1C0408] text-xs font-semibold tracking-wider uppercase transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E2BC84] hover:bg-white text-[#110D0E] text-xs font-semibold tracking-wider uppercase transition-all shadow-md cursor-pointer"
               >
                 <span>For Enquiry</span>
               </button>
@@ -170,7 +170,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-[#E2BC84]/35 text-white hover:bg-[#E2BC84] hover:text-[#1C0408] flex items-center gap-1.5 transition-all"
+                className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-[#E2BC84]/35 text-white hover:bg-[#E2BC84] hover:text-[#110D0E] flex items-center gap-1.5 transition-all"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
@@ -191,7 +191,7 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#1C0408] text-white min-h-[100dvh]">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#110D0E] text-white min-h-[100dvh]">
           {/* Header */}
           <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E2BC84]/15 bg-black/30">
             <Link
@@ -240,9 +240,9 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-[#E2BC84] text-[#1C0408] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-white"
+                className="w-full py-3.5 rounded-full bg-[#E2BC84] text-[#110D0E] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-white"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#1C0408]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#110D0E]" />
                 <span>Chat on WhatsApp</span>
               </a>
 

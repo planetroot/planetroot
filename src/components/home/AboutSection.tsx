@@ -8,7 +8,7 @@ export default function AboutSection() {
   const { openEnquiryModal } = useEnquiryModal();
 
   return (
-    <section id="about-section" className="py-16 sm:py-24 bg-[#FCF9F6] overflow-hidden reveal-on-scroll">
+    <section id="about-section" className="py-16 sm:py-24 bg-[#FAF8F5] overflow-hidden reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Editorial Visual (Left 6 Columns) */}
@@ -26,7 +26,7 @@ export default function AboutSection() {
 
           {/* Minimal Professional Composition (Right 6 Columns) */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#1C0408] tracking-tight leading-[1.12] mb-5">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#110D0E] tracking-tight leading-[1.12] mb-5">
               Curated Stays &amp; <br />
               <span className="italic font-normal text-stone-700">Seamless Global Journeys.</span>
             </h2>
@@ -43,7 +43,7 @@ export default function AboutSection() {
             {/* Clean Minimal 3-Pillar Overview */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-y border-stone-200/80 mb-7">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1C0408]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
                   Resorts &amp; Villas
                 </p>
                 <p className="text-xs text-stone-500 font-light mt-1">
@@ -51,7 +51,7 @@ export default function AboutSection() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1C0408]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
                   Domestic Trips
                 </p>
                 <p className="text-xs text-stone-500 font-light mt-1">
@@ -59,7 +59,7 @@ export default function AboutSection() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#1C0408]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
                   International
                 </p>
                 <p className="text-xs text-stone-500 font-light mt-1">
@@ -71,7 +71,7 @@ export default function AboutSection() {
             {/* Minimal Signature & CTA */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#1C0408]">
+                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#110D0E]">
                   PLANROOT TRAVELS
                 </p>
                 <p className="text-xs text-stone-500 mt-0.5">Beyond Borders</p>
@@ -80,7 +80,7 @@ export default function AboutSection() {
               <button
                 type="button"
                 onClick={() => openEnquiryModal({ destination: "Anywhere in the World" })}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#610D13] hover:bg-[#1C0408] text-white text-xs font-medium uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#610D13] hover:bg-[#110D0E] text-white text-xs font-medium uppercase tracking-wider transition-all shadow-md cursor-pointer"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>Plan Your Trip</span>

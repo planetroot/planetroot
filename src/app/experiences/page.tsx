@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencesPage() {
   return (
-    <div className="pt-28 pb-24 bg-[#1C0408] text-[#FCF9F6] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#110D0E] text-[#FAF8F5] min-h-screen">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
         <div className="text-center max-w-3xl mx-auto">
@@ -22,7 +22,7 @@ export default function ExperiencesPage() {
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-white tracking-tight">
             Distinctive Ways to Travel
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#FCF9F6]/80 font-light leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-[#FAF8F5]/80 font-light leading-relaxed">
             From secluded rainforest pool villas and restorative Ayurvedic treatments to private backwater cruises and highland plantation walks.
           </p>
           <div className="divider-luxury-light w-28 mx-auto mt-6" />
@@ -49,7 +49,7 @@ export default function ExperiencesPage() {
                     className="object-cover transition-transform duration-700 hover:scale-105"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-semibold tracking-widest uppercase px-3.5 py-1 bg-[#1C0408]/90 text-[#E2BC84] border border-[#B87D3B]/30">
+                    <span className="text-[10px] font-semibold tracking-widest uppercase px-3.5 py-1 bg-[#110D0E]/90 text-[#E2BC84] border border-[#B87D3B]/30">
                       {exp.feeling}
                     </span>
                   </div>
@@ -66,7 +66,7 @@ export default function ExperiencesPage() {
                   <p className="text-sm font-serif-luxury italic text-[#E2BC84] mb-5">
                     “{exp.tagline}”
                   </p>
-                  <p className="text-sm text-[#FCF9F6]/80 font-light leading-relaxed mb-6">
+                  <p className="text-sm text-[#FAF8F5]/80 font-light leading-relaxed mb-6">
                     {exp.editorialText}
                   </p>
 

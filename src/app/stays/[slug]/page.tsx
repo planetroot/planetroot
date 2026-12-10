@@ -59,7 +59,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
   const directWhatsAppUrl = createWhatsAppUrl(quickEnquiryText);
 
   return (
-    <div className="pt-24 pb-24 bg-[#FCF9F6]">
+    <div className="pt-24 pb-24 bg-[#FAF8F5]">
       {/* Top Back Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
         <Link
@@ -82,7 +82,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                 <span>{resort.destination}</span>
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#181415] tracking-tight">
               {resort.name}
             </h1>
             <p className="mt-2 text-base text-[#610D13] font-serif-luxury italic">
@@ -93,14 +93,14 @@ export default async function ResortDetailPage({ params }: PageProps) {
           <div className="lg:text-right flex flex-col items-start lg:items-end gap-2">
             {resort.pricePerNight && (
               <div>
-                <span className="text-[10px] font-semibold tracking-widest uppercase text-[#8A6F73] block">
+                <span className="text-[10px] font-semibold tracking-widest uppercase text-[#85797B] block">
                   Starting Rate
                 </span>
                 <p className="text-2xl font-serif-luxury font-semibold text-[#610D13]">
                   {resort.pricePerNight}
                 </p>
                 {resort.priceNote && (
-                  <p className="text-[11px] text-[#5A4246] mt-0.5 max-w-xs">{resort.priceNote}</p>
+                  <p className="text-[11px] text-[#5E5456] mt-0.5 max-w-xs">{resort.priceNote}</p>
                 )}
               </div>
             )}
@@ -135,7 +135,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
               className="object-cover"
             />
             <div className="absolute top-4 left-4">
-              <span className="text-xs font-semibold tracking-widest uppercase px-3.5 py-1.5 bg-[#610D13] text-[#FCF9F6] shadow-sm">
+              <span className="text-xs font-semibold tracking-widest uppercase px-3.5 py-1.5 bg-[#610D13] text-[#FAF8F5] shadow-sm">
                 {resort.category}
               </span>
             </div>
@@ -171,13 +171,13 @@ export default async function ResortDetailPage({ params }: PageProps) {
               <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                 Property Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#1F0B0E] mb-4">
+              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#181415] mb-4">
                 About This Property
               </h2>
-              <p className="text-sm sm:text-base text-[#5A4246] font-light leading-relaxed mb-6 font-sans-luxury">
+              <p className="text-sm sm:text-base text-[#5E5456] font-light leading-relaxed mb-6 font-sans-luxury">
                 {resort.longDescription}
               </p>
-              <div className="p-4 bg-[#F5EDE5] border-l-2 border-[#610D13] rounded-xs text-xs text-[#5A4246] leading-relaxed">
+              <div className="p-4 bg-[#F4EFE9] border-l-2 border-[#610D13] rounded-xs text-xs text-[#5E5456] leading-relaxed">
                 <strong>Location Context:</strong> {resort.locationSummary}
               </div>
             </div>
@@ -188,7 +188,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                 <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                   Distinctive Features
                 </span>
-                <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-6">
+                <h2 className="text-2xl font-serif-luxury text-[#181415] mb-6">
                   Curated Property Highlights
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -198,7 +198,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                       className="p-4 bg-white border border-[#610D13]/10 rounded-xs flex items-start gap-3"
                     >
                       <Check className="w-4 h-4 text-[#610D13] shrink-0 mt-0.5" />
-                      <p className="text-xs sm:text-sm text-[#1F0B0E] font-light leading-snug">
+                      <p className="text-xs sm:text-sm text-[#181415] font-light leading-snug">
                         {hl}
                       </p>
                     </div>
@@ -213,7 +213,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                 <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                   Accommodations
                 </span>
-                <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-6">
+                <h2 className="text-2xl font-serif-luxury text-[#181415] mb-6">
                   Villas & Suites Available
                 </h2>
                 <div className="space-y-6">
@@ -234,7 +234,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                       <div className="p-6 md:w-7/12 flex flex-col justify-between">
                         <div>
                           <div className="flex items-center justify-between gap-2 mb-2">
-                            <h3 className="text-xl font-serif-luxury text-[#1F0B0E]">
+                            <h3 className="text-xl font-serif-luxury text-[#181415]">
                               {villa.name}
                             </h3>
                             {villa.priceIndication && (
@@ -244,7 +244,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                             )}
                           </div>
 
-                          <div className="grid grid-cols-2 gap-2 text-xs text-[#5A4246] mb-4">
+                          <div className="grid grid-cols-2 gap-2 text-xs text-[#5E5456] mb-4">
                             <div className="flex items-center gap-1.5">
                               <Maximize2 className="w-3.5 h-3.5 text-[#B87D3B]" />
                               <span>{villa.size}</span>
@@ -253,10 +253,10 @@ export default async function ResortDetailPage({ params }: PageProps) {
                               <Users className="w-3.5 h-3.5 text-[#B87D3B]" />
                               <span>{villa.occupancy}</span>
                             </div>
-                            <div className="col-span-2 text-[11px] text-[#8A6F73]">
+                            <div className="col-span-2 text-[11px] text-[#85797B]">
                               <strong>Bedding:</strong> {villa.bedType}
                             </div>
-                            <div className="col-span-2 text-[11px] text-[#8A6F73]">
+                            <div className="col-span-2 text-[11px] text-[#85797B]">
                               <strong>View:</strong> {villa.view}
                             </div>
                           </div>
@@ -265,7 +265,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                             {villa.features.map((feat, i) => (
                               <span
                                 key={i}
-                                className="text-[10px] text-[#610D13] bg-[#F5EDE5] px-2 py-0.5 rounded-xs"
+                                className="text-[10px] text-[#610D13] bg-[#F4EFE9] px-2 py-0.5 rounded-xs"
                               >
                                 {feat}
                               </span>
@@ -285,7 +285,7 @@ export default async function ResortDetailPage({ params }: PageProps) {
                 <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-[#B87D3B] mb-1.5">
                   PROPERTY GALLERY
                 </p>
-                <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-5">
+                <h2 className="text-2xl font-serif-luxury text-[#181415] mb-5">
                   Experience {resort.name} in Photos
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -313,14 +313,14 @@ export default async function ResortDetailPage({ params }: PageProps) {
                 <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                   Facilities
                 </span>
-                <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-6">
+                <h2 className="text-2xl font-serif-luxury text-[#181415] mb-6">
                   Verified On-Site Amenities
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {resort.verifiedAmenities.map((am, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center gap-2.5 p-3 bg-white border border-[#610D13]/10 text-xs text-[#1F0B0E]"
+                      className="flex items-center gap-2.5 p-3 bg-white border border-[#610D13]/10 text-xs text-[#181415]"
                     >
                       <Check className="w-3.5 h-3.5 text-[#610D13] shrink-0" />
                       <span>{am}</span>
@@ -332,23 +332,23 @@ export default async function ResortDetailPage({ params }: PageProps) {
 
             {/* 5. Policies & Arrival Information */}
             <div className="p-6 bg-white border border-[#610D13]/15 rounded-xs space-y-4">
-              <h3 className="text-lg font-serif-luxury text-[#1F0B0E] border-b border-[#610D13]/10 pb-3">
+              <h3 className="text-lg font-serif-luxury text-[#181415] border-b border-[#610D13]/10 pb-3">
                 Reservation Terms & Arrival Information
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                 <div>
-                  <span className="font-semibold text-[#1F0B0E] block">Check-in / Check-out:</span>
-                  <p className="text-[#5A4246] mt-0.5">
+                  <span className="font-semibold text-[#181415] block">Check-in / Check-out:</span>
+                  <p className="text-[#5E5456] mt-0.5">
                     Check-in: {resort.policies.checkIn} | Check-out: {resort.policies.checkOut}
                   </p>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#1F0B0E] block">Cancellation Policy:</span>
-                  <p className="text-[#5A4246] mt-0.5">{resort.policies.cancellation}</p>
+                  <span className="font-semibold text-[#181415] block">Cancellation Policy:</span>
+                  <p className="text-[#5E5456] mt-0.5">{resort.policies.cancellation}</p>
                 </div>
                 <div className="sm:col-span-2">
-                  <span className="font-semibold text-[#1F0B0E] block">Child & Family Policy:</span>
-                  <p className="text-[#5A4246] mt-0.5">{resort.policies.childPolicy}</p>
+                  <span className="font-semibold text-[#181415] block">Child & Family Policy:</span>
+                  <p className="text-[#5E5456] mt-0.5">{resort.policies.childPolicy}</p>
                 </div>
                 {resort.policies.additionalNote && (
                   <div className="sm:col-span-2 pt-2 border-t border-[#610D13]/10 text-[11px] text-[#610D13]">
@@ -371,11 +371,11 @@ export default async function ResortDetailPage({ params }: PageProps) {
               />
 
               {/* Direct Enquiry Contact Card */}
-              <div className="bg-[#F5EDE5] border border-[#B87D3B]/30 p-6 rounded-xs">
+              <div className="bg-[#F4EFE9] border border-[#B87D3B]/30 p-6 rounded-xs">
                 <p className="text-xs uppercase tracking-widest font-semibold text-[#B87D3B] mb-1.5">
                   Direct Support for Enquiry
                 </p>
-                <p className="text-xs text-[#5A4246] leading-relaxed mb-4">
+                <p className="text-xs text-[#5E5456] leading-relaxed mb-4">
                   Prefer a quick chat? Talk directly with our travel director about customized dates or special arrangements.
                 </p>
                 <div className="space-y-2 text-xs">

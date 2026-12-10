@@ -61,11 +61,11 @@ export default function TourPackagesSection() {
   const displayPackages = filtered.slice(0, 9);
 
   return (
-    <section id="packages-section" className="py-20 sm:py-28 bg-[#FAF6F2] text-[#1F0B0E] relative reveal-on-scroll">
+    <section id="packages-section" className="py-20 sm:py-28 bg-[#FFFFFF] text-[#181415] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl font-serif-luxury tracking-tight text-[#1F0B0E] leading-tight">
+          <h2 className="text-3xl sm:text-5xl font-serif-luxury tracking-tight text-[#181415] leading-tight">
             Handcrafted <span className="font-semibold text-[#610D13]">Tour Packages</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
@@ -120,7 +120,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
                       {/* Photo Header */}
-                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-[#24060B] shrink-0">
+                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-[#161112] shrink-0">
                         <Image
                           src={pkg.heroImage}
                           alt={pkg.title}
@@ -147,7 +147,7 @@ export default function TourPackagesSection() {
                       {/* Front Body - Minimal and uncluttered */}
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#1F0B0E] leading-snug line-clamp-2">
+                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#181415] leading-snug line-clamp-2">
                             {pkg.title}
                           </h3>
                         </div>
@@ -158,7 +158,7 @@ export default function TourPackagesSection() {
                             <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
                               Starting Price
                             </span>
-                            <span className="text-sm sm:text-base font-bold text-[#1F0B0E]">
+                            <span className="text-sm sm:text-base font-bold text-[#181415]">
                               {pkg.startingPrice}
                             </span>
                           </div>
@@ -174,7 +174,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     {/* BACK OF CARD (Nightingale 3D Reveal) */}
                     {/* ==================================================== */}
-                    <div className="flip-card-lux-back bg-[#1C0408] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
+                    <div className="flip-card-lux-back bg-[#110D0E] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
                       <div>
                         {/* Header */}
                         <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
@@ -272,7 +272,7 @@ export default function TourPackagesSection() {
         <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13] hover:bg-[#1C0408] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13] hover:bg-[#110D0E] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg cursor-pointer"
           >
             <span>View All {allPackages.length} Tour Packages</span>
             <ArrowRight className="w-4 h-4" />

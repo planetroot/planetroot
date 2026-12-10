@@ -27,7 +27,7 @@ export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#1C0408] text-[#FCF9F6] border-t border-[#E2BC84]/15 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
+    <footer className="bg-[#110D0E] text-[#FAF8F5] border-t border-[#E2BC84]/15 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
@@ -60,7 +60,7 @@ export default function Footer() {
                 href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2BC84]/35 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#1C0408] text-xs font-medium uppercase tracking-wider transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2BC84]/35 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#110D0E] text-xs font-medium uppercase tracking-wider transition-all duration-300"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>Chat on WhatsApp</span>

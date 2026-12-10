@@ -33,7 +33,7 @@ const PILLARS = [
 
 export default function WhyChooseSection() {
   return (
-    <section id="why-choose-section" className="py-20 sm:py-24 bg-[#1C0408] text-white relative overflow-hidden reveal-on-scroll">
+    <section id="why-choose-section" className="py-20 sm:py-24 bg-[#110D0E] text-white relative overflow-hidden reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
