@@ -44,11 +44,11 @@ export default function AmbientCanvas() {
       pulseOffset: Math.random() * Math.PI * 2,
     }));
 
-    // Large soft ambient orbs (Nightingale palette: Gold + Sky Blue + Emerald)
+    // Large soft ambient orbs (PlanRoot palette: Bronze Gold + Deep Burgundy + Warm Rose Cream)
     const orbs = [
-      { x: width * 0.2, y: height * 0.3, vx: 0.15, vy: 0.12, radius: 420, color: "rgba(212, 175, 55, 0.035)" },
-      { x: width * 0.8, y: height * 0.2, vx: -0.12, vy: 0.18, radius: 480, color: "rgba(56, 189, 248, 0.03)" },
-      { x: width * 0.5, y: height * 0.8, vx: 0.18, vy: -0.15, radius: 400, color: "rgba(52, 211, 153, 0.025)" },
+      { x: width * 0.2, y: height * 0.3, vx: 0.15, vy: 0.12, radius: 420, color: "rgba(184, 125, 59, 0.04)" },
+      { x: width * 0.8, y: height * 0.2, vx: -0.12, vy: 0.18, radius: 480, color: "rgba(97, 13, 19, 0.05)" },
+      { x: width * 0.5, y: height * 0.8, vx: 0.18, vy: -0.15, radius: 400, color: "rgba(226, 188, 132, 0.03)" },
     ];
 
     const render = () => {

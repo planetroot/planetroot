@@ -27,7 +27,7 @@ export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#040d1a] text-[#fcfbf7] border-t border-white/10 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
+    <footer className="bg-[#1C0408] text-[#FCF9F6] border-t border-[#E2BC84]/15 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Main Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
@@ -38,19 +38,19 @@ export default function Footer() {
               className="inline-block transition-opacity hover:opacity-85 cursor-pointer"
             >
               <Image
-                src="/images/planet-root-logo-gold-trimmed.png"
-                alt="PLANET ROOT — Beyond Borders"
+                src="/images/planroot-logo-light.png"
+                alt="PLANROOT — Beyond Borders"
                 width={240}
-                height={55}
-                className="h-9 sm:h-10 w-auto object-contain drop-shadow-sm"
+                height={58}
+                className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm"
               />
             </Link>
 
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-stone-300 font-medium">
+            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#E2BC84] font-medium">
               CURATED RESORTS &amp; BESPOKE TOUR PACKAGES
             </p>
 
-            <p className="text-xs sm:text-sm text-stone-400 font-light leading-relaxed max-w-sm">
+            <p className="text-xs sm:text-sm text-stone-300/85 font-light leading-relaxed max-w-sm">
               Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
             </p>
 
@@ -60,7 +60,7 @@ export default function Footer() {
                 href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-white text-white hover:bg-white hover:text-black text-xs font-medium uppercase tracking-wider transition-all duration-300"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2BC84]/35 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#1C0408] text-xs font-medium uppercase tracking-wider transition-all duration-300"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>Chat on WhatsApp</span>
@@ -70,7 +70,7 @@ export default function Footer() {
 
           {/* 2. Quick Navigation (Span 3, offset) */}
           <div className="lg:col-span-3 lg:col-start-7 space-y-3.5">
-            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
+            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#E2BC84]">
               EXPERIENCES
             </h4>
             <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
@@ -104,16 +104,16 @@ export default function Footer() {
 
           {/* 3. Enquiry Directory (Span 3) */}
           <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-stone-300">
+            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#E2BC84]">
               FOR ENQUIRY
             </h4>
-            <div className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
+            <div className="space-y-2.5 text-xs sm:text-[13px] text-stone-300/85 font-light">
               <p>
                 <a
                   href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors inline-flex items-center gap-2 text-white font-medium"
+                  className="hover:text-[#E2BC84] transition-colors inline-flex items-center gap-2 text-white font-medium"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                   <span>{SITE_CONFIG.whatsappDisplay}</span>
@@ -122,7 +122,7 @@ export default function Footer() {
               <p>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-white transition-colors block break-all"
+                  className="hover:text-[#E2BC84] transition-colors block break-all"
                 >
                   {SITE_CONFIG.email}
                 </a>
@@ -132,10 +132,10 @@ export default function Footer() {
                   href={SITE_CONFIG.socials.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors inline-flex items-center gap-1.5"
+                  className="hover:text-[#E2BC84] transition-colors inline-flex items-center gap-1.5"
                 >
-                  <InstagramIcon className="w-3.5 h-3.5 text-stone-300" />
-                  <span>@planetroottravels</span>
+                  <InstagramIcon className="w-3.5 h-3.5 text-[#E2BC84]" />
+                  <span>@planroottravels</span>
                 </a>
               </p>
               <p className="text-stone-500 text-xs">

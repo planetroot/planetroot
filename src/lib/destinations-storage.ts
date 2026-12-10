@@ -6,8 +6,8 @@ import defaultDestinations from "@/data/destinations.json";
 const DESTINATIONS_FILE_PATH = path.join(process.cwd(), "src", "data", "destinations.json");
 
 type GlobalStore = typeof globalThis & {
-  __planetroot_destinations?: Destination[];
-  __planetroot_destinations_mtime?: number;
+  __planroot_destinations?: Destination[];
+  __planroot_destinations_mtime?: number;
 };
 
 const g = globalThis as GlobalStore;
@@ -16,31 +16,31 @@ export function getAllDestinations(): Destination[] {
   try {
     if (fs.existsSync(DESTINATIONS_FILE_PATH)) {
       const stat = fs.statSync(DESTINATIONS_FILE_PATH);
-      if (g.__planetroot_destinations && g.__planetroot_destinations_mtime === stat.mtimeMs) {
-        return g.__planetroot_destinations;
+      if (g.__planroot_destinations && g.__planroot_destinations_mtime === stat.mtimeMs) {
+        return g.__planroot_destinations;
       }
       const data = fs.readFileSync(DESTINATIONS_FILE_PATH, "utf-8");
-      g.__planetroot_destinations = JSON.parse(data) as Destination[];
-      g.__planetroot_destinations_mtime = stat.mtimeMs;
-      return g.__planetroot_destinations;
+      g.__planroot_destinations = JSON.parse(data) as Destination[];
+      g.__planroot_destinations_mtime = stat.mtimeMs;
+      return g.__planroot_destinations;
     }
   } catch {
     // Graceful fallback
   }
 
-  if (g.__planetroot_destinations) {
-    return g.__planetroot_destinations;
+  if (g.__planroot_destinations) {
+    return g.__planroot_destinations;
   }
 
-  g.__planetroot_destinations = (defaultDestinations as Destination[]).slice();
-  return g.__planetroot_destinations;
+  g.__planroot_destinations = (defaultDestinations as Destination[]).slice();
+  return g.__planroot_destinations;
 }
 
 export function saveAllDestinations(destinations: Destination[]): boolean {
-  g.__planetroot_destinations = destinations;
+  g.__planroot_destinations = destinations;
   try {
     fs.writeFileSync(DESTINATIONS_FILE_PATH, JSON.stringify(destinations, null, 2), "utf-8");
-    g.__planetroot_destinations_mtime = fs.statSync(DESTINATIONS_FILE_PATH).mtimeMs;
+    g.__planroot_destinations_mtime = fs.statSync(DESTINATIONS_FILE_PATH).mtimeMs;
   } catch {
     // Graceful catch on read-only serverless environments
   }
@@ -95,7 +95,7 @@ export function createDestination(data: Partial<Destination>): Destination {
     longDescription:
       data.longDescription ||
       data.shortDescription ||
-      `Experience bespoke resort stays and thoughtfully guided explorations in ${data.name || "this destination"} with Planet Root Travels.`,
+      `Experience bespoke resort stays and thoughtfully guided explorations in ${data.name || "this destination"} with PlanRoot Travels.`,
     heroImage: hero,
     secondaryImage: data.secondaryImage || hero,
     gallery: data.gallery && data.gallery.length > 0 ? data.gallery : [hero],

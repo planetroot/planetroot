@@ -2,8 +2,8 @@
 
 export type SyncScope = "resorts" | "packages" | "destinations" | "all";
 
-const CHANNEL_NAME = "planetroot-express-sync";
-const STORAGE_KEY = "__planetroot_sync_ts";
+const CHANNEL_NAME = "planroot-express-sync";
+const STORAGE_KEY = "__planroot_sync_ts";
 
 export function broadcastExpressSync(scope: SyncScope = "all") {
   if (typeof window === "undefined") return;
@@ -17,7 +17,7 @@ export function broadcastExpressSync(scope: SyncScope = "all") {
   }
 
   try {
-    window.dispatchEvent(new CustomEvent("planetroot-sync", { detail: payload }));
+    window.dispatchEvent(new CustomEvent("planroot-sync", { detail: payload }));
   } catch {
     // Ignore custom event errors
   }
@@ -80,13 +80,13 @@ export function subscribeExpressSync(
     bc = null;
   }
 
-  window.addEventListener("planetroot-sync", handleCustom);
+  window.addEventListener("planroot-sync", handleCustom);
   window.addEventListener("storage", handleStorage);
   window.addEventListener("focus", handleFocus);
   document.addEventListener("visibilitychange", handleVisibility);
 
   return () => {
-    window.removeEventListener("planetroot-sync", handleCustom);
+    window.removeEventListener("planroot-sync", handleCustom);
     window.removeEventListener("storage", handleStorage);
     window.removeEventListener("focus", handleFocus);
     document.removeEventListener("visibilitychange", handleVisibility);

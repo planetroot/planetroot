@@ -33,12 +33,12 @@ const PILLARS = [
 
 export default function WhyChooseSection() {
   return (
-    <section id="why-choose-section" className="py-20 sm:py-24 bg-[#0e1113] text-white relative overflow-hidden reveal-on-scroll">
+    <section id="why-choose-section" className="py-20 sm:py-24 bg-[#1C0408] text-white relative overflow-hidden reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-light tracking-tight text-white">
-            Why Travel With <span className="font-semibold text-white">Planet Root</span>
+            Why Travel With <span className="font-semibold text-white">PlanRoot</span>
           </h2>
         </div>
 
@@ -47,9 +47,9 @@ export default function WhyChooseSection() {
           {PILLARS.map((pillar) => (
             <div
               key={pillar.index}
-              className="relative bg-white/[0.03] border border-white/10 rounded-2xl p-7 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-white/25 hover:bg-white/[0.06]"
+              className="relative bg-white/[0.03] border border-[#E2BC84]/15 rounded-2xl p-7 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#E2BC84]/40 hover:bg-[#610D13]/20"
             >
-              <span className="font-mono text-2xl font-medium text-stone-500 block mb-4">
+              <span className="font-mono text-2xl font-medium text-[#E2BC84] block mb-4">
                 {pillar.index}
               </span>
 
@@ -57,7 +57,7 @@ export default function WhyChooseSection() {
                 {pillar.title}
               </h3>
 
-              <p className="text-[11px] font-medium uppercase tracking-wider text-stone-400 mb-3">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-[#B87D3B] mb-3">
                 {pillar.subtitle}
               </p>
 

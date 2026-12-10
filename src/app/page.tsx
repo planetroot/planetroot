@@ -18,7 +18,7 @@ export default function HomePage() {
       {/* 1. Cinematic Hero Section with Floating Showcase Cards (#home) */}
       <HeroSection />
 
-      {/* 2. Popular Destinations Carousel (#destinations-section) */}
+      {/* 2. Destinations Carousel (#destinations-section) */}
       <DestinationsSection />
 
       {/* 3. Featured Resorts & Pool Villas Showcase (#featured-resorts-section) */}
@@ -27,7 +27,7 @@ export default function HomePage() {
       {/* 4. Handcrafted Tour Packages with 3D Flip Itinerary Cards (#packages-section) */}
       <TourPackagesSection />
 
-      {/* 5. Why Choose Planet Root Benefits (#why-choose-section) */}
+      {/* 5. Why Choose PlanRoot Benefits (#why-choose-section) */}
       <WhyChooseSection />
 
       {/* 6. Let's Plan Your Next Escape Stats & WhatsApp CTA */}
@@ -36,7 +36,7 @@ export default function HomePage() {
       {/* 7. Resort, Villa & Tour Gallery (#resort-gallery-section) */}
       <ResortGallerySection />
 
-      {/* 8. About Planet Root Travels (#about-section) */}
+      {/* 8. About PlanRoot Travels (#about-section) */}
       <AboutSection />
 
       {/* 9. Main WhatsApp Enquiry Form & Official Directory (#enquiry-section) */}

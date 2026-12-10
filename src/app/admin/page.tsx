@@ -379,7 +379,7 @@ export default function AdminPage() {
 
       const payload = {
         name: name.trim(),
-        tagline: tagline.trim() || `Handpicked ${category} experience curated by Planet Root Travels.`,
+        tagline: tagline.trim() || `Handpicked ${category} experience curated by PlanRoot Travels.`,
         destination: finalDestination,
         category,
         pricePerNight: pricePerNight.trim() || "₹ 15,000 / Night",
@@ -461,7 +461,7 @@ export default function AdminPage() {
 
   // Delete a resort
   const handleDeleteResort = async (id: string, resortName: string) => {
-    if (!window.confirm(`Are you sure you want to remove "${resortName}" from Planet Root Travels?`)) {
+    if (!window.confirm(`Are you sure you want to remove "${resortName}" from PlanRoot Travels?`)) {
       return;
     }
 
@@ -485,7 +485,7 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfbf7] text-[#181d1a] pt-24 pb-20">
+    <div className="min-h-screen bg-[#FCF9F6] text-[#1F0B0E] pt-24 pb-20">
       {/* Toast Notification */}
       {notification && (
         <div
@@ -496,7 +496,7 @@ export default function AdminPage() {
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-[#E2BC84] shrink-0" />
           ) : (
             <AlertCircle className="w-5 h-5 text-red-300 shrink-0" />
           )}
@@ -562,7 +562,7 @@ export default function AdminPage() {
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Express Sync Active
                 </span>
-                <span className="text-xs text-stone-400">Planet Root Travels</span>
+                <span className="text-xs text-stone-400">PlanRoot Travels</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
                 {adminSection === "resorts" ? (
@@ -688,11 +688,11 @@ export default function AdminPage() {
             {/* Card 1: Essential Information */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
               <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+                <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                   <Building2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">1. General Information</h2>
+                  <h2 className="text-lg font-semibold text-[#1F0B0E]">1. General Information</h2>
                   <p className="text-xs text-stone-500">Resort name, category, destination and tagline</p>
                 </div>
               </div>
@@ -709,7 +709,7 @@ export default function AdminPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Vythiri Mist Resort, Wayanad"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] focus:ring-1 focus:ring-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   />
                 </div>
 
@@ -721,7 +721,7 @@ export default function AdminPage() {
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] focus:ring-1 focus:ring-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   >
                     {PRESET_DESTINATIONS.map((d) => (
                       <option key={d} value={d}>
@@ -737,7 +737,7 @@ export default function AdminPage() {
                       value={customDestination}
                       onChange={(e) => setCustomDestination(e.target.value)}
                       placeholder="Enter city, state or country"
-                      className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 focus:border-[#0e3826] text-sm text-[#181d1a]"
+                      className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 focus:border-[#610D13] text-sm text-[#1F0B0E]"
                     />
                   )}
                 </div>
@@ -750,7 +750,7 @@ export default function AdminPage() {
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value as Resort["category"])}
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] focus:ring-1 focus:ring-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   >
                     {PRESET_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -770,7 +770,7 @@ export default function AdminPage() {
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
                     placeholder="e.g. Luxury hillside private pool villa immersed in rainforest mist."
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] focus:ring-1 focus:ring-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   />
                 </div>
               </div>
@@ -779,11 +779,11 @@ export default function AdminPage() {
             {/* Card 2: Pricing & Showcase Setting */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
               <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+                <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                   <DollarSign className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">2. Pricing & Showcase</h2>
+                  <h2 className="text-lg font-semibold text-[#1F0B0E]">2. Pricing & Showcase</h2>
                   <p className="text-xs text-stone-500">Nightly tariff, inclusions note, and visibility</p>
                 </div>
               </div>
@@ -798,7 +798,7 @@ export default function AdminPage() {
                     value={pricePerNight}
                     onChange={(e) => setPricePerNight(e.target.value)}
                     placeholder="e.g. ₹ 16,000 / Night"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   />
                 </div>
 
@@ -811,7 +811,7 @@ export default function AdminPage() {
                     value={priceNote}
                     onChange={(e) => setPriceNote(e.target.value)}
                     placeholder="e.g. Includes breakfast, taxes & nature walk"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   />
                 </div>
 
@@ -821,7 +821,7 @@ export default function AdminPage() {
                       type="checkbox"
                       checked={featured}
                       onChange={(e) => setFeatured(e.target.checked)}
-                      className="w-4 h-4 text-[#0e3826] rounded border-stone-300 focus:ring-[#0e3826]"
+                      className="w-4 h-4 text-[#610D13] rounded border-stone-300 focus:ring-[#610D13]"
                     />
                     <span className="text-sm font-medium text-stone-800">
                       Feature on Homepage Showcase (Top Highlights)
@@ -834,11 +834,11 @@ export default function AdminPage() {
             {/* Card 3: Resort Photography & Hero Image */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
               <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+                <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                   <Upload className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">3. Resort Photography</h2>
+                  <h2 className="text-lg font-semibold text-[#1F0B0E]">3. Resort Photography</h2>
                   <p className="text-xs text-stone-500">
                     Upload your high-res photos or choose from verified Kerala presets
                   </p>
@@ -872,7 +872,7 @@ export default function AdminPage() {
                   onClick={() => setImageSelectorMode("preset")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     imageSelectorMode === "preset"
-                      ? "bg-[#0e3826] text-white"
+                      ? "bg-[#610D13] text-white"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -883,7 +883,7 @@ export default function AdminPage() {
                   onClick={() => setImageSelectorMode("upload")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     imageSelectorMode === "upload"
-                      ? "bg-[#0e3826] text-white"
+                      ? "bg-[#610D13] text-white"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -894,7 +894,7 @@ export default function AdminPage() {
                   onClick={() => setImageSelectorMode("url")}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                     imageSelectorMode === "url"
-                      ? "bg-[#0e3826] text-white"
+                      ? "bg-[#610D13] text-white"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -917,7 +917,7 @@ export default function AdminPage() {
                           onClick={() => setHeroImage(p.url)}
                           className={`relative aspect-4/3 rounded-lg overflow-hidden cursor-pointer border-2 transition-all ${
                             isSelected
-                              ? "border-[#0e3826] ring-2 ring-[#c5a059]"
+                              ? "border-[#610D13] ring-2 ring-[#B87D3B]"
                               : "border-transparent hover:opacity-90 opacity-75"
                           }`}
                         >
@@ -928,7 +928,7 @@ export default function AdminPage() {
                             </span>
                           </div>
                           {isSelected && (
-                            <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#0e3826] text-white flex items-center justify-center">
+                            <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-[#610D13] text-white flex items-center justify-center">
                               <Check className="w-2.5 h-2.5" />
                             </div>
                           )}
@@ -989,7 +989,7 @@ export default function AdminPage() {
                         setCustomUrlInput("");
                       }
                     }}
-                    className="px-4 py-2.5 rounded-lg bg-[#0e3826] text-white text-xs font-medium hover:bg-[#072016]"
+                    className="px-4 py-2.5 rounded-lg bg-[#610D13] text-white text-xs font-medium hover:bg-[#24060B]"
                   >
                     Apply URL
                   </button>
@@ -1004,7 +1004,7 @@ export default function AdminPage() {
                   </label>
                   <label
                     htmlFor="gallery-file-input"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#0e3826] hover:underline font-medium cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#610D13] hover:underline font-medium cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Upload more to gallery</span>
@@ -1042,11 +1042,11 @@ export default function AdminPage() {
             {/* Card 4: Verified Amenities */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
               <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+                <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">4. Verified Amenities</h2>
+                  <h2 className="text-lg font-semibold text-[#1F0B0E]">4. Verified Amenities</h2>
                   <p className="text-xs text-stone-500">
                     Select features available at this resort or add custom amenities
                   </p>
@@ -1064,12 +1064,12 @@ export default function AdminPage() {
                       onClick={() => toggleAmenity(amenity)}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                         isChecked
-                          ? "bg-[#0e3826] text-[#dfcaa2] shadow-xs"
+                          ? "bg-[#610D13] text-[#E2BC84] shadow-xs"
                           : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                       }`}
                     >
                       {isChecked ? (
-                        <Check className="w-3 h-3 text-[#dfcaa2]" />
+                        <Check className="w-3 h-3 text-[#E2BC84]" />
                       ) : (
                         <Plus className="w-3 h-3 text-stone-400" />
                       )}
@@ -1092,7 +1092,7 @@ export default function AdminPage() {
                     }
                   }}
                   placeholder="Type custom amenity (e.g. Helipad, Heated Pool)"
-                  className="flex-1 px-3.5 py-2 rounded-lg border border-stone-200 text-xs text-[#181d1a]"
+                  className="flex-1 px-3.5 py-2 rounded-lg border border-stone-200 text-xs text-[#1F0B0E]"
                 />
                 <button
                   type="button"
@@ -1107,11 +1107,11 @@ export default function AdminPage() {
             {/* Card 5: Story & Descriptions */}
             <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
               <div className="flex items-center gap-2.5 pb-4 mb-6 border-b border-stone-100">
-                <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+                <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181d1a]">5. Resort Story & Description</h2>
+                  <h2 className="text-lg font-semibold text-[#1F0B0E]">5. Resort Story & Description</h2>
                   <p className="text-xs text-stone-500">Editorial review, landscape description, and highlights</p>
                 </div>
               </div>
@@ -1126,7 +1126,7 @@ export default function AdminPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe the atmosphere, privacy, architecture, and appeal of this property..."
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                   />
                 </div>
 
@@ -1159,7 +1159,7 @@ export default function AdminPage() {
 
                 {/* Villa details */}
                 <div className="p-4 rounded-xl bg-stone-50 border border-stone-200/80">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#0e3826] mb-3">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[#610D13] mb-3">
                     Primary Villa Configuration
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1201,7 +1201,7 @@ export default function AdminPage() {
             {/* Submit Action Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-white rounded-2xl border border-stone-200/80 shadow-md">
               <div>
-                <p className="text-sm font-semibold text-[#181d1a]">
+                <p className="text-sm font-semibold text-[#1F0B0E]">
                   {editingResortId
                     ? `Ready to update "${name}"?`
                     : "Ready to publish this resort?"}
@@ -1253,11 +1253,11 @@ export default function AdminPage() {
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-stone-100">
               <div>
-                <h2 className="text-lg font-semibold text-[#181d1a]">
+                <h2 className="text-lg font-semibold text-[#1F0B0E]">
                   Active Resorts ({resorts.length})
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Live inventory synced with Planet Root Travels showcases
+                  Live inventory synced with PlanRoot Travels showcases
                 </p>
               </div>
               <button
@@ -1265,7 +1265,7 @@ export default function AdminPage() {
                   resetForm();
                   setActiveTab("add");
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0e3826] text-[#dfcaa2] text-xs font-semibold uppercase tracking-wider hover:bg-[#072016] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#610D13] text-[#E2BC84] text-xs font-semibold uppercase tracking-wider hover:bg-[#24060B] transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Resort</span>
@@ -1305,11 +1305,11 @@ export default function AdminPage() {
                       {/* Info */}
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-semibold text-[#181d1a]">
+                          <h3 className="text-base font-semibold text-[#1F0B0E]">
                             {resort.name}
                           </h3>
                           {resort.featured && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#c5a059]/15 text-[#8c6b2d]">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#B87D3B]/15 text-[#8c6b2d]">
                               Featured
                             </span>
                           )}
@@ -1321,7 +1321,7 @@ export default function AdminPage() {
                             {resort.destination}
                           </span>
                           <span>•</span>
-                          <span className="text-[#0e3826] font-medium">
+                          <span className="text-[#610D13] font-medium">
                             {resort.category}
                           </span>
                           <span>•</span>
@@ -1347,7 +1347,7 @@ export default function AdminPage() {
                       <Link
                         href={`/stays/${resort.slug}`}
                         target="_blank"
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:text-[#0e3826] hover:border-[#0e3826] text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:text-[#610D13] hover:border-[#610D13] text-xs font-medium transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View</span>

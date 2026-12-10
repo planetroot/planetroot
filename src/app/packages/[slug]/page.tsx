@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${pkg.title} | ${pkg.duration} Curated Holiday`,
     description: pkg.overview,
     openGraph: {
-      title: `${pkg.title} | Planet Root Travels`,
+      title: `${pkg.title} | PlanRoot Travels`,
       description: pkg.overview,
       images: [{ url: pkg.heroImage }],
     },
@@ -53,16 +53,16 @@ export default async function PackageDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const quickEnquiryText = `Hello Planet Root Travels! I would like to enquire about the "${pkg.title}" package (${pkg.duration}, ${pkg.destination}).`;
+  const quickEnquiryText = `Hello PlanRoot Travels! I would like to enquire about the "${pkg.title}" package (${pkg.duration}, ${pkg.destination}).`;
   const directWhatsAppUrl = createWhatsAppUrl(quickEnquiryText);
 
   return (
-    <div className="pt-24 pb-24 bg-[#fdfcf8]">
+    <div className="pt-24 pb-24 bg-[#FCF9F6]">
       {/* Top Back Link */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
         <Link
           href="/packages"
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#0a291e] hover:text-[#c5a059] transition-colors"
+          className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#610D13] hover:text-[#B87D3B] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to All Packages</span>
@@ -71,7 +71,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
 
       {/* Main Headline & Pricing Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#0e3826]/10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#610D13]/10">
           <div>
             <div className="flex flex-wrap items-center gap-2.5 mb-2.5">
               <TourTag category={pkg.category} size="md" />
@@ -83,24 +83,24 @@ export default async function PackageDetailPage({ params }: PageProps) {
                 <span>{pkg.destination}</span>
               </span>
             </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#181d1a] tracking-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#1F0B0E] tracking-tight">
               {pkg.title}
             </h1>
-            <p className="mt-2 text-sm text-[#525a55] font-light">
-              Ideal for: <strong className="text-[#181d1a]">{pkg.idealFor}</strong>
+            <p className="mt-2 text-sm text-[#5A4246] font-light">
+              Ideal for: <strong className="text-[#1F0B0E]">{pkg.idealFor}</strong>
             </p>
           </div>
 
           <div className="lg:text-right flex flex-col items-start lg:items-end gap-2">
             <div>
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-[#7b8580] block">
+              <span className="text-[10px] font-semibold tracking-widest uppercase text-[#8A6F73] block">
                 Starting Rate
               </span>
-              <p className="text-2xl font-serif-luxury font-semibold text-[#0e3826] mt-0.5">
+              <p className="text-2xl font-serif-luxury font-semibold text-[#610D13] mt-0.5">
                 {pkg.startingPrice}
               </p>
               {pkg.priceNote && (
-                <p className="text-[11px] text-[#525a55] mt-1 max-w-xs">{pkg.priceNote}</p>
+                <p className="text-[11px] text-[#5A4246] mt-1 max-w-xs">{pkg.priceNote}</p>
               )}
             </div>
 
@@ -109,9 +109,9 @@ export default async function PackageDetailPage({ params }: PageProps) {
               href={directWhatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0a291e] text-[#dfcaa2] hover:bg-[#144a39] text-xs font-semibold uppercase tracking-wider rounded-full transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#610D13] text-[#E2BC84] hover:bg-[#7E141C] text-xs font-semibold uppercase tracking-wider rounded-full transition-colors shadow-sm"
             >
-              <WhatsAppIcon className="w-4 h-4 text-[#dfcaa2]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#E2BC84]" />
               <span>Enquire About This Package</span>
             </a>
           </div>
@@ -158,26 +158,26 @@ export default async function PackageDetailPage({ params }: PageProps) {
           <div className="lg:col-span-7 space-y-12">
             {/* 1. Overview */}
             <div>
-              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a86a] block mb-2">
+              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                 Journey Overview
               </span>
-              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#181d1a] mb-4">
+              <h2 className="text-2xl sm:text-3xl font-serif-luxury text-[#1F0B0E] mb-4">
                 The Narrative of the Trip
               </h2>
-              <p className="text-sm sm:text-base text-[#525a55] font-light leading-relaxed font-sans-luxury">
+              <p className="text-sm sm:text-base text-[#5A4246] font-light leading-relaxed font-sans-luxury">
                 {pkg.overview}
               </p>
             </div>
 
             {/* 2. Advisory Notice (if any) */}
             {pkg.advisoryNotice && (
-              <div className="p-6 bg-[#f6f1e8] border border-[#c5a86a]/40 rounded-xs flex items-start gap-3">
-                <AlertCircle className="w-5 h-5 text-[#0e3826] shrink-0 mt-0.5" />
+              <div className="p-6 bg-[#F5EDE5] border border-[#B87D3B]/40 rounded-xs flex items-start gap-3">
+                <AlertCircle className="w-5 h-5 text-[#610D13] shrink-0 mt-0.5" />
                 <div>
-                  <h3 className="text-xs uppercase font-semibold text-[#0e3826] tracking-wider">
+                  <h3 className="text-xs uppercase font-semibold text-[#610D13] tracking-wider">
                     Important Travel Requirement
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#525a55] leading-relaxed mt-1">
+                  <p className="text-xs sm:text-sm text-[#5A4246] leading-relaxed mt-1">
                     {pkg.advisoryNotice}
                   </p>
                 </div>
@@ -186,10 +186,10 @@ export default async function PackageDetailPage({ params }: PageProps) {
 
             {/* 3. Day-by-Day Itinerary */}
             <div>
-              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#c5a86a] block mb-2">
+              <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">
                 Detailed Itinerary
               </span>
-              <h2 className="text-2xl font-serif-luxury text-[#181d1a] mb-6">
+              <h2 className="text-2xl font-serif-luxury text-[#1F0B0E] mb-6">
                 Day-by-Day Experience
               </h2>
 
@@ -197,30 +197,30 @@ export default async function PackageDetailPage({ params }: PageProps) {
                 {pkg.dayByDay.map((day) => (
                   <div
                     key={day.day}
-                    className="p-6 bg-white border border-[#0e3826]/10 rounded-xs shadow-xs"
+                    className="p-6 bg-white border border-[#610D13]/10 rounded-xs shadow-xs"
                   >
                     <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#0e3826] bg-[#f6f1e8] px-3 py-1 rounded-xs">
+                      <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#610D13] bg-[#F5EDE5] px-3 py-1 rounded-xs">
                         Day {day.day}
                       </span>
-                      <span className="text-xs text-[#7b8580]">
-                        Meals: <strong className="text-[#181d1a]">{day.mealsIncluded}</strong>
+                      <span className="text-xs text-[#8A6F73]">
+                        Meals: <strong className="text-[#1F0B0E]">{day.mealsIncluded}</strong>
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-serif-luxury text-[#181d1a] mb-2">
+                    <h3 className="text-lg font-serif-luxury text-[#1F0B0E] mb-2">
                       {day.title}
                     </h3>
 
-                    <p className="text-xs sm:text-sm text-[#525a55] font-light leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-[#5A4246] font-light leading-relaxed mb-4">
                       {day.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-2 pt-3 border-t border-[#0e3826]/10">
+                    <div className="flex flex-wrap gap-2 pt-3 border-t border-[#610D13]/10">
                       {day.highlights.map((item, idx) => (
                         <span
                           key={idx}
-                          className="text-[11px] text-[#0e3826] bg-[#f6f1e8] px-2.5 py-1 rounded-xs"
+                          className="text-[11px] text-[#610D13] bg-[#F5EDE5] px-2.5 py-1 rounded-xs"
                         >
                           ✓ {item}
                         </span>
@@ -234,14 +234,14 @@ export default async function PackageDetailPage({ params }: PageProps) {
             {/* 4. Inclusions & Exclusions */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-6 bg-white border border-stone-200 rounded-2xl">
-                <h3 className="text-base font-serif-luxury text-[#0a291e] font-semibold mb-4 flex items-center gap-2">
-                  <Check className="w-4 h-4 text-[#c5a059]" />
+                <h3 className="text-base font-serif-luxury text-[#610D13] font-semibold mb-4 flex items-center gap-2">
+                  <Check className="w-4 h-4 text-[#B87D3B]" />
                   <span>Curated Inclusions</span>
                 </h3>
-                <ul className="space-y-2 text-xs text-[#56655e]">
+                <ul className="space-y-2 text-xs text-[#5A4246]">
                   {pkg.inclusions.map((inc, i) => (
                     <li key={i} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#c5a059] mt-1 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B87D3B] mt-1 shrink-0" />
                       <span>{inc}</span>
                     </li>
                   ))}
@@ -287,21 +287,21 @@ export default async function PackageDetailPage({ params }: PageProps) {
                     href={directWhatsAppUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-[#0a291e] font-semibold hover:text-[#c5a059]"
+                    className="flex items-center gap-2 text-[#610D13] font-semibold hover:text-[#B87D3B]"
                   >
                     <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                     <span>WhatsApp: {SITE_CONFIG.whatsappDisplay}</span>
                   </a>
                   <a
                     href={`tel:${SITE_CONFIG.phone}`}
-                    className="flex items-center gap-2 text-[#0a291e] font-medium hover:text-[#c5a059]"
+                    className="flex items-center gap-2 text-[#610D13] font-medium hover:text-[#B87D3B]"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call: {SITE_CONFIG.phoneDisplay}</span>
                   </a>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="flex items-center gap-2 text-[#0a291e] font-medium hover:text-[#c5a059] break-all"
+                    className="flex items-center gap-2 text-[#610D13] font-medium hover:text-[#B87D3B] break-all"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>{SITE_CONFIG.email}</span>

@@ -100,7 +100,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-[#040d1a]/92 backdrop-blur-xl border-b border-white/10 text-white py-3 transition-all duration-300">
+      <header className="fixed top-0 left-0 right-0 z-40 bg-[#1C0408]/92 backdrop-blur-xl border-b border-[#E2BC84]/15 text-white py-3 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
@@ -110,10 +110,10 @@ export default function Navbar() {
               className="flex items-center transition-opacity duration-300 hover:opacity-85 py-0.5 cursor-pointer"
             >
               <Image
-                src="/images/planet-root-logo-gold.png"
-                alt="Planet Root Travels"
+                src="/images/planroot-logo-light.png"
+                alt="PlanRoot Travels"
                 width={220}
-                height={50}
+                height={52}
                 priority
                 className="h-9 sm:h-11 w-auto object-contain drop-shadow-sm"
               />
@@ -130,13 +130,13 @@ export default function Navbar() {
                     onClick={(e) => handleNavClick(e, link.targetId)}
                     className={`text-xs tracking-wider uppercase transition-all duration-200 relative py-1 cursor-pointer font-medium ${
                       isActive
-                        ? "text-white font-semibold"
-                        : "text-stone-300/80 hover:text-white"
+                        ? "text-[#E2BC84] font-semibold"
+                        : "text-stone-300/85 hover:text-[#E2BC84]"
                     }`}
                   >
                     {link.label}
                     {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-white rounded-full animate-fadeIn" />
+                      <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#E2BC84] rounded-full animate-fadeIn" />
                     )}
                   </Link>
                 );
@@ -149,7 +149,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 hover:border-white text-white hover:bg-white hover:text-black text-xs font-medium tracking-wider transition-all duration-300 shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#E2BC84]/30 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#1C0408] text-xs font-medium tracking-wider transition-all duration-300 shadow-xs cursor-pointer"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
@@ -158,7 +158,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => openEnquiryModal({})}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-stone-200 text-black text-xs font-semibold tracking-wider uppercase transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#E2BC84] hover:bg-white text-[#1C0408] text-xs font-semibold tracking-wider uppercase transition-all shadow-md cursor-pointer"
               >
                 <span>For Enquiry</span>
               </button>
@@ -170,7 +170,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-white/30 text-white hover:bg-white hover:text-black flex items-center gap-1.5 transition-all"
+                className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-[#E2BC84]/35 text-white hover:bg-[#E2BC84] hover:text-[#1C0408] flex items-center gap-1.5 transition-all"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
@@ -191,19 +191,19 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#040d1a] text-white min-h-[100dvh]">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#1C0408] text-white min-h-[100dvh]">
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-black/40">
+          <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E2BC84]/15 bg-black/30">
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, "home")}
               className="py-0.5 cursor-pointer"
             >
               <Image
-                src="/images/planet-root-logo-gold.png"
-                alt="Planet Root Travels"
+                src="/images/planroot-logo-light.png"
+                alt="PlanRoot Travels"
                 width={190}
-                height={42}
+                height={44}
                 className="h-9 w-auto object-contain drop-shadow-sm"
               />
             </Link>
@@ -226,8 +226,8 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.targetId)}
-                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-2 border-b border-white/5 ${
-                    isActive ? "text-white font-semibold" : "text-stone-300/85 hover:text-white"
+                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-2 border-b border-white/10 ${
+                    isActive ? "text-[#E2BC84] font-semibold" : "text-stone-300/85 hover:text-[#E2BC84]"
                   }`}
                 >
                   {link.label}
@@ -240,9 +240,9 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-white text-black font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-stone-200"
+                className="w-full py-3.5 rounded-full bg-[#E2BC84] text-[#1C0408] font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors hover:bg-white"
               >
-                <WhatsAppIcon className="w-4 h-4 text-black" />
+                <WhatsAppIcon className="w-4 h-4 text-[#1C0408]" />
                 <span>Chat on WhatsApp</span>
               </a>
 
@@ -252,7 +252,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   openEnquiryModal({});
                 }}
-                className="w-full py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-white/25 transition-colors cursor-pointer"
+                className="w-full py-3.5 rounded-full bg-transparent hover:bg-white/10 text-white font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-[#E2BC84]/35 transition-colors cursor-pointer"
               >
                 <span>For Enquiry</span>
               </button>

@@ -52,15 +52,15 @@ export default function StaysPage() {
       : resorts.filter((r) => r.category === selectedCategory);
 
   return (
-    <div className="pt-28 pb-24 bg-[#fbfbf8] min-h-screen text-[#181d1a]">
+    <div className="pt-28 pb-24 bg-[#FAF6F2] min-h-screen text-[#1F0B0E]">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-2">
             HANDPICKED RESORTS &amp; VILLAS
           </p>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#0f172a]">
-            Verified Resorts &amp; <span className="font-semibold text-[#040d1a]">Pool Villas</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#1F0B0E]">
+            Verified Resorts &amp; <span className="font-semibold text-[#1C0408]">Pool Villas</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
             Explore verified private pool villas, colonial tea bungalows, and lakefront stays across Kerala. Enquire directly on WhatsApp for real-time rates and availability.
@@ -77,7 +77,7 @@ export default function StaysPage() {
               onClick={() => setSelectedCategory(cat)}
               className={`px-4 sm:px-5 py-2.5 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap cursor-pointer ${
                 selectedCategory === cat
-                  ? "bg-[#040d1a] text-white shadow-md scale-102"
+                  ? "bg-[#1C0408] text-white shadow-md scale-102"
                   : "bg-white text-stone-600 hover:text-black hover:border-stone-400 border border-stone-200"
               }`}
             >
@@ -92,7 +92,7 @@ export default function StaysPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
           {filteredResorts.map((resort) => {
             const waUrl = createWhatsAppUrl(
-              `Hello Planet Root Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
+              `Hello PlanRoot Travels! I would like to check availability and rates for "${resort.name}" (${resort.destination}).`
             );
 
             return (
@@ -102,7 +102,7 @@ export default function StaysPage() {
               >
                 <div>
                   {/* Resort Photograph */}
-                  <div className="relative aspect-16/10 w-full overflow-hidden bg-slate-900">
+                  <div className="relative aspect-16/10 w-full overflow-hidden bg-[#24060B]">
                     <Image
                       src={resort.heroImage}
                       alt={resort.name}
@@ -133,7 +133,7 @@ export default function StaysPage() {
 
                   {/* Content */}
                   <div className="p-5 sm:p-6">
-                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#0f172a] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-2">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#1F0B0E] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-2">
                       <Link href={`/stays/${resort.slug}`}>{resort.name}</Link>
                     </h3>
 
@@ -165,7 +165,7 @@ export default function StaysPage() {
                       <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
                         Direct Partner Rate
                       </span>
-                      <p className="text-sm sm:text-base font-bold text-[#0f172a]">
+                      <p className="text-sm sm:text-base font-bold text-[#1F0B0E]">
                         {resort.pricePerNight}
                       </p>
                     </div>
@@ -187,7 +187,7 @@ export default function StaysPage() {
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#040d1a] hover:bg-black text-white text-xs font-semibold tracking-wider transition-all shadow-xs cursor-pointer"
+                      className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#1C0408] hover:bg-black text-white text-xs font-semibold tracking-wider transition-all shadow-xs cursor-pointer"
                     >
                       <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                       <span>WhatsApp</span>
@@ -202,7 +202,7 @@ export default function StaysPage() {
 
       {/* Bottom Direct Assistance Banner */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 sm:mt-20">
-        <div className="bg-[#040d1a] text-white p-8 sm:p-12 rounded-3xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10">
+        <div className="bg-[#1C0408] text-white p-8 sm:p-12 rounded-3xl shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 border border-white/10">
           <div className="max-w-xl text-center sm:text-left">
             <span className="text-xs font-semibold tracking-[0.2em] uppercase text-stone-400 block mb-2">
               Looking for a Specific Resort or Pool Villa?

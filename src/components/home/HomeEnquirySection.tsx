@@ -20,14 +20,14 @@ function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
 
 export default function HomeEnquirySection() {
   return (
-    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#fcfbf7] relative reveal-on-scroll">
+    <section id="enquiry-section" className="py-20 sm:py-28 bg-[#FCF9F6] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Contacts (5 cols) */}
           <div className="lg:col-span-5 space-y-7">
             <div>
-              <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight leading-tight">
-                Plan Your Journey With <span className="font-semibold text-[#040d1a]">Our Specialists</span>
+              <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight leading-tight">
+                Plan Your Journey With <span className="font-semibold text-[#610D13]">Our Specialists</span>
               </h2>
               <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
                 Whether you desire a private pool villa, a domestic holiday circuit, an international getaway, or a custom itinerary, we coordinate every detail directly on WhatsApp.
@@ -35,11 +35,11 @@ export default function HomeEnquirySection() {
             </div>
 
             {/* Direct Official Contact Directory */}
-            <div className="bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5">
+            <div className="bg-white border border-[#610D13]/12 rounded-3xl p-6 sm:p-7 shadow-sm space-y-5">
               {/* WhatsApp Item */}
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0">
-                  <WhatsAppIcon className="w-4 h-4 text-white" />
+                <div className="w-10 h-10 rounded-full bg-[#610D13] text-[#E2BC84] flex items-center justify-center shrink-0">
+                  <WhatsAppIcon className="w-4 h-4 text-[#E2BC84]" />
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">
@@ -49,7 +49,7 @@ export default function HomeEnquirySection() {
                     href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-base font-semibold text-stone-900 hover:text-black transition-colors block mt-0.5"
+                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
                     {SITE_CONFIG.whatsappDisplay}
                   </a>
@@ -63,8 +63,8 @@ export default function HomeEnquirySection() {
 
               {/* Phone Item */}
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0">
-                  <Phone className="w-4 h-4 text-white" />
+                <div className="w-10 h-10 rounded-full bg-[#610D13] text-[#E2BC84] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4 text-[#E2BC84]" />
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">
@@ -72,7 +72,7 @@ export default function HomeEnquirySection() {
                   </p>
                   <a
                     href={`tel:${SITE_CONFIG.phone}`}
-                    className="text-base font-semibold text-stone-900 hover:text-black transition-colors block mt-0.5"
+                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
                     {SITE_CONFIG.phoneDisplay}
                   </a>
@@ -86,8 +86,8 @@ export default function HomeEnquirySection() {
 
               {/* Email Item */}
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4 text-white" />
+                <div className="w-10 h-10 rounded-full bg-[#610D13] text-[#E2BC84] flex items-center justify-center shrink-0">
+                  <Mail className="w-4 h-4 text-[#E2BC84]" />
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">
@@ -95,7 +95,7 @@ export default function HomeEnquirySection() {
                   </p>
                   <a
                     href={`mailto:${SITE_CONFIG.email}`}
-                    className="text-base font-semibold text-stone-900 hover:text-black transition-colors break-all block mt-0.5"
+                    className="text-base font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors break-all block mt-0.5"
                   >
                     {SITE_CONFIG.email}
                   </a>
@@ -109,8 +109,8 @@ export default function HomeEnquirySection() {
 
               {/* Instagram Item */}
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-black text-white flex items-center justify-center shrink-0">
-                  <InstagramIcon className="w-4 h-4 text-white" />
+                <div className="w-10 h-10 rounded-full bg-[#610D13] text-[#E2BC84] flex items-center justify-center shrink-0">
+                  <InstagramIcon className="w-4 h-4 text-[#E2BC84]" />
                 </div>
                 <div>
                   <p className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold">
@@ -120,9 +120,9 @@ export default function HomeEnquirySection() {
                     href={SITE_CONFIG.socials.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm font-semibold text-stone-900 hover:text-black transition-colors block mt-0.5"
+                    className="text-sm font-semibold text-[#1F0B0E] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
-                    @planetroottravels
+                    @planroottravels
                   </a>
                   <p className="text-xs text-stone-500 mt-0.5">
                     Daily travel stories and destination previews

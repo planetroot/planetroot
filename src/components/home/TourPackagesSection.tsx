@@ -61,12 +61,12 @@ export default function TourPackagesSection() {
   const displayPackages = filtered.slice(0, 9);
 
   return (
-    <section id="packages-section" className="py-20 sm:py-28 bg-[#fbfbf8] text-[#181d1a] relative reveal-on-scroll">
+    <section id="packages-section" className="py-20 sm:py-28 bg-[#FAF6F2] text-[#1F0B0E] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl font-sans font-light tracking-tight text-[#0f172a] leading-tight">
-            Handcrafted <span className="font-semibold text-[#040d1a]">Tour Packages</span>
+          <h2 className="text-3xl sm:text-5xl font-serif-luxury tracking-tight text-[#1F0B0E] leading-tight">
+            Handcrafted <span className="font-semibold text-[#610D13]">Tour Packages</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
             Hover over any package (or tap on mobile) to flip the card and reveal day-by-day itineraries and inclusions.
@@ -87,8 +87,8 @@ export default function TourPackagesSection() {
                 }}
                 className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap ${
                   isActive
-                    ? "bg-[#040d1a] text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-600 hover:text-black hover:border-stone-400"
+                    ? "bg-[#610D13] text-white shadow-sm"
+                    : "bg-white border border-stone-200 text-stone-600 hover:text-[#610D13] hover:border-[#610D13]/40"
                 }`}
               >
                 <span>{tab.label}</span>
@@ -103,7 +103,7 @@ export default function TourPackagesSection() {
             {displayPackages.map((pkg) => {
               const isFlipped = flippedCardId === pkg.id;
               const waUrl = createWhatsAppUrl(
-                `Hello Planet Root Travels! I am interested in the "${pkg.title}" package (${pkg.destination}). Please share current availability and booking details.`
+                `Hello PlanRoot Travels! I am interested in the "${pkg.title}" package (${pkg.destination}). Please share current availability and booking details.`
               );
 
               return (
@@ -120,7 +120,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
                       {/* Photo Header */}
-                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-slate-900 shrink-0">
+                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-[#24060B] shrink-0">
                         <Image
                           src={pkg.heroImage}
                           alt={pkg.title}
@@ -147,7 +147,7 @@ export default function TourPackagesSection() {
                       {/* Front Body - Minimal and uncluttered */}
                       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                         <div>
-                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#0f172a] leading-snug line-clamp-2">
+                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#1F0B0E] leading-snug line-clamp-2">
                             {pkg.title}
                           </h3>
                         </div>
@@ -158,7 +158,7 @@ export default function TourPackagesSection() {
                             <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
                               Starting Price
                             </span>
-                            <span className="text-sm sm:text-base font-bold text-[#0f172a]">
+                            <span className="text-sm sm:text-base font-bold text-[#1F0B0E]">
                               {pkg.startingPrice}
                             </span>
                           </div>
@@ -174,7 +174,7 @@ export default function TourPackagesSection() {
                     {/* ==================================================== */}
                     {/* BACK OF CARD (Nightingale 3D Reveal) */}
                     {/* ==================================================== */}
-                    <div className="flip-card-lux-back bg-[#040d1a] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
+                    <div className="flip-card-lux-back bg-[#1C0408] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
                       <div>
                         {/* Header */}
                         <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
@@ -187,7 +187,7 @@ export default function TourPackagesSection() {
                             </h4>
                           </div>
 
-                          <span className="text-[11px] font-medium text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                          <span className="text-[11px] font-medium text-[#E2BC84] bg-[#610D13]/70 border border-[#E2BC84]/35 px-2 py-0.5 rounded-full">
                             {pkg.duration}
                           </span>
                         </div>
@@ -272,7 +272,7 @@ export default function TourPackagesSection() {
         <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             href="/packages"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#040d1a] hover:bg-black text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13] hover:bg-[#1C0408] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg cursor-pointer"
           >
             <span>View All {allPackages.length} Tour Packages</span>
             <ArrowRight className="w-4 h-4" />

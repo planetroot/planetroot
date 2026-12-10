@@ -15,7 +15,7 @@ export default function FloatingWhatsApp() {
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`Chat with Planet Root Travels on WhatsApp at ${SITE_CONFIG.whatsappDisplay}`}
+        aria-label={`Chat with PlanRoot Travels on WhatsApp at ${SITE_CONFIG.whatsappDisplay}`}
         className="group relative flex items-center justify-center w-12 h-12 sm:w-13 sm:h-13 rounded-full bg-[#25D366] text-white shadow-[0_4px_20px_rgba(37,211,102,0.38)] hover:shadow-[0_6px_26px_rgba(37,211,102,0.55)] hover:scale-108 active:scale-95 transition-all duration-300 ease-out cursor-pointer"
       >
         {/* Subtle Luxury Ambient Pulse */}

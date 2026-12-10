@@ -2,22 +2,22 @@ import Image from "next/image";
 
 export default function RootLoading() {
   return (
-    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#040d1a] text-white">
+    <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#1C0408] text-white">
       <div
-        className="pointer-events-none absolute w-64 h-64 rounded-full blur-[90px]"
+        className="pointer-events-none absolute w-72 h-72 rounded-full blur-[95px]"
         style={{
-          background: "radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, transparent 70%)",
+          background: "radial-gradient(circle, rgba(184, 125, 59, 0.14) 0%, rgba(97, 13, 19, 0.12) 50%, transparent 75%)",
         }}
       />
 
       <div className="relative flex flex-col items-center animate-logo-reveal">
         <Image
-          src="/images/planet-root-logo-gold.png"
-          alt="Planet Root Travels"
-          width={220}
-          height={56}
+          src="/images/planroot-logo-light.png"
+          alt="PlanRoot Travels"
+          width={240}
+          height={64}
           priority
-          className="h-9 sm:h-11 w-auto object-contain mb-7"
+          className="h-10 sm:h-12 w-auto object-contain mb-7"
         />
 
         <div className="relative w-7 h-7 sm:w-8 sm:h-8">
@@ -28,22 +28,22 @@ export default function RootLoading() {
             xmlns="http://www.w3.org/2000/svg"
           >
             <defs>
-              <linearGradient id="planetroot-route-spinner-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#fde68a" stopOpacity="0" />
-                <stop offset="50%" stopColor="#e7c675" stopOpacity="0.55" />
-                <stop offset="100%" stopColor="#fef3c7" stopOpacity="1" />
+              <linearGradient id="planroot-route-spinner-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#E2BC84" stopOpacity="0" />
+                <stop offset="50%" stopColor="#B87D3B" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#FFF7ED" stopOpacity="1" />
               </linearGradient>
             </defs>
             <circle
               cx="18"
               cy="18"
               r="15"
-              stroke="rgba(255,255,255,0.08)"
+              stroke="rgba(255,255,255,0.1)"
               strokeWidth="1.5"
             />
             <path
               d="M 18 3 A 15 15 0 0 1 33 18"
-              stroke="url(#planetroot-route-spinner-grad)"
+              stroke="url(#planroot-route-spinner-grad)"
               strokeWidth="1.5"
               strokeLinecap="round"
             />

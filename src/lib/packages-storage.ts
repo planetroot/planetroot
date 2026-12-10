@@ -6,8 +6,8 @@ import defaultPackages from "@/data/packages.json";
 const PACKAGES_FILE_PATH = path.join(process.cwd(), "src", "data", "packages.json");
 
 type GlobalPackagesStore = typeof globalThis & {
-  __planetroot_packages?: TourPackage[];
-  __planetroot_packages_mtime?: number;
+  __planroot_packages?: TourPackage[];
+  __planroot_packages_mtime?: number;
 };
 
 const g = globalThis as GlobalPackagesStore;
@@ -16,31 +16,31 @@ export function getAllPackages(): TourPackage[] {
   try {
     if (fs.existsSync(PACKAGES_FILE_PATH)) {
       const stat = fs.statSync(PACKAGES_FILE_PATH);
-      if (g.__planetroot_packages && g.__planetroot_packages_mtime === stat.mtimeMs) {
-        return g.__planetroot_packages;
+      if (g.__planroot_packages && g.__planroot_packages_mtime === stat.mtimeMs) {
+        return g.__planroot_packages;
       }
       const data = fs.readFileSync(PACKAGES_FILE_PATH, "utf-8");
-      g.__planetroot_packages = JSON.parse(data) as TourPackage[];
-      g.__planetroot_packages_mtime = stat.mtimeMs;
-      return g.__planetroot_packages;
+      g.__planroot_packages = JSON.parse(data) as TourPackage[];
+      g.__planroot_packages_mtime = stat.mtimeMs;
+      return g.__planroot_packages;
     }
   } catch {
     // Graceful fallback for read-only serverless environments
   }
 
-  if (g.__planetroot_packages) {
-    return g.__planetroot_packages;
+  if (g.__planroot_packages) {
+    return g.__planroot_packages;
   }
 
-  g.__planetroot_packages = (defaultPackages as TourPackage[]).slice();
-  return g.__planetroot_packages;
+  g.__planroot_packages = (defaultPackages as TourPackage[]).slice();
+  return g.__planroot_packages;
 }
 
 export function saveAllPackages(packages: TourPackage[]): boolean {
-  g.__planetroot_packages = packages;
+  g.__planroot_packages = packages;
   try {
     fs.writeFileSync(PACKAGES_FILE_PATH, JSON.stringify(packages, null, 2), "utf-8");
-    g.__planetroot_packages_mtime = fs.statSync(PACKAGES_FILE_PATH).mtimeMs;
+    g.__planroot_packages_mtime = fs.statSync(PACKAGES_FILE_PATH).mtimeMs;
   } catch {
     // Graceful catch for read-only serverless environments like Vercel
   }
@@ -84,7 +84,7 @@ export function createPackage(newPkgData: Partial<TourPackage>): TourPackage {
     gallery: newPkgData.gallery && newPkgData.gallery.length > 0
       ? newPkgData.gallery
       : [newPkgData.heroImage || "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=85"],
-    overview: newPkgData.overview || "A tailored journey curated by Planet Root Travels with handpicked stays and bespoke experiences.",
+    overview: newPkgData.overview || "A tailored journey curated by PlanRoot Travels with handpicked stays and bespoke experiences.",
     highlights: newPkgData.highlights && newPkgData.highlights.length > 0
       ? newPkgData.highlights
       : ["Handpicked luxury stays", "Private chauffeur transfers", "Tailored daily itinerary"],
@@ -111,7 +111,7 @@ export function createPackage(newPkgData: Partial<TourPackage>): TourPackage {
           "Private chauffeur-driven transfers throughout the journey",
           "Luxury accommodation as per selected category",
           "Daily gourmet breakfast",
-          "24/7 Planet Root on-trip WhatsApp concierge",
+          "24/7 PlanRoot on-trip WhatsApp concierge",
         ],
     exclusions: newPkgData.exclusions && newPkgData.exclusions.length > 0
       ? newPkgData.exclusions

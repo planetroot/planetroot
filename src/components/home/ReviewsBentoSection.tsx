@@ -12,7 +12,7 @@ const REVIEWS = [
     rating: 5,
     avatarColor: "bg-amber-600",
     initial: "A",
-    text: "Our 4-day honeymoon in Munnar was seamless! The private planter bungalow and sunrise at Kolukkumalai arranged by Planet Root exceeded all our expectations. Having our coordinator reachable on WhatsApp made everything stress-free.",
+    text: "Our 4-day honeymoon in Munnar was seamless! The private planter bungalow and sunrise at Kolukkumalai arranged by PlanRoot exceeded all our expectations. Having our coordinator reachable on WhatsApp made everything stress-free.",
     colSpan: "lg:col-span-7",
   },
   {
@@ -45,7 +45,7 @@ const REVIEWS = [
     rating: 5,
     avatarColor: "bg-indigo-600",
     initial: "F",
-    text: "Booked our Maldives overwater anniversary escape through Planet Root. Flawless seaplane connection and sandbank dinner. Outstanding coordination from start to finish!",
+    text: "Booked our Maldives overwater anniversary escape through PlanRoot. Flawless seaplane connection and sandbank dinner. Outstanding coordination from start to finish!",
     colSpan: "lg:col-span-4",
   },
   {
@@ -65,7 +65,7 @@ export default function ReviewsBentoSection() {
   const { openEnquiryModal } = useEnquiryModal();
 
   return (
-    <section id="reviews-section" className="py-20 sm:py-28 bg-[#040d1a] text-white relative overflow-hidden">
+    <section id="reviews-section" className="py-20 sm:py-28 bg-[#1C0408] text-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
@@ -82,7 +82,7 @@ export default function ReviewsBentoSection() {
             Loved by Travelers <span className="font-semibold text-white">Across the World</span>
           </h2>
           <p className="mt-3 text-sm sm:text-base text-stone-300 font-light leading-relaxed">
-            Real feedback from guests who booked their luxury resorts, domestic circuits, and international journeys through Planet Root Travels.
+            Real feedback from guests who booked their luxury resorts, domestic circuits, and international journeys through PlanRoot Travels.
           </p>
         </div>
 
@@ -91,7 +91,7 @@ export default function ReviewsBentoSection() {
           {REVIEWS.map((review) => (
             <div
               key={review.id}
-              className={`${review.colSpan} relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#071324]/90 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-xl flex flex-col justify-between group`}
+              className={`${review.colSpan} relative rounded-2xl sm:rounded-3xl p-6 sm:p-7 bg-[#24060B]/90 border border-white/10 hover:border-white/30 transition-all duration-300 shadow-xl flex flex-col justify-between group`}
             >
               <div>
                 {/* Top Row: Stars + Verified Badge */}
@@ -102,8 +102,8 @@ export default function ReviewsBentoSection() {
                     ))}
                   </div>
 
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
-                    <CheckCircle className="w-3 h-3 text-emerald-400" />
+                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#E2BC84] bg-[#610D13]/70 border border-[#E2BC84]/35 px-2.5 py-0.5 rounded-full">
+                    <CheckCircle className="w-3 h-3 text-[#E2BC84]" />
                     <span>Verified Guest</span>
                   </span>
                 </div>

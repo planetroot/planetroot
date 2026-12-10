@@ -242,7 +242,7 @@ export default function DestinationsAdmin({
         longDescription:
           longDescription.trim() ||
           shortDescription.trim() ||
-          `Discover handpicked stays and bespoke itineraries in ${name.trim()} curated by Planet Root Travels.`,
+          `Discover handpicked stays and bespoke itineraries in ${name.trim()} curated by PlanRoot Travels.`,
         editorialQuote:
           editorialQuote.trim() ||
           `“Unforgettable landscapes and thoughtfully curated hospitality in ${name.trim()}.”`,
@@ -285,7 +285,7 @@ export default function DestinationsAdmin({
   };
 
   const handleDeleteDestination = async (id: string, destName: string) => {
-    if (!window.confirm(`Are you sure you want to delete "${destName}"? This will remove it from Popular Destinations immediately.`)) {
+    if (!window.confirm(`Are you sure you want to delete "${destName}"? This will remove it from Destinations immediately.`)) {
       return;
     }
 
@@ -323,7 +323,7 @@ export default function DestinationsAdmin({
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#E2BC84] shrink-0" />
           ) : (
             <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
           )}
@@ -370,7 +370,7 @@ export default function DestinationsAdmin({
         <Link
           href="/#destinations-section"
           target="_blank"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0e3826] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#610D13] hover:underline"
         >
           <span>View on Homepage</span>
           <Eye className="w-3.5 h-3.5" />
@@ -410,11 +410,11 @@ export default function DestinationsAdmin({
           {/* Card 1: Core Details */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-4 border-b border-stone-100">
-              <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+              <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                 <Globe2 className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#181d1a]">1. Destination Details</h2>
+                <h2 className="text-lg font-semibold text-[#1F0B0E]">1. Destination Details</h2>
                 <p className="text-xs text-stone-500">Name, region label, tagline and display visibility</p>
               </div>
             </div>
@@ -430,7 +430,7 @@ export default function DestinationsAdmin({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Bali, Munnar, Maldives"
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -443,7 +443,7 @@ export default function DestinationsAdmin({
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
                   placeholder="e.g. Kerala, India or Indonesia"
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -456,7 +456,7 @@ export default function DestinationsAdmin({
                   onChange={(e) => {
                     if (e.target.value !== "custom") setCategoryLabel(e.target.value);
                   }}
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                 >
                   {PRESET_CATEGORY_LABELS.map((lbl) => (
                     <option key={lbl} value={lbl}>
@@ -470,7 +470,7 @@ export default function DestinationsAdmin({
                   value={categoryLabel}
                   onChange={(e) => setCategoryLabel(e.target.value)}
                   placeholder="e.g. International • Islands"
-                  className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 text-xs text-[#181d1a]"
+                  className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 text-xs text-[#1F0B0E]"
                 />
               </div>
 
@@ -483,7 +483,7 @@ export default function DestinationsAdmin({
                   value={recommendedDuration}
                   onChange={(e) => setRecommendedDuration(e.target.value)}
                   placeholder="e.g. 3 to 5 Days"
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -496,7 +496,7 @@ export default function DestinationsAdmin({
                   value={tagline}
                   onChange={(e) => setTagline(e.target.value)}
                   placeholder="e.g. Overwater Sanctuary Villas & Turquoise Lagoons"
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#0e3826] outline-hidden text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -506,10 +506,10 @@ export default function DestinationsAdmin({
                     type="checkbox"
                     checked={featured}
                     onChange={(e) => setFeatured(e.target.checked)}
-                    className="w-4 h-4 text-[#0e3826] rounded border-stone-300"
+                    className="w-4 h-4 text-[#610D13] rounded border-stone-300"
                   />
                   <span className="text-sm font-medium text-stone-800">
-                    Show in Homepage Popular Destinations Carousel
+                    Show in Homepage Destinations Carousel
                   </span>
                 </label>
               </div>
@@ -519,11 +519,11 @@ export default function DestinationsAdmin({
           {/* Card 2: Photography */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-4 border-b border-stone-100">
-              <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+              <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                 <Upload className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#181d1a]">2. Destination Photo</h2>
+                <h2 className="text-lg font-semibold text-[#1F0B0E]">2. Destination Photo</h2>
                 <p className="text-xs text-stone-500">Upload your photo or pick a high-res landscape preset</p>
               </div>
             </div>
@@ -542,7 +542,7 @@ export default function DestinationsAdmin({
                   onClick={() => setImageSelectorMode(mode)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold capitalize cursor-pointer ${
                     imageSelectorMode === mode
-                      ? "bg-[#040d1a] text-white"
+                      ? "bg-[#1C0408] text-white"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -559,7 +559,7 @@ export default function DestinationsAdmin({
                     type="button"
                     onClick={() => setHeroImage(preset.url)}
                     className={`relative aspect-4/3 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      heroImage === preset.url ? "border-[#040d1a] ring-2 ring-[#040d1a]/20" : "border-transparent"
+                      heroImage === preset.url ? "border-[#1C0408] ring-2 ring-[#1C0408]/20" : "border-transparent"
                     }`}
                   >
                     <Image src={preset.url} alt={preset.name} fill className="object-cover" />
@@ -583,7 +583,7 @@ export default function DestinationsAdmin({
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleFileUpload(e, "hero")}
-                  className="text-xs text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#040d1a] file:text-white cursor-pointer"
+                  className="text-xs text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1C0408] file:text-white cursor-pointer"
                 />
                 {isUploading && <span className="text-xs text-stone-500">Uploading...</span>}
               </div>
@@ -606,7 +606,7 @@ export default function DestinationsAdmin({
                       setCustomUrlInput("");
                     }
                   }}
-                  className="px-4 py-2 rounded-lg bg-[#040d1a] text-white text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#1C0408] text-white text-xs font-semibold cursor-pointer"
                 >
                   Apply URL
                 </button>
@@ -617,11 +617,11 @@ export default function DestinationsAdmin({
           {/* Card 3: Narrative & Highlights */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-4 border-b border-stone-100">
-              <div className="w-8 h-8 rounded-full bg-[#0e3826]/10 flex items-center justify-center text-[#0e3826]">
+              <div className="w-8 h-8 rounded-full bg-[#610D13]/10 flex items-center justify-center text-[#610D13]">
                 <Sparkles className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-[#181d1a]">3. Editorial Narrative &amp; Highlights</h2>
+                <h2 className="text-lg font-semibold text-[#1F0B0E]">3. Editorial Narrative &amp; Highlights</h2>
                 <p className="text-xs text-stone-500">Descriptions, travel season, and signature experiences</p>
               </div>
             </div>
@@ -635,7 +635,7 @@ export default function DestinationsAdmin({
                   type="text"
                   value={bestTimeToVisit}
                   onChange={(e) => setBestTimeToVisit(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -647,7 +647,7 @@ export default function DestinationsAdmin({
                   type="text"
                   value={idealForInput}
                   onChange={(e) => setIdealForInput(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -660,7 +660,7 @@ export default function DestinationsAdmin({
                   value={shortDescription}
                   onChange={(e) => setShortDescription(e.target.value)}
                   placeholder="Concise luxury summary shown on destinations directory..."
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -673,7 +673,7 @@ export default function DestinationsAdmin({
                   value={longDescription}
                   onChange={(e) => setLongDescription(e.target.value)}
                   placeholder="Detailed overview shown on destination detail page..."
-                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#181d1a] bg-stone-50/50"
+                  className="w-full px-4 py-2.5 rounded-lg border border-stone-200 text-sm text-[#1F0B0E] bg-stone-50/50"
                 />
               </div>
 
@@ -723,11 +723,11 @@ export default function DestinationsAdmin({
           {/* Submit */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-white rounded-2xl border border-stone-200/80 shadow-md">
             <div>
-              <p className="text-sm font-semibold text-[#181d1a]">
+              <p className="text-sm font-semibold text-[#1F0B0E]">
                 {editingDestId ? `Save updates to "${name}"?` : "Ready to publish destination?"}
               </p>
               <p className="text-xs text-stone-500">
-                Express Sync updates homepage Popular Destinations immediately.
+                Express Sync updates homepage Destinations immediately.
               </p>
             </div>
 
@@ -768,11 +768,11 @@ export default function DestinationsAdmin({
         <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
             <div>
-              <h2 className="text-lg font-semibold text-[#181d1a]">
+              <h2 className="text-lg font-semibold text-[#1F0B0E]">
                 Active Destinations ({destinations.length})
               </h2>
               <p className="text-xs text-stone-500">
-                Edit or remove live destinations synced with Popular Destinations &amp; directory.
+                Edit or remove live destinations synced with Destinations &amp; directory.
               </p>
             </div>
 
@@ -794,7 +794,7 @@ export default function DestinationsAdmin({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search destinations by name, region, or tag..."
-            className="px-4 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50/70 focus:outline-hidden focus:border-[#072016] w-full max-w-md"
+            className="px-4 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50/70 focus:outline-hidden focus:border-[#24060B] w-full max-w-md"
           />
 
           {isLoading ? (
@@ -818,9 +818,9 @@ export default function DestinationsAdmin({
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-semibold text-[#181d1a]">{dest.name}</h3>
+                        <h3 className="text-base font-semibold text-[#1F0B0E]">{dest.name}</h3>
                         {dest.featured !== false && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#c5a059]/15 text-[#8c6b2d]">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#B87D3B]/15 text-[#8c6b2d]">
                             Homepage Carousel
                           </span>
                         )}

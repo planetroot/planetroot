@@ -112,15 +112,15 @@ export default function DestinationsSection() {
   if (displayList.length === 0) return null;
 
   return (
-    <section id="destinations-section" className="py-16 sm:py-20 bg-[#fdfcf8] relative reveal-on-scroll">
+    <section id="destinations-section" className="py-16 sm:py-20 bg-[#FCF9F6] relative reveal-on-scroll">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
           <div>
-            <h2 className="text-3xl sm:text-4xl font-sans font-light text-[#0f172a] tracking-tight">
-              Popular <span className="font-semibold text-[#040d1a]">Destinations</span>
+            <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#1F0B0E] tracking-tight">
+              <span className="font-semibold text-[#610D13]">Destinations</span>
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
+            <p className="mt-1 text-xs sm:text-sm text-[#5A4246] font-light">
               Experience handpicked destinations across South India, the Himalayas, and international getaways
             </p>
           </div>
@@ -128,8 +128,8 @@ export default function DestinationsSection() {
           <div>
             <button
               type="button"
-              onClick={() => openEnquiryModal({ destination: "Popular Destinations" })}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-700 hover:border-black hover:text-black text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+              onClick={() => openEnquiryModal({ destination: "Destinations" })}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#610D13]/25 text-[#610D13] hover:border-[#610D13] hover:bg-[#610D13] hover:text-white text-xs font-semibold tracking-wide transition-colors cursor-pointer"
             >
               <span>Explore Destinations</span>
               <ArrowRight className="w-3.5 h-3.5" />

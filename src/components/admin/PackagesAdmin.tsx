@@ -171,7 +171,7 @@ export default function PackagesAdmin({
     "Dedicated private chauffeur transfers throughout",
     "Handpicked luxury resort or villa accommodation",
     "Daily gourmet breakfast",
-    "24/7 Planet Root WhatsApp travel concierge",
+    "24/7 PlanRoot WhatsApp travel concierge",
   ]);
   const [inclusionInput, setInclusionInput] = useState("");
 
@@ -265,7 +265,7 @@ export default function PackagesAdmin({
       "Dedicated private chauffeur transfers throughout",
       "Handpicked luxury resort or villa accommodation",
       "Daily gourmet breakfast",
-      "24/7 Planet Root WhatsApp travel concierge",
+      "24/7 PlanRoot WhatsApp travel concierge",
     ]);
     setExclusions([
       "Airfare or train tickets (available upon request)",
@@ -421,7 +421,7 @@ export default function PackagesAdmin({
         featured,
         heroImage,
         gallery: gallery.length > 0 ? gallery : [heroImage],
-        overview: overview.trim() || `An exclusive ${duration} curated journey in ${finalDestination} curated by Planet Root Travels.`,
+        overview: overview.trim() || `An exclusive ${duration} curated journey in ${finalDestination} curated by PlanRoot Travels.`,
         highlights: highlights.filter((h) => h.trim().length > 0),
         dayByDay,
         accommodationDetails: {
@@ -524,7 +524,7 @@ export default function PackagesAdmin({
           }`}
         >
           {notification.type === "success" ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#E2BC84] shrink-0" />
           ) : (
             <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
           )}
@@ -622,8 +622,8 @@ export default function PackagesAdmin({
           {/* 1. Basic Details */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                <Compass className="w-5 h-5 text-[#c5a059]" />
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                <Compass className="w-5 h-5 text-[#B87D3B]" />
                 <span>1. Package Essentials</span>
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -643,7 +643,7 @@ export default function PackagesAdmin({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Munnar & Alleppey Honeymoon Retreat"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
                 />
               </div>
 
@@ -655,7 +655,7 @@ export default function PackagesAdmin({
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as PackageCategory)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm bg-white"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm bg-white"
                 >
                   {PRESET_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
@@ -676,7 +676,7 @@ export default function PackagesAdmin({
                   value={duration}
                   onChange={(e) => setDuration(e.target.value)}
                   placeholder="e.g. 5 Days / 4 Nights"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
                 />
               </div>
 
@@ -688,7 +688,7 @@ export default function PackagesAdmin({
                 <select
                   value={destination}
                   onChange={(e) => setDestination(e.target.value)}
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm bg-white mb-2"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm bg-white mb-2"
                 >
                   {PRESET_DESTINATIONS.map((dest) => (
                     <option key={dest} value={dest}>
@@ -705,7 +705,7 @@ export default function PackagesAdmin({
                     value={customDestination}
                     onChange={(e) => setCustomDestination(e.target.value)}
                     placeholder="Enter custom destination (e.g. Wayanad & Mysore)"
-                    className="w-full px-4 py-2 rounded-xl border border-stone-300 text-sm focus:outline-hidden focus:border-[#072016]"
+                    className="w-full px-4 py-2 rounded-xl border border-stone-300 text-sm focus:outline-hidden focus:border-[#24060B]"
                   />
                 )}
               </div>
@@ -720,7 +720,7 @@ export default function PackagesAdmin({
                   value={idealFor}
                   onChange={(e) => setIdealFor(e.target.value)}
                   placeholder="e.g. Couples, Honeymooners & Nature Lovers"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
                 />
               </div>
             </div>
@@ -729,8 +729,8 @@ export default function PackagesAdmin({
           {/* 2. Pricing & Homepage Feature */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-[#c5a059]" />
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-[#B87D3B]" />
                 <span>2. Pricing &amp; Visibility</span>
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -750,7 +750,7 @@ export default function PackagesAdmin({
                   value={startingPrice}
                   onChange={(e) => setStartingPrice(e.target.value)}
                   placeholder="e.g. From ₹24,500 / person"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
                 />
               </div>
 
@@ -763,7 +763,7 @@ export default function PackagesAdmin({
                     onChange={(e) => setFeatured(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone-200 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#072016]"></div>
+                  <div className="w-11 h-6 bg-stone-200 peer-focus:outline-hidden rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#24060B]"></div>
                   <span className="text-xs font-medium text-stone-800">
                     Feature on Homepage Showcase
                   </span>
@@ -780,7 +780,7 @@ export default function PackagesAdmin({
                   value={priceNote}
                   onChange={(e) => setPriceNote(e.target.value)}
                   placeholder="e.g. Includes private chauffeur, luxury resort stay & daily breakfast"
-                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                  className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
                 />
               </div>
             </div>
@@ -789,8 +789,8 @@ export default function PackagesAdmin({
           {/* 3. Hero Visuals & Photography */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                <Upload className="w-5 h-5 text-[#c5a059]" />
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                <Upload className="w-5 h-5 text-[#B87D3B]" />
                 <span>3. Photography &amp; Visuals</span>
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -854,7 +854,7 @@ export default function PackagesAdmin({
                         onClick={() => setHeroImage(photo.url)}
                         className={`relative aspect-video rounded-lg overflow-hidden border cursor-pointer group transition-all ${
                           heroImage === photo.url
-                            ? "border-[#072016] ring-2 ring-[#072016]"
+                            ? "border-[#24060B] ring-2 ring-[#24060B]"
                             : "border-stone-200 opacity-70 hover:opacity-100"
                         }`}
                       >
@@ -880,7 +880,7 @@ export default function PackagesAdmin({
                     />
                     <label
                       htmlFor="hero-file-upload"
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#072016] text-[#dfcaa2] text-xs font-medium rounded-lg cursor-pointer hover:bg-[#0e3826] transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 bg-[#24060B] text-[#E2BC84] text-xs font-medium rounded-lg cursor-pointer hover:bg-[#610D13] transition-colors"
                     >
                       <Upload className="w-4 h-4" />
                       <span>{isUploading ? "Uploading Image..." : "Choose Image File"}</span>
@@ -899,7 +899,7 @@ export default function PackagesAdmin({
                       value={customUrlInput}
                       onChange={(e) => setCustomUrlInput(e.target.value)}
                       placeholder="https://images.unsplash.com/photo-..."
-                      className="flex-1 px-3 py-2 text-xs border border-stone-200 rounded-lg focus:outline-hidden focus:border-[#072016]"
+                      className="flex-1 px-3 py-2 text-xs border border-stone-200 rounded-lg focus:outline-hidden focus:border-[#24060B]"
                     />
                     <button
                       type="button"
@@ -910,7 +910,7 @@ export default function PackagesAdmin({
                           showNotification("success", "Hero image URL set!");
                         }
                       }}
-                      className="px-3 py-2 bg-[#072016] text-[#dfcaa2] text-xs rounded-lg font-medium cursor-pointer"
+                      className="px-3 py-2 bg-[#24060B] text-[#E2BC84] text-xs rounded-lg font-medium cursor-pointer"
                     >
                       Apply
                     </button>
@@ -923,8 +923,8 @@ export default function PackagesAdmin({
           {/* 4. Overview & Highlights */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                <FileText className="w-5 h-5 text-[#c5a059]" />
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                <FileText className="w-5 h-5 text-[#B87D3B]" />
                 <span>4. Overview &amp; Key Highlights</span>
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -942,7 +942,7 @@ export default function PackagesAdmin({
                 value={overview}
                 onChange={(e) => setOverview(e.target.value)}
                 placeholder="Describe the atmosphere, travel style, and why this journey is exceptional..."
-                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#072016] text-sm"
+                className="w-full px-4 py-2.5 rounded-xl border border-stone-200 focus:outline-hidden focus:border-[#24060B] text-sm"
               />
             </div>
 
@@ -959,7 +959,7 @@ export default function PackagesAdmin({
                     className="flex items-center justify-between gap-3 p-2.5 bg-stone-50 border border-stone-200/80 rounded-xl text-xs text-stone-800"
                   >
                     <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#c5a059]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#B87D3B]" />
                       <span>{h}</span>
                     </div>
                     <button
@@ -988,7 +988,7 @@ export default function PackagesAdmin({
                     }
                   }}
                   placeholder="Type a highlight and press Enter or Add..."
-                  className="flex-1 px-4 py-2 rounded-xl border border-stone-200 text-xs focus:outline-hidden focus:border-[#072016]"
+                  className="flex-1 px-4 py-2 rounded-xl border border-stone-200 text-xs focus:outline-hidden focus:border-[#24060B]"
                 />
                 <button
                   type="button"
@@ -998,7 +998,7 @@ export default function PackagesAdmin({
                       setHighlightInput("");
                     }
                   }}
-                  className="px-4 py-2 rounded-xl bg-[#072016] text-[#dfcaa2] text-xs font-semibold uppercase tracking-wider cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#24060B] text-[#E2BC84] text-xs font-semibold uppercase tracking-wider cursor-pointer"
                 >
                   Add
                 </button>
@@ -1010,8 +1010,8 @@ export default function PackagesAdmin({
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="flex items-center justify-between border-b border-stone-100 pb-4">
               <div>
-                <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                  <Calendar className="w-5 h-5 text-[#c5a059]" />
+                <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-[#B87D3B]" />
                   <span>5. Day-by-Day Itinerary ({dayByDay.length} Days)</span>
                 </h2>
                 <p className="text-xs text-stone-500 mt-0.5">
@@ -1022,7 +1022,7 @@ export default function PackagesAdmin({
               <button
                 type="button"
                 onClick={handleAddDay}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#072016] text-[#dfcaa2] text-xs font-semibold uppercase tracking-wider hover:bg-[#0e3826] transition-colors cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#24060B] text-[#E2BC84] text-xs font-semibold uppercase tracking-wider hover:bg-[#610D13] transition-colors cursor-pointer shadow-xs"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Day {dayByDay.length + 1}</span>
@@ -1036,7 +1036,7 @@ export default function PackagesAdmin({
                   className="border border-stone-200 rounded-xl p-5 bg-stone-50/50 space-y-4 relative"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#072016] text-[#dfcaa2]">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#24060B] text-[#E2BC84]">
                       Day {dayItem.day}
                     </span>
 
@@ -1061,7 +1061,7 @@ export default function PackagesAdmin({
                         value={dayItem.title}
                         onChange={(e) => handleUpdateDay(index, "title", e.target.value)}
                         placeholder="e.g. Scenic Mountain Ascent & Fireside Dinner"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#072016]"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#24060B]"
                       />
                     </div>
 
@@ -1075,7 +1075,7 @@ export default function PackagesAdmin({
                         value={dayItem.mealsIncluded}
                         onChange={(e) => handleUpdateDay(index, "mealsIncluded", e.target.value)}
                         placeholder="e.g. Breakfast & Dinner"
-                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#072016]"
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#24060B]"
                       />
                     </div>
                   </div>
@@ -1090,7 +1090,7 @@ export default function PackagesAdmin({
                       value={dayItem.description}
                       onChange={(e) => handleUpdateDay(index, "description", e.target.value)}
                       placeholder="Detailed schedule of the day, transfer logistics, and sights visited..."
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#072016]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#24060B]"
                     />
                   </div>
 
@@ -1107,7 +1107,7 @@ export default function PackagesAdmin({
                         handleUpdateDay(index, "highlights", split);
                       }}
                       placeholder="e.g. Tea museum visit, Sunset viewpoint, Fireside high tea"
-                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#072016]"
+                      className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 bg-white focus:outline-hidden focus:border-[#24060B]"
                     />
                   </div>
                 </div>
@@ -1118,7 +1118,7 @@ export default function PackagesAdmin({
           {/* 6. Inclusions & Exclusions */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
                 <Check className="w-5 h-5 text-emerald-600" />
                 <span>6. Inclusions &amp; Exclusions</span>
               </h2>
@@ -1175,7 +1175,7 @@ export default function PackagesAdmin({
                         setInclusionInput("");
                       }
                     }}
-                    className="px-3 py-1.5 bg-[#072016] text-[#dfcaa2] text-xs font-semibold rounded-lg"
+                    className="px-3 py-1.5 bg-[#24060B] text-[#E2BC84] text-xs font-semibold rounded-lg"
                   >
                     Add
                   </button>
@@ -1241,8 +1241,8 @@ export default function PackagesAdmin({
           {/* 7. Accommodation & Transport Details */}
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs space-y-6">
             <div className="border-b border-stone-100 pb-4">
-              <h2 className="text-lg font-semibold text-[#181d1a] flex items-center gap-2">
-                <Car className="w-5 h-5 text-[#c5a059]" />
+              <h2 className="text-lg font-semibold text-[#1F0B0E] flex items-center gap-2">
+                <Car className="w-5 h-5 text-[#B87D3B]" />
                 <span>7. Stays &amp; Transport Arrangements</span>
               </h2>
               <p className="text-xs text-stone-500 mt-0.5">
@@ -1331,11 +1331,11 @@ export default function PackagesAdmin({
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
             <div>
-              <h2 className="text-lg font-semibold text-[#181d1a]">
+              <h2 className="text-lg font-semibold text-[#1F0B0E]">
                 Active Tour Packages ({packages.length})
               </h2>
               <p className="text-xs text-stone-500">
-                Manage, edit, or remove live tour packages displayed on Planet Root Travels.
+                Manage, edit, or remove live tour packages displayed on PlanRoot Travels.
               </p>
             </div>
 
@@ -1359,7 +1359,7 @@ export default function PackagesAdmin({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by package title or destination..."
-              className="px-4 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50/70 focus:outline-hidden focus:border-[#072016] flex-1 max-w-md"
+              className="px-4 py-2 text-xs rounded-xl border border-stone-200 bg-stone-50/70 focus:outline-hidden focus:border-[#24060B] flex-1 max-w-md"
             />
 
             <div className="flex flex-wrap items-center gap-1.5 overflow-x-auto pb-1">
@@ -1369,7 +1369,7 @@ export default function PackagesAdmin({
                   onClick={() => setCategoryFilter(cat)}
                   className={`px-3 py-1 rounded-full text-[11px] font-medium transition-colors cursor-pointer ${
                     categoryFilter === cat
-                      ? "bg-[#072016] text-[#dfcaa2]"
+                      ? "bg-[#24060B] text-[#E2BC84]"
                       : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
                 >
@@ -1407,11 +1407,11 @@ export default function PackagesAdmin({
 
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-base font-semibold text-[#181d1a]">
+                        <h3 className="text-base font-semibold text-[#1F0B0E]">
                           {pkg.title}
                         </h3>
                         {pkg.featured && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#c5a059]/15 text-[#8c6b2d]">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#B87D3B]/15 text-[#8c6b2d]">
                             Featured
                           </span>
                         )}
@@ -1426,7 +1426,7 @@ export default function PackagesAdmin({
                           {pkg.destination}
                         </span>
                         <span>•</span>
-                        <span className="flex items-center gap-1 text-[#0e3826] font-medium">
+                        <span className="flex items-center gap-1 text-[#610D13] font-medium">
                           <Clock className="w-3 h-3" />
                           {pkg.duration}
                         </span>
@@ -1457,7 +1457,7 @@ export default function PackagesAdmin({
                     <Link
                       href={`/packages/${pkg.slug}`}
                       target="_blank"
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:text-[#0e3826] hover:border-[#0e3826] text-xs font-medium transition-colors"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-200 text-stone-700 hover:text-[#610D13] hover:border-[#610D13] text-xs font-medium transition-colors"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>View</span>

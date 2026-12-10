@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Outfit, Cormorant_Garamond } from "next/font/google";
+import { Playfair_Display, Outfit, Cormorant_Garamond, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -10,7 +10,7 @@ import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 
 export const viewport: Viewport = {
-  themeColor: "#040d1a",
+  themeColor: "#1C0408",
   colorScheme: "dark light",
   width: "device-width",
   initialScale: 1,
@@ -34,45 +34,54 @@ const outfit = Outfit({
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
   style: ["normal", "italic"],
-  variable: "--font-cormorant",
   weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bodoni",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://planetroot.in"),
+  metadataBase: new URL("https://planroot.in"),
   title: {
-    default: "Planet Root Travels | Luxury Resorts, Honeymoon Escapes & Tour Packages",
-    template: "%s | Planet Root Travels",
+    default: "PlanRoot Travels | Luxury Resorts, Honeymoon Escapes & Tour Packages",
+    template: "%s | PlanRoot Travels",
   },
   description:
-    "Handpicked luxury resorts, private pool villas, honeymoon packages, and curated holiday tours across Kerala, India, and abroad with direct WhatsApp booking.",
+    "Handpicked luxury resorts, private pool villas, honeymoon packages, and curated domestic & international holiday tours with direct WhatsApp booking.",
   keywords: [
-    "Planet Root Travels",
+    "PlanRoot Travels",
+    "PlanRoot",
     "Kerala luxury resort booking",
     "Private pool villa Kerala",
     "Wayanad resorts",
     "Munnar luxury stays",
     "Vagamon chalets",
     "Alleppey houseboats",
-    "Thekkady resorts",
-    "Kovalam beach villas",
+    "Domestic tour packages",
+    "International tour packages",
     "WhatsApp travel enquiry",
-    "Kerala honeymoon packages",
+    "Honeymoon packages",
   ],
-  authors: [{ name: "Planet Root Travels" }],
+  authors: [{ name: "PlanRoot Travels" }],
   openGraph: {
-    title: "Planet Root Travels | Luxury Kerala Resorts & Curated Holidays",
+    title: "PlanRoot Travels | Luxury Resorts & Curated Holidays",
     description:
-      "Discover handpicked luxury resorts, private pool villas, romantic escapes, family holidays, and unforgettable travel experiences across Kerala and beyond.",
-    url: "https://planetroot.in",
-    siteName: "Planet Root Travels",
+      "Crafting bespoke luxury journeys for the discerning traveler. Discover handpicked resorts, private pool villas, domestic circuits, and international getaways.",
+    url: "https://planroot.in",
+    siteName: "PlanRoot Travels",
     images: [
       {
-        url: "/images/planet-root-logo.png",
+        url: "/images/planroot-logo.png",
         width: 1024,
         height: 512,
-        alt: "Planet Root Travels — Beyond Borders",
+        alt: "PlanRoot Travels — Beyond Borders",
       },
     ],
     locale: "en_IN",
@@ -80,13 +89,11 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/images/planet-root-logo.png", sizes: "any" },
       { url: "/icon.png", type: "image/png" },
+      { url: "/favicon.ico", sizes: "any" },
     ],
-    apple: [
-      { url: "/images/planet-root-logo.png" },
-    ],
-    shortcut: "/images/planet-root-logo.png",
+    apple: [{ url: "/icon.png" }],
+    shortcut: "/favicon.ico",
   },
 };
 
@@ -99,9 +106,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${outfit.variable} ${cormorant.variable} font-sans-luxury scroll-smooth`}
+      className={`${playfair.variable} ${outfit.variable} ${cormorant.variable} ${bodoni.variable} font-sans-luxury scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#040d1a] text-[#18221d] selection:bg-white selection:text-black antialiased w-full max-w-full overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#1C0408] text-[#1F0B0E] selection:bg-[#610D13] selection:text-white antialiased w-full max-w-full overflow-x-clip">
         <InitialLoader />
         <EnquiryModalProvider>
           <Navbar />

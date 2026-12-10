@@ -1,14 +1,14 @@
 /**
- * Centralized Configuration for Planet Root Travels
+ * Centralized Configuration for PlanRoot Travels
  * Note: Never hardcode WhatsApp or contact numbers elsewhere in the project.
  */
 
 export const SITE_CONFIG = {
-  name: "Planet Root Travels",
+  name: "PlanRoot Travels",
   tagline: "Beyond Borders",
-  legalName: "Planet Root Travels & Tourism",
+  legalName: "PlanRoot Travels & Tourism",
   description:
-    "Curated luxury Kerala resorts, private pool villas, heritage backwater sanctuaries, and bespoke domestic and international holiday experiences.",
+    "Curated luxury resorts, private pool villas, domestic retreats, and bespoke international holiday experiences.",
   
   // WhatsApp Configuration (International format without '+' or spaces)
   whatsappNumber: "917594990300",
@@ -17,7 +17,7 @@ export const SITE_CONFIG = {
   // Direct Phone & Email
   phone: "+91 75949 90300",
   phoneDisplay: "+91 75949 90300",
-  email: "travels@planetroot.in",
+  email: "travels@planroot.in",
   
   // Location
   location: "Kerala, India",
@@ -29,8 +29,8 @@ export const SITE_CONFIG = {
   
   // Social Links
   socials: {
-    instagram: "https://instagram.com/planetroottravels",
-    facebook: "https://facebook.com/planetroottravels",
+    instagram: "https://instagram.com/planroottravels",
+    facebook: "https://facebook.com/planroottravels",
     whatsapp: "https://wa.me/917594990300",
   },
 };
@@ -47,4 +47,4 @@ export function createWhatsAppUrl(message?: string): string {
 }
 
 export const DEFAULT_WHATSAPP_MESSAGE = 
-  "Hello Planet Root Travels! I would like to enquire about a luxury stay / holiday package. Please help me plan my getaway.";
+  "Hello PlanRoot Travels! I would like to enquire about a luxury stay / holiday package. Please help me plan my getaway.";

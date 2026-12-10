@@ -2,37 +2,37 @@
 
 @layer base {
   :root {
-    /* Premium Dark Forest Palette */
-    --color-forest-deep: #061d15;
-    --color-forest: #0a291e;
-    --color-forest-surface: #0e382b;
-    --color-forest-light: #154a39;
-    
-    /* Warm Champagne Brass & Gold */
-    --color-gold: #c5a059;
-    --color-gold-light: #dfcaa2;
-    --color-gold-dark: #9e7c36;
-    --color-gold-pale: #f5eedf;
-    
-    /* Warm Editorial Neutrals */
-    --color-ivory: #fcfbf7;
-    --color-cream: #f6f4ee;
-    --color-cream-dark: #ebe7dc;
-    
-    /* Forest Charcoal Typography */
-    --color-charcoal: #18221d;
-    --color-charcoal-mid: #33423a;
-    --color-charcoal-muted: #56655e;
-    --color-charcoal-light: #83928a;
-    
-    --border-subtle: rgba(10, 41, 30, 0.12);
-    --border-gold: rgba(197, 160, 89, 0.35);
+    /* PlanRoot Imperial Burgundy Palette */
+    --color-burgundy-deep: #1C0408;
+    --color-burgundy: #610D13;
+    --color-burgundy-surface: #2B070C;
+    --color-burgundy-light: #7E141C;
+
+    /* Warm Champagne Bronze-Gold (Logo Accent) */
+    --color-gold: #B87D3B;
+    --color-gold-light: #E2BC84;
+    --color-gold-dark: #8E5B24;
+    --color-gold-pale: #F6ECE0;
+
+    /* Warm Porcelain & Ivory Surfaces */
+    --color-ivory: #FCF9F6;
+    --color-cream: #F5EDE5;
+    --color-cream-dark: #EDE2D8;
+
+    /* Deep Burgundy Charcoal Typography */
+    --color-charcoal: #1F0B0E;
+    --color-charcoal-mid: #3D1D22;
+    --color-charcoal-muted: #5A4246;
+    --color-charcoal-light: #8A6F73;
+
+    --border-subtle: rgba(97, 13, 19, 0.12);
+    --border-gold: rgba(184, 125, 59, 0.38);
   }
 
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: #040d1a;
+    background-color: #1C0408;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -42,7 +42,7 @@
   }
 
   body {
-    background-color: #040d1a;
+    background-color: #1C0408;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: clip;
@@ -53,14 +53,18 @@
   }
 
   ::selection {
-    background-color: #000000;
+    background-color: #610D13;
     color: #ffffff;
   }
 }
 
-/* Editorial typography styles */
+/* Editorial & Architectural Typography Styles */
+.font-hero-display {
+  font-family: var(--font-bodoni), var(--font-cormorant), "Bodoni Moda", "Didot", Georgia, serif;
+}
+
 .font-serif-luxury {
-  font-family: var(--font-playfair), var(--font-cormorant), "Playfair Display", "Didot", Georgia, serif;
+  font-family: var(--font-cormorant), var(--font-bodoni), var(--font-playfair), "Didot", Georgia, serif;
   letter-spacing: -0.015em;
 }
 
@@ -70,31 +74,31 @@
 }
 
 .font-editorial-italic {
-  font-family: var(--font-playfair), var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-bodoni), var(--font-cormorant), Georgia, serif;
   font-style: italic;
   letter-spacing: 0.01em;
 }
 
-/* Premium Dark Forest Buttons */
+/* PlanRoot Signature Burgundy Buttons */
 .btn-luxury-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #0a291e;
-  color: #fcfbf7;
+  background-color: #610D13;
+  color: #FCF9F6;
   padding: 0.875rem 2rem;
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid #0a291e;
+  border: 1px solid #610D13;
 }
 
 .btn-luxury-primary:hover {
-  background-color: #144a39;
-  border-color: #144a39;
+  background-color: #7E141C;
+  border-color: #7E141C;
   color: #ffffff;
 }
 
@@ -103,31 +107,31 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #c5a059;
-  color: #061d15;
+  background-color: #B87D3B;
+  color: #1C0408;
   padding: 0.875rem 2rem;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid #c5a059;
+  border: 1px solid #B87D3B;
 }
 
 .btn-luxury-gold:hover {
-  background-color: #dfcaa2;
-  border-color: #dfcaa2;
+  background-color: #E2BC84;
+  border-color: #E2BC84;
 }
 
 /* Luxury dividers */
 .divider-luxury {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(10, 41, 30, 0.15) 30%, rgba(197, 160, 89, 0.4) 50%, rgba(10, 41, 30, 0.15) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(97, 13, 19, 0.15) 30%, rgba(184, 125, 59, 0.45) 50%, rgba(97, 13, 19, 0.15) 70%, transparent);
 }
 
 .divider-luxury-light {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 30%, rgba(197, 160, 89, 0.45) 50%, rgba(255, 255, 255, 0.12) 70%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12) 30%, rgba(184, 125, 59, 0.5) 50%, rgba(255, 255, 255, 0.12) 70%, transparent);
 }
 
 /* Nightingale 3D Flip Card System */
@@ -176,7 +180,7 @@
 .flip-card-lux-back {
   transform: rotateY(180deg) translate3d(0, 0, 0);
   -webkit-transform: rotateY(180deg) translate3d(0, 0, 0);
-  background: #071324;
+  background: #24060B;
 }
 
 /* Custom subtle scrollbar */

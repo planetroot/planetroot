@@ -6,8 +6,8 @@ import defaultResorts from "@/data/resorts.json";
 const RESORTS_FILE_PATH = path.join(process.cwd(), "src", "data", "resorts.json");
 
 type GlobalResortsStore = typeof globalThis & {
-  __planetroot_resorts?: Resort[];
-  __planetroot_resorts_mtime?: number;
+  __planroot_resorts?: Resort[];
+  __planroot_resorts_mtime?: number;
 };
 
 const g = globalThis as GlobalResortsStore;
@@ -16,31 +16,31 @@ export function getAllResorts(): Resort[] {
   try {
     if (fs.existsSync(RESORTS_FILE_PATH)) {
       const stat = fs.statSync(RESORTS_FILE_PATH);
-      if (g.__planetroot_resorts && g.__planetroot_resorts_mtime === stat.mtimeMs) {
-        return g.__planetroot_resorts;
+      if (g.__planroot_resorts && g.__planroot_resorts_mtime === stat.mtimeMs) {
+        return g.__planroot_resorts;
       }
       const data = fs.readFileSync(RESORTS_FILE_PATH, "utf-8");
-      g.__planetroot_resorts = JSON.parse(data) as Resort[];
-      g.__planetroot_resorts_mtime = stat.mtimeMs;
-      return g.__planetroot_resorts;
+      g.__planroot_resorts = JSON.parse(data) as Resort[];
+      g.__planroot_resorts_mtime = stat.mtimeMs;
+      return g.__planroot_resorts;
     }
   } catch {
     // Graceful fallback for read-only serverless environments
   }
 
-  if (g.__planetroot_resorts) {
-    return g.__planetroot_resorts;
+  if (g.__planroot_resorts) {
+    return g.__planroot_resorts;
   }
 
-  g.__planetroot_resorts = (defaultResorts as Resort[]).slice();
-  return g.__planetroot_resorts;
+  g.__planroot_resorts = (defaultResorts as Resort[]).slice();
+  return g.__planroot_resorts;
 }
 
 export function saveAllResorts(resorts: Resort[]): boolean {
-  g.__planetroot_resorts = resorts;
+  g.__planroot_resorts = resorts;
   try {
     fs.writeFileSync(RESORTS_FILE_PATH, JSON.stringify(resorts, null, 2), "utf-8");
-    g.__planetroot_resorts_mtime = fs.statSync(RESORTS_FILE_PATH).mtimeMs;
+    g.__planroot_resorts_mtime = fs.statSync(RESORTS_FILE_PATH).mtimeMs;
   } catch {
     // Graceful catch for read-only serverless environments like Vercel
   }
@@ -63,12 +63,12 @@ export function createResort(newResortData: Partial<Resort>): Resort {
     id,
     slug,
     name: newResortData.name || "Untitled Luxury Resort",
-    tagline: newResortData.tagline || "Verified luxury resort & villa by Planet Root Travels.",
+    tagline: newResortData.tagline || "Verified luxury resort & villa by PlanRoot Travels.",
     destination: newResortData.destination || "Wayanad, Kerala",
     destinationSlug: (newResortData.destination || "wayanad").toLowerCase().split(",")[0].trim().replace(/\s+/g, "-"),
     locationSummary: newResortData.locationSummary || `${newResortData.destination || "Kerala"}, India.`,
     category: (newResortData.category as Resort["category"]) || "Private Pool Villa",
-    description: newResortData.description || "A breathtaking resort handpicked by Planet Root Travels.",
+    description: newResortData.description || "A breathtaking resort handpicked by PlanRoot Travels.",
     longDescription: newResortData.longDescription || newResortData.description || "A secluded luxury stay offering privacy, stunning views, and nature escapes.",
     heroImage: newResortData.heroImage || "/images/zeno-village/zeno-infinity-pool-valley.jpg",
     galleryImages: newResortData.galleryImages && newResortData.galleryImages.length > 0
