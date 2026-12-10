@@ -37,10 +37,12 @@ export default function ResortDiscoverySection() {
     return subscribeExpressSync("resorts", fetchLatestResorts);
   }, [fetchLatestResorts]);
 
+  const featuredResorts = resorts.filter((r) => r.featured !== false);
+
   // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
-    if (!el || resorts.length === 0) return;
+    if (!el || featuredResorts.length === 0) return;
 
     let animId: number;
     let lastTime = performance.now();
@@ -59,7 +61,7 @@ export default function ResortDiscoverySection() {
           el.scrollLeft += step;
 
           const firstChild = el.children[0] as HTMLElement | undefined;
-          const secondSetChild = el.children[resorts.length] as HTMLElement | undefined;
+          const secondSetChild = el.children[featuredResorts.length] as HTMLElement | undefined;
           const loopWidth =
             firstChild && secondSetChild
               ? secondSetChild.offsetLeft - firstChild.offsetLeft
@@ -80,7 +82,7 @@ export default function ResortDiscoverySection() {
 
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
-  }, [resorts]);
+  }, [featuredResorts]);
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
@@ -99,12 +101,12 @@ export default function ResortDiscoverySection() {
 
   // Tripled list for infinite continuous loop
   const continuousResorts = [
-    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s1-${r.id}-${i}` })),
-    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s2-${r.id}-${i}` })),
-    ...resorts.map((r, i) => ({ ...r, uniqueCardKey: `s3-${r.id}-${i}` })),
+    ...featuredResorts.map((r, i) => ({ ...r, uniqueCardKey: `s1-${r.id}-${i}` })),
+    ...featuredResorts.map((r, i) => ({ ...r, uniqueCardKey: `s2-${r.id}-${i}` })),
+    ...featuredResorts.map((r, i) => ({ ...r, uniqueCardKey: `s3-${r.id}-${i}` })),
   ];
 
-  if (resorts.length === 0) return null;
+  if (featuredResorts.length === 0) return null;
 
   return (
     <section id="featured-resorts-section" className="py-14 sm:py-20 bg-white reveal-on-scroll">

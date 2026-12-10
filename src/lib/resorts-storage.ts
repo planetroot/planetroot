@@ -102,7 +102,13 @@ export function createResort(newResortData: Partial<Resort>): Resort {
       cancellation: "Flexible alteration up to 7 days before arrival.",
       childPolicy: "Children welcome. Safe enclosed properties.",
     },
-    featured: Boolean(newResortData.featured ?? true),
+    featured:
+      newResortData.featured !== undefined
+        ? Boolean(newResortData.featured)
+        : newResortData.category !== "Budget Resort" && !newResortData.budgetFriendly,
+    budgetFriendly: Boolean(
+      newResortData.budgetFriendly ?? newResortData.category === "Budget Resort"
+    ),
   };
 
   // Add new resort to beginning of list

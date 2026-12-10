@@ -2,6 +2,7 @@ import AmbientCanvas from "@/components/common/AmbientCanvas";
 import HeroSection from "@/components/home/HeroSection";
 import DestinationsSection from "@/components/home/DestinationsSection";
 import ResortDiscoverySection from "@/components/home/ResortDiscoverySection";
+import BudgetResortsSection from "@/components/home/BudgetResortsSection";
 import WhyChooseSection from "@/components/home/WhyChooseSection";
 import TourPackagesSection from "@/components/home/TourPackagesSection";
 import GetawayCtaSection from "@/components/home/GetawayCtaSection";
@@ -23,6 +24,9 @@ export default function HomePage() {
 
       {/* 3. Featured Resorts & Pool Villas Showcase (#featured-resorts-section) */}
       <ResortDiscoverySection />
+
+      {/* 3b. Verified Budget Resorts (#budget-resorts-section) */}
+      <BudgetResortsSection />
 
       {/* 4. Handcrafted Tour Packages with 3D Flip Itinerary Cards (#packages-section) */}
       <TourPackagesSection />

@@ -41,8 +41,13 @@ const PRESET_DESTINATIONS = [
   "Kovalam, Kerala",
   "Varkala, Kerala",
   "Bekal, Kerala",
+  "Goa, India",
+  "Manali, Himachal Pradesh",
+  "Kashmir, India",
+  "Jaipur, Rajasthan",
   "Coorg, Karnataka",
   "Ooty, Tamil Nadu",
+  "Dubai, UAE",
 ];
 
 const PRESET_CATEGORIES: Resort["category"][] = [
@@ -53,6 +58,7 @@ const PRESET_CATEGORIES: Resort["category"][] = [
   "Mountain Chalet",
   "Beachfront Stay",
   "Luxury Resort",
+  "Budget Resort",
 ];
 
 const POPULAR_AMENITIES = [
@@ -144,8 +150,9 @@ export default function AdminPage() {
     message: string;
   } | null>(null);
 
-  // EDITING STATE
+  // EDITING & FILTERING STATE
   const [editingResortId, setEditingResortId] = useState<string | null>(null);
+  const [resortListFilter, setResortListFilter] = useState<"all" | "featured" | "budget">("all");
 
   // FORM STATE
   const [name, setName] = useState("");
@@ -156,6 +163,7 @@ export default function AdminPage() {
   const [pricePerNight, setPricePerNight] = useState("₹ 14,500 / Night");
   const [priceNote, setPriceNote] = useState("Includes breakfast, taxes & plantation trail");
   const [featured, setFeatured] = useState(true);
+  const [budgetFriendly, setBudgetFriendly] = useState(false);
   const [heroImage, setHeroImage] = useState("/images/zeno-village/zeno-infinity-pool-valley.jpg");
   const [galleryImages, setGalleryImages] = useState<string[]>([
     "/images/zeno-village/zeno-infinity-pool-valley.jpg",
@@ -218,16 +226,21 @@ export default function AdminPage() {
   };
 
   // Reset Form
-  const resetForm = () => {
+  const resetForm = (presetBudget = false) => {
     setEditingResortId(null);
     setName("");
     setTagline("");
     setDestination("Wayanad, Kerala");
     setCustomDestination("");
-    setCategory("Private Pool Villa");
-    setPricePerNight("₹ 14,500 / Night");
-    setPriceNote("Includes breakfast, taxes & plantation trail");
-    setFeatured(true);
+    setCategory(presetBudget ? "Budget Resort" : "Private Pool Villa");
+    setPricePerNight(presetBudget ? "₹ 3,800 / Night" : "₹ 14,500 / Night");
+    setPriceNote(
+      presetBudget
+        ? "Includes breakfast, Wi-Fi & complimentary morning tea"
+        : "Includes breakfast, taxes & plantation trail"
+    );
+    setFeatured(!presetBudget);
+    setBudgetFriendly(presetBudget);
     setHeroImage("/images/zeno-village/zeno-infinity-pool-valley.jpg");
     setGalleryImages([
       "/images/zeno-village/zeno-infinity-pool-valley.jpg",
@@ -269,6 +282,11 @@ export default function AdminPage() {
     setPricePerNight(resort.pricePerNight || "");
     setPriceNote(resort.priceNote || "");
     setFeatured(Boolean(resort.featured));
+    setBudgetFriendly(
+      Boolean(
+        resort.budgetFriendly ?? (resort.category || "").toLowerCase().includes("budget")
+      )
+    );
     setHeroImage(resort.heroImage || "/images/zeno-village/zeno-infinity-pool-valley.jpg");
     setGalleryImages(
       resort.galleryImages && resort.galleryImages.length > 0
@@ -385,6 +403,7 @@ export default function AdminPage() {
         pricePerNight: pricePerNight.trim() || "₹ 15,000 / Night",
         priceNote: priceNote.trim() || "Includes breakfast & complimentary nature walks",
         featured,
+        budgetFriendly,
         heroImage,
         galleryImages: galleryImages.length > 0 ? galleryImages : [heroImage],
         description:
@@ -608,14 +627,14 @@ export default function AdminPage() {
 
           {/* Resorts Navigation Tabs (Only shown when managing resorts) */}
           {adminSection === "resorts" && (
-            <div className="flex items-center gap-2 mt-6 border-t border-stone-800 pt-4">
+            <div className="flex flex-wrap items-center gap-2 mt-6 border-t border-stone-800 pt-4">
               <button
                 onClick={() => {
-                  if (editingResortId) resetForm();
+                  resetForm(false);
                   setActiveTab("add");
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
-                  activeTab === "add"
+                  activeTab === "add" && !budgetFriendly
                     ? "bg-white text-stone-950 font-semibold shadow-sm"
                     : "text-stone-400 hover:text-white hover:bg-stone-800/50"
                 }`}
@@ -628,9 +647,24 @@ export default function AdminPage() {
                 ) : (
                   <>
                     <Plus className="w-3.5 h-3.5" />
-                    <span>Add New Resort</span>
+                    <span>Add Featured Resort</span>
                   </>
                 )}
+              </button>
+
+              <button
+                onClick={() => {
+                  resetForm(true);
+                  setActiveTab("add");
+                }}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+                  activeTab === "add" && budgetFriendly && !editingResortId
+                    ? "bg-[#E2BC84] text-[#110D0E] font-semibold shadow-sm"
+                    : "text-[#E2BC84] hover:text-white hover:bg-stone-800/50 border border-[#E2BC84]/25"
+                }`}
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>Add Budget Resort</span>
               </button>
 
               <button
@@ -676,7 +710,7 @@ export default function AdminPage() {
 
                 <button
                   type="button"
-                  onClick={resetForm}
+                  onClick={() => resetForm(false)}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-medium cursor-pointer shadow-xs transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -749,7 +783,19 @@ export default function AdminPage() {
                   </label>
                   <select
                     value={category}
-                    onChange={(e) => setCategory(e.target.value as Resort["category"])}
+                    onChange={(e) => {
+                      const nextCat = e.target.value as Resort["category"];
+                      setCategory(nextCat);
+                      if (!editingResortId) {
+                        if (nextCat === "Budget Resort") {
+                          setBudgetFriendly(true);
+                          setFeatured(false);
+                        } else {
+                          setBudgetFriendly(false);
+                          setFeatured(true);
+                        }
+                      }
+                    }}
                     className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
                   >
                     {PRESET_CATEGORIES.map((c) => (
@@ -815,7 +861,7 @@ export default function AdminPage() {
                   />
                 </div>
 
-                <div className="sm:col-span-2 pt-2">
+                <div className="sm:col-span-2 pt-2 flex flex-col sm:flex-row gap-4 sm:gap-8 p-4 rounded-xl bg-stone-50/80 border border-stone-200/70">
                   <label className="inline-flex items-center gap-3 cursor-pointer">
                     <input
                       type="checkbox"
@@ -824,7 +870,19 @@ export default function AdminPage() {
                       className="w-4 h-4 text-[#610D13] rounded border-stone-300 focus:ring-[#610D13]"
                     />
                     <span className="text-sm font-medium text-stone-800">
-                      Feature on Homepage Showcase (Top Highlights)
+                      Show in Featured Resorts &amp; Villas
+                    </span>
+                  </label>
+
+                  <label className="inline-flex items-center gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={budgetFriendly}
+                      onChange={(e) => setBudgetFriendly(e.target.checked)}
+                      className="w-4 h-4 text-[#610D13] rounded border-stone-300 focus:ring-[#610D13]"
+                    />
+                    <span className="text-sm font-medium text-stone-800">
+                      Show in Budget Resorts Section
                     </span>
                   </label>
                 </div>
@@ -1217,7 +1275,7 @@ export default function AdminPage() {
                 {editingResortId && (
                   <button
                     type="button"
-                    onClick={resetForm}
+                    onClick={() => resetForm(false)}
                     className="w-full sm:w-auto px-5 py-3 rounded-full border border-stone-300 text-stone-700 hover:bg-stone-50 text-xs font-semibold tracking-wider uppercase transition-all cursor-pointer"
                   >
                     Cancel
@@ -1251,25 +1309,69 @@ export default function AdminPage() {
         {/* SECTION: RESORTS (TAB 2: MANAGE ALL RESORTS) */}
         {adminSection === "resorts" && activeTab === "list" && (
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
-            <div className="flex items-center justify-between pb-4 mb-6 border-b border-stone-100">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 border-b border-stone-100">
               <div>
                 <h2 className="text-lg font-semibold text-[#181415]">
                   Active Resorts ({resorts.length})
                 </h2>
                 <p className="text-xs text-stone-500">
-                  Live inventory synced with PlanRoot Travels showcases
+                  Live inventory synced with Featured Resorts &amp; Budget Resorts showcases
                 </p>
               </div>
-              <button
-                onClick={() => {
-                  resetForm();
-                  setActiveTab("add");
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#610D13] text-[#E2BC84] text-xs font-semibold uppercase tracking-wider hover:bg-[#161112] transition-colors cursor-pointer"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Add Resort</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetForm(true);
+                    setActiveTab("add");
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#610D13]/30 text-[#610D13] hover:bg-[#610D13] hover:text-white text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Budget Resort</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetForm(false);
+                    setActiveTab("add");
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#610D13] text-[#E2BC84] text-xs font-semibold uppercase tracking-wider hover:bg-[#161112] transition-colors cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>Add Resort</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Quick Section Filter */}
+            <div className="flex flex-wrap items-center gap-2 mb-5">
+              {(
+                [
+                  { id: "all", label: `All (${resorts.length})` },
+                  {
+                    id: "featured",
+                    label: `Featured (${resorts.filter((r) => r.featured !== false).length})`,
+                  },
+                  {
+                    id: "budget",
+                    label: `Budget Resorts (${resorts.filter((r) => r.budgetFriendly || (r.category || "").toLowerCase().includes("budget")).length})`,
+                  },
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setResortListFilter(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                    resortListFilter === tab.id
+                      ? "bg-[#141112] text-white"
+                      : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
             {isLoading ? (
@@ -1286,7 +1388,15 @@ export default function AdminPage() {
               </div>
             ) : (
               <div className="divide-y divide-stone-100">
-                {resorts.map((resort) => (
+                {resorts
+                  .filter((r) => {
+                    if (resortListFilter === "featured") return r.featured !== false;
+                    if (resortListFilter === "budget") {
+                      return r.budgetFriendly || (r.category || "").toLowerCase().includes("budget");
+                    }
+                    return true;
+                  })
+                  .map((resort) => (
                   <div
                     key={resort.id}
                     className="py-4 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-stone-50/70 p-3 rounded-xl transition-colors"
@@ -1311,6 +1421,12 @@ export default function AdminPage() {
                           {resort.featured && (
                             <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-[#B87D3B]/15 text-[#8c6b2d]">
                               Featured
+                            </span>
+                          )}
+                          {(resort.budgetFriendly ||
+                            (resort.category || "").toLowerCase().includes("budget")) && (
+                            <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-emerald-500/15 text-emerald-800 border border-emerald-500/25">
+                              Budget Resort
                             </span>
                           )}
                         </div>

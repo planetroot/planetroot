@@ -48,7 +48,20 @@ export function TourTag({ category, className = "", size = "sm" }: TourTagProps)
     );
   }
 
-  // 3. Resort & Villa
+  // 3. Budget Resort
+  if (catLower.includes("budget")) {
+    return (
+      <span
+        className={`inline-flex items-center rounded-full font-medium uppercase tracking-wider bg-emerald-950/75 text-emerald-100 border border-emerald-400/35 backdrop-blur-md ${
+          size === "sm" ? "px-2 py-0.5 text-[9px]" : "px-2.5 py-0.5 text-[10px]"
+        } ${className}`}
+      >
+        <span>Budget Resort</span>
+      </span>
+    );
+  }
+
+  // 4. Resort & Villa
   if (
     catLower.includes("resort") ||
     catLower.includes("villa") ||

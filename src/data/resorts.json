@@ -307,6 +307,207 @@
       "cancellation": "Flexible up to 7 days before arrival.",
       "childPolicy": "Children welcome."
     },
-    "featured": true
+    "featured": true,
+    "budgetFriendly": false
+  },
+  {
+    "id": "resort-budget-mist-valley",
+    "slug": "mist-valley-cottage-stay-wayanad",
+    "name": "Mist Valley Cottage Stay",
+    "tagline": "Approachable hillside timber cottages tucked inside quiet Wayanad coffee estates.",
+    "destination": "Kalpetta, Wayanad",
+    "destinationSlug": "wayanad",
+    "locationSummary": "Peaceful hillside coffee estate in Kalpetta, Wayanad.",
+    "category": "Budget Resort",
+    "description": "Spotless hillside cottages with scenic breakfast decks, bonfire evenings, and tranquil forest views at friendly partner rates.",
+    "longDescription": "Designed for couples, small families, and road-trippers seeking comfort without extravagance, Mist Valley Cottage Stay pairs warm hospitality with lush Wayanad plantation walks, crisp rooms, and home-cooked Kerala breakfasts.",
+    "heroImage": "/images/zeno-village/zeno-round-wooden-cottage.jpg",
+    "galleryImages": [
+      "/images/zeno-village/zeno-round-wooden-cottage.jpg",
+      "/images/zeno-village/zeno-glamping-pod-deck.jpg"
+    ],
+    "pricePerNight": "₹ 3,800 / Night",
+    "priceNote": "Includes complimentary breakfast, plantation walk, and evening tea.",
+    "verifiedAmenities": [
+      "Private Sit-Out Balcony",
+      "Complimentary Breakfast",
+      "Campfire Evening",
+      "Free Parking & Wi-Fi"
+    ],
+    "curatedHighlights": [
+      "Serene coffee plantation cottages away from main road traffic",
+      "Verified hygiene, comfortable bedding, and scenic veranda mornings"
+    ],
+    "villas": [
+      {
+        "id": "v-budget-mv-1",
+        "name": "Deluxe Coffee Grove Cottage",
+        "size": "420 sq.ft.",
+        "view": "Plantation & Mist Ridge",
+        "occupancy": "2-3 Guests",
+        "bedType": "Queen Bed",
+        "features": ["Private Balcony", "Breakfast Included", "Hot Water 24/7"],
+        "priceIndication": "₹ 3,800 / Night",
+        "image": "/images/zeno-village/zeno-round-wooden-cottage.jpg"
+      }
+    ],
+    "policies": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "cancellation": "Free rescheduling up to 5 days before arrival.",
+      "childPolicy": "Family friendly."
+    },
+    "featured": false,
+    "budgetFriendly": true
+  },
+  {
+    "id": "resort-budget-pine-ridge",
+    "slug": "pine-ridge-eco-cabins-manali",
+    "name": "Pine Ridge Eco Cabins",
+    "tagline": "Warm wood-paneled Himalayan mountain cabins framed by deodar pine groves.",
+    "destination": "Old Manali, Himachal Pradesh",
+    "destinationSlug": "manali",
+    "locationSummary": "Quiet apple-orchard lane near Old Manali with direct valley vistas.",
+    "category": "Budget Resort",
+    "description": "Cozy timber Himalayan rooms with snow-peak balconies, mountain cafe dining, and heated rooms suited for couples and friends.",
+    "longDescription": "Wake to clear Kullu Valley skies at Pine Ridge Eco Cabins. Verified by PlanRoot for reliable heating, clean mountain rooms, and authentic hospitality within easy reach of Old Manali cafes and Solang Valley drives.",
+    "heroImage": "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=85",
+    "galleryImages": [
+      "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "pricePerNight": "₹ 4,200 / Night",
+    "priceNote": "Includes mountain breakfast and room heater during winter months.",
+    "verifiedAmenities": [
+      "Valley View Balcony",
+      "In-Room Heating",
+      "High-Speed Wi-Fi",
+      "Orchard Terrace Cafe"
+    ],
+    "curatedHighlights": [
+      "Unobstructed mountain views away from crowded highway traffic",
+      "Warm timber interiors with crisp linens and reliable hot water"
+    ],
+    "villas": [
+      {
+        "id": "v-budget-pr-1",
+        "name": "Mountain View Timber Cabin",
+        "size": "400 sq.ft.",
+        "view": "Snow Peaks & Pine Valley",
+        "occupancy": "2 Guests",
+        "bedType": "King Bed",
+        "features": ["Mountain Balcony", "Room Heater", "Breakfast Included"],
+        "priceIndication": "₹ 4,200 / Night",
+        "image": "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1000&q=80"
+      }
+    ],
+    "policies": {
+      "checkIn": "1:00 PM",
+      "checkOut": "11:00 AM",
+      "cancellation": "Flexible date change up to 7 days prior.",
+      "childPolicy": "Children welcome."
+    },
+    "featured": false,
+    "budgetFriendly": true
+  },
+  {
+    "id": "resort-budget-cardamom-mist",
+    "slug": "cardamom-mist-retreat-munnar",
+    "name": "Cardamom Mist Retreat",
+    "tagline": "Quiet forest-edge cottages nestled beside Munnar cardamom groves.",
+    "destination": "Chithirapuram, Munnar",
+    "destinationSlug": "munnar",
+    "locationSummary": "Lush spice valley in Chithirapuram, 20 minutes from Munnar town.",
+    "category": "Budget Resort",
+    "description": "Clean mountain rooms with sweeping tea-slope views, fresh South Indian hospitality, and comfortable family suites at pocket-friendly rates.",
+    "longDescription": "Ideal for scenic Munnar family getaways and weekend escapes, Cardamom Mist Retreat delivers fresh mountain air, spotless hillside rooms, and peaceful garden mornings without five-star tariffs.",
+    "heroImage": "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1920&q=85",
+    "galleryImages": [
+      "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "pricePerNight": "₹ 3,500 / Night",
+    "priceNote": "Includes hearty Kerala breakfast and evening campfire access.",
+    "verifiedAmenities": [
+      "Mountain Mist Balcony",
+      "Cardamom Garden Lawn",
+      "Complimentary Breakfast",
+      "24-Hour Assistance"
+    ],
+    "curatedHighlights": [
+      "Calm spice-valley setting ideal for couples and families",
+      "Verified clean bathrooms, hot water, and attentive caretaker service"
+    ],
+    "villas": [
+      {
+        "id": "v-budget-cm-1",
+        "name": "Valley View Executive Room",
+        "size": "380 sq.ft.",
+        "view": "Cardamom Valley & Tea Slopes",
+        "occupancy": "2-3 Guests",
+        "bedType": "Queen Bed",
+        "features": ["Valley Sit-Out", "Hot Kettle & Tea", "Free Wi-Fi"],
+        "priceIndication": "₹ 3,500 / Night",
+        "image": "https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=1000&q=80"
+      }
+    ],
+    "policies": {
+      "checkIn": "2:00 PM",
+      "checkOut": "11:00 AM",
+      "cancellation": "Free rescheduling up to 5 days prior.",
+      "childPolicy": "Families and children welcome."
+    },
+    "featured": false,
+    "budgetFriendly": true
+  },
+  {
+    "id": "resort-budget-palms-dunes",
+    "slug": "palms-and-dunes-boutique-stay-goa",
+    "name": "Palms & Dunes Boutique Stay",
+    "tagline": "Sunlit tropical courtyard rooms a short walk from calm South Goa beaches.",
+    "destination": "Varca, South Goa",
+    "destinationSlug": "goa",
+    "locationSummary": "Palm-shaded coastal lane in Varca, South Goa, 600 meters from the beach.",
+    "category": "Budget Resort",
+    "description": "Bright whitewashed Goa boutique rooms around a lush courtyard swimming pool—comfort, charm, and beach proximity on a sensible budget.",
+    "longDescription": "Stay steps from Varca’s tranquil sands without overspending. Palms & Dunes combines Mediterranean courtyard lightness with relaxed Goan hospitality, a clean courtyard pool, and sunlit verandas.",
+    "heroImage": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1920&q=85",
+    "galleryImages": [
+      "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1650747808629-d0d83c607ba4?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "pricePerNight": "₹ 4,800 / Night",
+    "priceNote": "Includes poolside breakfast and beach towel service.",
+    "verifiedAmenities": [
+      "Courtyard Swimming Pool",
+      "Walkable Beach Access",
+      "Air-Conditioned Suites",
+      "Complimentary Breakfast"
+    ],
+    "curatedHighlights": [
+      "7-minute stroll to quiet Varca white sand beach",
+      "Bright clean boutique suites around tropical palms"
+    ],
+    "villas": [
+      {
+        "id": "v-budget-pd-1",
+        "name": "Poolside Patio Room",
+        "size": "410 sq.ft.",
+        "view": "Courtyard Pool & Coconut Palms",
+        "occupancy": "2 Guests",
+        "bedType": "King Bed",
+        "features": ["Pool Access", "Private Terrace", "Air Conditioning"],
+        "priceIndication": "₹ 4,800 / Night",
+        "image": "https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?auto=format&fit=crop&w=1000&q=80"
+      }
+    ],
+    "policies": {
+      "checkIn": "2:00 PM",
+      "checkOut": "11:00 AM",
+      "cancellation": "Flexible up to 5 days prior.",
+      "childPolicy": "Children welcome."
+    },
+    "featured": false,
+    "budgetFriendly": true
   }
 ]

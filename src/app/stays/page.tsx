@@ -20,6 +20,7 @@ const CATEGORIES = [
   "Mountain Chalet",
   "Beachfront Stay",
   "Luxury Resort",
+  "Budget Resort",
 ];
 
 export default function StaysPage() {
