@@ -9,20 +9,24 @@ import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 const HERO_BACKDROPS = [
   {
-    src: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85",
-    alt: "Oceanfront luxury infinity pool sanctuary by PlanRoot Travels",
+    src: "https://images.unsplash.com/photo-1756244866467-f4682840070c?auto=format&fit=crop&w=1920&q=85",
+    alt: "High-altitude infinity pool overlooking misty alpine valleys — PlanRoot Travels",
   },
   {
-    src: "https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1920&q=85",
-    alt: "Overwater luxury villas and turquoise lagoon holiday escape",
+    src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=85",
+    alt: "Architectural hillside glass residence and private infinity pool villa",
   },
   {
-    src: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1920&q=85",
-    alt: "Twilight architectural boutique resort and private pool retreat",
+    src: "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1920&q=85",
+    alt: "Turquoise Indian Ocean lagoon and luxury overwater villa pier",
   },
   {
-    src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85",
-    alt: "Golden hour alpine mountain lake and domestic tour vistas",
+    src: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1920&q=85",
+    alt: "Warm dusk luxury resort courtyard and tranquil lap pool retreat",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=1920&q=85",
+    alt: "Mediterranean coastal terrace overlooking golden sunset horizons",
   },
 ];
 

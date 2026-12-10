@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-absans), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 @layer base {
   :root {
     /* PlanRoot Smoked Obsidian & Signature Burgundy Palette */
@@ -48,8 +54,8 @@
     overflow-x: clip;
     max-width: 100vw;
     width: 100%;
-    font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    letter-spacing: -0.008em;
+    font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.01em;
   }
 
   ::selection {
@@ -58,25 +64,25 @@
   }
 }
 
-/* Editorial & Architectural Typography Styles */
+/* Unified Architectural Typography — Synchronized with Absans */
 .font-hero-display {
   font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-serif-luxury {
-  font-family: var(--font-cormorant), var(--font-bodoni), var(--font-playfair), "Didot", Georgia, serif;
-  letter-spacing: -0.015em;
+  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .font-sans-luxury {
-  font-family: var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  letter-spacing: -0.008em;
+  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
 }
 
 .font-editorial-italic {
-  font-family: var(--font-bodoni), var(--font-cormorant), Georgia, serif;
-  font-style: italic;
-  letter-spacing: 0.01em;
+  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-style: normal;
+  letter-spacing: -0.015em;
 }
 
 /* PlanRoot Signature Burgundy Buttons */
