@@ -5,62 +5,39 @@ import Image from "next/image";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { SITE_CONFIG, createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 
-function InstagramIcon({ className = "w-4 h-4" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
 export default function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-[#110D0E] text-[#FAF8F5] border-t border-[#E2BC84]/15 pt-16 sm:pt-20 pb-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <footer className="bg-[#F2EDE6] text-[#1A1614] border-t border-[#1A1614]/13 pt-14 pb-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-14 border-b border-white/10">
-          {/* 1. Brand Column (Span 5) */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#1A1614]/13">
+          {/* Brand Column (4 cols) */}
+          <div className="lg:col-span-4 space-y-4">
             <Link
               href="/#home"
               className="inline-block transition-opacity hover:opacity-85 cursor-pointer"
             >
               <Image
-                src="/images/planroot-logo-light.png"
+                src="/images/planroot-logo.png"
                 alt="PLANROOT — Beyond Borders"
-                width={240}
-                height={58}
-                className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm"
+                width={200}
+                height={48}
+                className="h-9 sm:h-10 w-auto object-contain"
               />
             </Link>
 
-            <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.28em] text-[#E2BC84] font-medium">
-              CURATED RESORTS &amp; BESPOKE TOUR PACKAGES
-            </p>
-
-            <p className="text-xs sm:text-sm text-stone-300/85 font-light leading-relaxed max-w-sm">
+            <p className="text-[14px] text-[#4A443E] font-normal leading-relaxed max-w-sm">
               Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
             </p>
 
-            {/* Direct WhatsApp Action: Clean Transparent Button */}
-            <div className="pt-2">
+            <div className="pt-1">
               <a
                 href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#E2BC84]/35 hover:border-[#E2BC84] text-white hover:bg-[#E2BC84] hover:text-[#110D0E] text-xs font-medium uppercase tracking-wider transition-all duration-300"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[10px] bg-[#1A1614] hover:bg-[#610D13] text-[#FBF7F2] text-[13px] font-medium transition-colors"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>Chat on WhatsApp</span>
@@ -68,101 +45,95 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* 2. Quick Navigation (Span 3, offset) */}
-          <div className="lg:col-span-3 lg:col-start-7 space-y-3.5">
-            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#E2BC84]">
-              EXPERIENCES
-            </h4>
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-stone-400 font-light">
+          {/* Experiences */}
+          <div className="lg:col-span-2 lg:col-start-6 space-y-3">
+            <h4 className="text-[13px] font-semibold text-[#1A1614]">Experiences</h4>
+            <ul className="space-y-2.5 text-[14px] text-[#4A443E]">
               <li>
-                <Link href="/#featured-resorts-section" className="hover:text-white transition-colors">
-                  Resorts &amp; Pool Villas
+                <Link href="/#featured-resorts-section" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  Featured Resorts
                 </Link>
               </li>
               <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#budget-resorts-section" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  Budget Resorts
+                </Link>
+              </li>
+              <li>
+                <Link href="/#packages-section" className="hover:text-[#1A1614] hover:underline underline-offset-4">
                   Domestic Tours
                 </Link>
               </li>
               <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
+                <Link href="/#packages-section" className="hover:text-[#1A1614] hover:underline underline-offset-4">
                   International Tours
-                </Link>
-              </li>
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Honeymoon Escapes
-                </Link>
-              </li>
-              <li>
-                <Link href="/#packages-section" className="hover:text-white transition-colors">
-                  Custom Travel Plans
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* 3. Enquiry Directory (Span 3) */}
-          <div className="lg:col-span-3 space-y-3.5">
-            <h4 className="text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase text-[#E2BC84]">
-              FOR ENQUIRY
-            </h4>
-            <div className="space-y-2.5 text-xs sm:text-[13px] text-stone-300/85 font-light">
-              <p>
+          {/* Explore */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-[13px] font-semibold text-[#1A1614]">PlanRoot</h4>
+            <ul className="space-y-2.5 text-[14px] text-[#4A443E]">
+              <li>
+                <Link href="/stays" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  All Resorts &amp; Stays
+                </Link>
+              </li>
+              <li>
+                <Link href="/packages" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-[#1A1614] hover:underline underline-offset-4">
+                  Contact Us
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Direct Contact */}
+          <div className="lg:col-span-3 space-y-3">
+            <h4 className="text-[13px] font-semibold text-[#1A1614]">Direct Desk</h4>
+            <ul className="space-y-2.5 text-[14px] text-[#4A443E]">
+              <li>
                 <a
                   href={createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#E2BC84] transition-colors inline-flex items-center gap-2 text-white font-medium"
+                  className="hover:text-[#610D13] transition-colors"
                 >
-                  <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
-                  <span>{SITE_CONFIG.whatsappDisplay}</span>
+                  WhatsApp: {SITE_CONFIG.whatsappDisplay}
                 </a>
-              </p>
-              <p>
+              </li>
+              <li>
+                <a href={`tel:${SITE_CONFIG.phone}`} className="hover:text-[#1A1614] transition-colors">
+                  Phone: {SITE_CONFIG.phoneDisplay}
+                </a>
+              </li>
+              <li>
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="hover:text-[#E2BC84] transition-colors block break-all"
+                  className="hover:text-[#1A1614] transition-colors break-all"
                 >
                   {SITE_CONFIG.email}
                 </a>
-              </p>
-              <p>
-                <a
-                  href={SITE_CONFIG.socials.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#E2BC84] transition-colors inline-flex items-center gap-1.5"
-                >
-                  <InstagramIcon className="w-3.5 h-3.5 text-[#E2BC84]" />
-                  <span>@planroottravels</span>
-                </a>
-              </p>
-              <p className="text-stone-500 text-xs">
-                {SITE_CONFIG.location}
-              </p>
-            </div>
+              </li>
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Legal Strip */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-          <p className="font-light">
-            © {currentYear} {SITE_CONFIG.legalName}. All rights reserved. Beyond Borders.
-          </p>
-
-          <div className="flex items-center gap-5 sm:gap-6 flex-wrap justify-center font-light">
-            <Link href="/contact" className="hover:text-white transition-colors">
-              Contact
-            </Link>
-            <span className="text-white/20">•</span>
-            <Link
-              href="/admin"
-              className="text-stone-400 hover:text-white transition-colors font-medium"
-            >
-              Admin Portal
-            </Link>
-          </div>
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-[#4A443E]">
+          <p>&copy; {currentYear} {SITE_CONFIG.name}. All rights reserved.</p>
+          <p className="text-[#6B635B]">PlanRoot Travels &middot; Beyond Borders</p>
         </div>
       </div>
     </footer>

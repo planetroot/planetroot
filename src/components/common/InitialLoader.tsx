@@ -9,11 +9,11 @@ export default function InitialLoader() {
   useEffect(() => {
     const fadeTimer = setTimeout(() => {
       setPhase("fading");
-    }, 650);
+    }, 500);
 
     const removeTimer = setTimeout(() => {
       setPhase("hidden");
-    }, 1050);
+    }, 850);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -25,13 +25,12 @@ export default function InitialLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#FAF8F5] flex flex-col items-center justify-center transition-opacity duration-400 ease-out pointer-events-none select-none ${
+      className={`fixed inset-0 z-[100] bg-[#FBF7F2] flex flex-col items-center justify-center transition-opacity duration-350 ease-out pointer-events-none select-none ${
         phase === "fading" ? "opacity-0" : "opacity-100"
       }`}
       aria-hidden="true"
     >
       <div className="relative flex flex-col items-center justify-center">
-        {/* Crisp Logo Reveal */}
         <div className="animate-logo-reveal flex flex-col items-center">
           <Image
             src="/images/planroot-logo.png"
@@ -39,10 +38,9 @@ export default function InitialLoader() {
             width={220}
             height={54}
             priority
-            className="h-11 sm:h-14 w-auto object-contain mb-5"
+            className="h-11 sm:h-13 w-auto object-contain mb-5"
           />
 
-          {/* Minimal Rotating Loader */}
           <svg
             className="w-6 h-6 animate-loader-rotate text-[#610D13]"
             viewBox="0 0 24 24"

@@ -8,82 +8,75 @@ export default function AboutSection() {
   const { openEnquiryModal } = useEnquiryModal();
 
   return (
-    <section id="about-section" className="py-16 sm:py-24 bg-[#FAF8F5] overflow-hidden reveal-on-scroll">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-          {/* Editorial Visual (Left 6 Columns) */}
-          <div className="lg:col-span-6 relative">
-            <div className="relative aspect-4/3 w-full overflow-hidden rounded-2xl sm:rounded-3xl shadow-xl">
+    <section
+      id="about-section"
+      className="py-14 sm:py-20 bg-[#FBF7F2] text-[#1A1614] border-t border-[#1A1614]/13"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* Clean Editorial Photo (6 cols) */}
+          <div className="lg:col-span-6">
+            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[16px] bg-[#E4DACC]">
               <Image
                 src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85"
-                alt="Architectural luxury pool resort curated by PlanRoot Travels"
+                alt="Verified resort architecture curated by PlanRoot Travels"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-700 hover:scale-103"
+                className="object-cover"
               />
             </div>
           </div>
 
-          {/* Minimal Professional Composition (Right 6 Columns) */}
-          <div className="lg:col-span-6 flex flex-col justify-center">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif-luxury text-[#110D0E] tracking-tight leading-[1.12] mb-5">
-              Curated Stays &amp; <br />
-              <span className="italic font-normal text-stone-700">Seamless Global Journeys.</span>
-            </h2>
+          {/* Direct Human Copy (6 cols) */}
+          <div className="lg:col-span-6 space-y-5">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#610D13]">
+                About PlanRoot Travels
+              </p>
+              <h2 className="mt-2 text-[28px] sm:text-[36px] font-light tracking-[-0.03em] text-[#1A1614] leading-[1.14]">
+                Curated resorts, budget stays, and honest travel planning.
+              </h2>
+            </div>
 
-            <div className="space-y-3.5 text-sm sm:text-base text-stone-600 font-light leading-relaxed font-sans-luxury mb-7">
+            <div className="space-y-3 text-[15px] text-[#4A443E] leading-relaxed">
               <p>
-                PlanRoot Travels is a dedicated travel consultancy specializing in luxury resort reservations, curated domestic circuits, and international holiday packages.
+                PlanRoot Travels arranges luxury pool villas, verified budget resorts, domestic holidays across India, and international itineraries through one direct planning desk.
               </p>
               <p>
-                Every itinerary is thoughtfully tailored around your pace—combining handpicked private stays, reliable transfers, and direct personal coordination from first enquiry to return.
+                Before any booking is confirmed, our coordinators verify live room availability, exact room categories, private transfers, and transparent partner pricing directly on WhatsApp.
               </p>
             </div>
 
-            {/* Clean Minimal 3-Pillar Overview */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-y border-stone-200/80 mb-7">
+            {/* Clean 3-Column Service Line */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-y border-[#1A1614]/13">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
-                  Resorts &amp; Villas
-                </p>
-                <p className="text-xs text-stone-500 font-light mt-1">
-                  Verified luxury stays &amp; private retreats
+                <p className="text-[13px] font-semibold text-[#1A1614]">Resorts &amp; Budget Stays</p>
+                <p className="text-[12px] text-[#4A443E] mt-1">
+                  Pool villas and vetted cottages across India
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
-                  Domestic Trips
-                </p>
-                <p className="text-xs text-stone-500 font-light mt-1">
-                  Handcrafted escapes across India
+                <p className="text-[13px] font-semibold text-[#1A1614]">Domestic Circuits</p>
+                <p className="text-[12px] text-[#4A443E] mt-1">
+                  Kerala, Goa, Kashmir, Manali &amp; Rajasthan
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#110D0E]">
-                  International
-                </p>
-                <p className="text-xs text-stone-500 font-light mt-1">
-                  Bespoke global holiday itineraries
+                <p className="text-[13px] font-semibold text-[#1A1614]">International Trips</p>
+                <p className="text-[12px] text-[#4A443E] mt-1">
+                  Dubai, Maldives, Bali &amp; Southeast Asia
                 </p>
               </div>
             </div>
 
-            {/* Minimal Signature & CTA */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#110D0E]">
-                  PLANROOT TRAVELS
-                </p>
-                <p className="text-xs text-stone-500 mt-0.5">Beyond Borders</p>
-              </div>
-
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => openEnquiryModal({ destination: "Anywhere in the World" })}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#610D13] hover:bg-[#110D0E] text-white text-xs font-medium uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                className="h-[44px] px-5 rounded-[10px] bg-[#610D13] hover:bg-[#7E141C] text-[#FBF7F2] text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>Plan Your Trip</span>
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                <span>Plan your trip</span>
               </button>
             </div>
           </div>

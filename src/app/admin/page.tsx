@@ -504,7 +504,7 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#181415] pt-24 pb-20">
+    <div className="min-h-screen bg-[#FBF7F2] text-[#1A1614] pt-8 sm:pt-10 pb-20">
       {/* Toast Notification */}
       {notification && (
         <div
@@ -726,7 +726,7 @@ export default function AdminPage() {
                   <Building2 className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181415]">1. General Information</h2>
+                  <h2 className="text-lg font-semibold text-[#1A1614]">1. General Information</h2>
                   <p className="text-xs text-stone-500">Resort name, category, destination and tagline</p>
                 </div>
               </div>
@@ -743,7 +743,7 @@ export default function AdminPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Vythiri Mist Resort, Wayanad"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   />
                 </div>
 
@@ -755,7 +755,7 @@ export default function AdminPage() {
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   >
                     {PRESET_DESTINATIONS.map((d) => (
                       <option key={d} value={d}>
@@ -771,7 +771,7 @@ export default function AdminPage() {
                       value={customDestination}
                       onChange={(e) => setCustomDestination(e.target.value)}
                       placeholder="Enter city, state or country"
-                      className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 focus:border-[#610D13] text-sm text-[#181415]"
+                      className="mt-2 w-full px-4 py-2 rounded-lg border border-stone-200 focus:border-[#610D13] text-sm text-[#1A1614]"
                     />
                   )}
                 </div>
@@ -796,7 +796,7 @@ export default function AdminPage() {
                         }
                       }
                     }}
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   >
                     {PRESET_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -816,7 +816,7 @@ export default function AdminPage() {
                     value={tagline}
                     onChange={(e) => setTagline(e.target.value)}
                     placeholder="e.g. Luxury hillside private pool villa immersed in rainforest mist."
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] focus:ring-1 focus:ring-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   />
                 </div>
               </div>
@@ -829,7 +829,7 @@ export default function AdminPage() {
                   <DollarSign className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181415]">2. Pricing & Showcase</h2>
+                  <h2 className="text-lg font-semibold text-[#1A1614]">2. Pricing & Showcase</h2>
                   <p className="text-xs text-stone-500">Nightly tariff, inclusions note, and visibility</p>
                 </div>
               </div>
@@ -844,7 +844,7 @@ export default function AdminPage() {
                     value={pricePerNight}
                     onChange={(e) => setPricePerNight(e.target.value)}
                     placeholder="e.g. ₹ 16,000 / Night"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   />
                 </div>
 
@@ -857,7 +857,7 @@ export default function AdminPage() {
                     value={priceNote}
                     onChange={(e) => setPriceNote(e.target.value)}
                     placeholder="e.g. Includes breakfast, taxes & nature walk"
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   />
                 </div>
 
@@ -896,7 +896,7 @@ export default function AdminPage() {
                   <Upload className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181415]">3. Resort Photography</h2>
+                  <h2 className="text-lg font-semibold text-[#1A1614]">3. Resort Photography</h2>
                   <p className="text-xs text-stone-500">
                     Upload your high-res photos or choose from verified Kerala presets
                   </p>
@@ -1104,7 +1104,7 @@ export default function AdminPage() {
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181415]">4. Verified Amenities</h2>
+                  <h2 className="text-lg font-semibold text-[#1A1614]">4. Verified Amenities</h2>
                   <p className="text-xs text-stone-500">
                     Select features available at this resort or add custom amenities
                   </p>
@@ -1150,7 +1150,7 @@ export default function AdminPage() {
                     }
                   }}
                   placeholder="Type custom amenity (e.g. Helipad, Heated Pool)"
-                  className="flex-1 px-3.5 py-2 rounded-lg border border-stone-200 text-xs text-[#181415]"
+                  className="flex-1 px-3.5 py-2 rounded-lg border border-stone-200 text-xs text-[#1A1614]"
                 />
                 <button
                   type="button"
@@ -1169,7 +1169,7 @@ export default function AdminPage() {
                   <FileText className="w-4 h-4" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#181415]">5. Resort Story & Description</h2>
+                  <h2 className="text-lg font-semibold text-[#1A1614]">5. Resort Story & Description</h2>
                   <p className="text-xs text-stone-500">Editorial review, landscape description, and highlights</p>
                 </div>
               </div>
@@ -1184,7 +1184,7 @@ export default function AdminPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe the atmosphere, privacy, architecture, and appeal of this property..."
-                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#181415] bg-stone-50/50"
+                    className="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:border-[#610D13] outline-hidden text-sm text-[#1A1614] bg-stone-50/50"
                   />
                 </div>
 
@@ -1259,7 +1259,7 @@ export default function AdminPage() {
             {/* Submit Action Bar */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 bg-white rounded-2xl border border-stone-200/80 shadow-md">
               <div>
-                <p className="text-sm font-semibold text-[#181415]">
+                <p className="text-sm font-semibold text-[#1A1614]">
                   {editingResortId
                     ? `Ready to update "${name}"?`
                     : "Ready to publish this resort?"}
@@ -1311,7 +1311,7 @@ export default function AdminPage() {
           <div className="bg-white rounded-2xl p-6 sm:p-8 border border-stone-200/80 shadow-xs">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 border-b border-stone-100">
               <div>
-                <h2 className="text-lg font-semibold text-[#181415]">
+                <h2 className="text-lg font-semibold text-[#1A1614]">
                   Active Resorts ({resorts.length})
                 </h2>
                 <p className="text-xs text-stone-500">
@@ -1415,7 +1415,7 @@ export default function AdminPage() {
                       {/* Info */}
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-base font-semibold text-[#181415]">
+                          <h3 className="text-base font-semibold text-[#1A1614]">
                             {resort.name}
                           </h3>
                           {resort.featured && (

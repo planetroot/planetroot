@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
@@ -11,52 +10,54 @@ export default function GetawayCtaSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
   return (
-    <section className="relative w-full py-18 sm:py-24 overflow-hidden bg-[#110D0E] text-white">
-      {/* Background Image: Luxury cinematic escape */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2000&q=80"
-          alt="Luxury travel escapes by PlanRoot"
-          fill
-          sizes="100vw"
-          className="object-cover object-center opacity-25"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#110D0E] via-[#110D0E]/85 to-[#110D0E]" />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-8 sm:gap-12 text-center lg:text-left">
-          {/* Left: Refined Headline & Editorial Copy */}
-          <div className="max-w-2xl">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-light text-white leading-[1.18]">
-              Ready to Plan Your <br className="hidden sm:inline" />
-              <span className="font-semibold text-white">Next Escape?</span>
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-stone-300 font-light leading-relaxed">
-              Share your dates and preferred destination. Our specialists verify availability, coordinate partner rates, and send a personalized plan directly on WhatsApp.
+    <section className="py-10 sm:py-14 bg-[#FBF7F2]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Kamaraa Signature Split Dark Card Banner */}
+        <div className="rounded-[14px] overflow-hidden bg-[#1A1614] grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Copy Column (5 cols / ~1fr) */}
+          <div className="lg:col-span-5 p-8 sm:p-12 lg:p-14 flex flex-col justify-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#FBF7F2]/70">
+              Direct Travel Desk
             </p>
+
+            <h2 className="mt-3 text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] text-[#FBF7F2] leading-[1.18]">
+              Planning a resort stay, family circuit or honeymoon trip?
+            </h2>
+
+            <p className="mt-3 text-[14px] text-[#FBF7F2]/75 font-normal leading-relaxed max-w-md">
+              Message us with your dates and destination before you book. We check real room availability, confirm views, and share clear partner tariffs upfront.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => openEnquiryModal({ destination: "Custom Itinerary" })}
+                className="h-[44px] px-5 rounded-[10px] bg-[#FBF7F2] hover:bg-white text-[#1A1614] hover:text-[#610D13] text-[13px] font-semibold transition-colors cursor-pointer"
+              >
+                Plan your trip
+              </button>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-[44px] px-5 rounded-[10px] border border-[#FBF7F2]/30 hover:border-[#FBF7F2] text-[#FBF7F2] text-[13px] font-medium inline-flex items-center gap-2 transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
           </div>
 
-          {/* Right: Warm Champagne & Transparent Burgundy Actions */}
-          <div className="flex flex-col sm:flex-row items-center gap-3.5 shrink-0">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#FAF8F5] hover:bg-[#E2BC84] text-[#110D0E] font-semibold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-xl hover:scale-105 duration-200 whitespace-nowrap cursor-pointer"
-            >
-              <WhatsAppIcon className="w-4 h-4 text-[#110D0E]" />
-              <span>Contact on WhatsApp</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={() => openEnquiryModal({ destination: "Anywhere in the World" })}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13]/40 hover:bg-[#610D13]/80 text-white font-medium text-xs sm:text-sm tracking-wider uppercase transition-all border border-[#E2BC84]/40 hover:border-[#E2BC84] whitespace-nowrap cursor-pointer backdrop-blur-sm"
-            >
-              <span>Custom Plan</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+          {/* Right Photography Column (7 cols / ~1.3fr) */}
+          <div className="lg:col-span-7 relative min-h-[240px] sm:min-h-[310px] bg-[#2D2622]">
+            <Image
+              src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85"
+              alt="Heritage estate villa and garden architecture curated by PlanRoot"
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-center"
+            />
           </div>
         </div>
       </div>

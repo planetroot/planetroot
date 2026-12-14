@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-50 bg-[#FAF8F5] flex flex-col items-center justify-center pointer-events-none select-none">
+    <div className="fixed inset-0 z-50 bg-[#FBF7F2] flex flex-col items-center justify-center pointer-events-none select-none">
       <div className="relative flex flex-col items-center justify-center animate-logo-reveal">
         <Image
           src="/images/planroot-logo.png"
@@ -10,10 +10,9 @@ export default function Loading() {
           width={220}
           height={54}
           priority
-          className="h-11 sm:h-14 w-auto object-contain mb-5"
+          className="h-11 sm:h-13 w-auto object-contain mb-5"
         />
 
-        {/* Minimal Rotating Loader */}
         <svg
           className="w-6 h-6 animate-loader-rotate text-[#610D13]"
           viewBox="0 0 24 24"

@@ -54,14 +54,14 @@ export default function PackagesPage() {
   });
 
   return (
-    <div className="bg-[#FFFFFF] min-h-screen pt-28 pb-24 text-[#181415]">
+    <div className="bg-[#FBF7F2] min-h-screen pt-10 sm:pt-14 pb-20 text-[#1A1614]">
       {/* Page Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-14">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-2">
             CURATED HOLIDAY ITINERARIES
           </p>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#181415]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#1A1614]">
             Curated <span className="font-semibold text-[#110D0E]">Tour Packages</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
@@ -140,7 +140,7 @@ export default function PackagesPage() {
 
                   {/* Content */}
                   <div className="p-5 sm:p-6">
-                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#181415] leading-snug group-hover:text-black transition-colors mb-2 line-clamp-1">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#1A1614] leading-snug group-hover:text-black transition-colors mb-2 line-clamp-1">
                       {pkg.title}
                     </h3>
 
@@ -167,7 +167,7 @@ export default function PackagesPage() {
                       <span className="text-[10px] uppercase tracking-wider text-stone-400 font-semibold block">
                         Starting Price
                       </span>
-                      <span className="text-base sm:text-lg font-bold text-[#181415]">
+                      <span className="text-base sm:text-lg font-bold text-[#1A1614]">
                         {pkg.startingPrice}
                       </span>
                     </div>

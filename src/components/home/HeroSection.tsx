@@ -1,235 +1,317 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
-import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import {
+  Search,
+  Globe2,
+  Map,
+  Building2,
+  BadgeIndianRupee,
+  Heart,
+  SlidersHorizontal,
+  ArrowRight,
+} from "lucide-react";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
+const HERO_SLIDES = [
+  {
+    tag: "Hill stays & villas",
+    title: "Beyond borders.",
+    subtitle: "Private pool villas, budget hill cottages, and curated tours across India and abroad.",
+    ctaLabel: "Explore stays",
+    targetId: "featured-resorts-section",
+    image:
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1920&q=85",
+    alt: "Hillside luxury infinity pool sanctuary curated by PlanRoot Travels",
+  },
+  {
+    tag: "Backwaters",
+    title: "Slow days on the backwaters",
+    subtitle: "Verified heritage lake villas and private Kettuvallam cruises in Alleppey.",
+    ctaLabel: "See Kerala stays",
+    targetId: "destinations-section",
+    image:
+      "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1920&q=85",
+    alt: "Serene Kerala backwaters houseboat and coconut palms",
+  },
+  {
+    tag: "Beach & islands",
+    title: "Long weekends by the sea",
+    subtitle: "Handpicked coastal stays in Goa, overwater villas in Maldives, and cliff resorts in Bali.",
+    ctaLabel: "See holiday packages",
+    targetId: "packages-section",
+    image:
+      "https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1920&q=85",
+    alt: "Turquoise lagoon and teak overwater villa walkway",
+  },
+  {
+    tag: "Budget stays",
+    title: "Honest stays on any budget",
+    subtitle: "Clean, inspected mountain cabins and estate cottages with direct partner pricing.",
+    ctaLabel: "See budget resorts",
+    targetId: "budget-resorts-section",
+    image:
+      "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1920&q=85",
+    alt: "Warm alpine timber cottage stay in forested mountains",
+  },
+];
+
+const CATEGORY_STRIP = [
+  { label: "International Packages", icon: Globe2, targetId: "packages-section" },
+  { label: "Domestic Trips", icon: Map, targetId: "packages-section" },
+  { label: "Featured Resorts", icon: Building2, targetId: "featured-resorts-section" },
+  { label: "Budget Resorts", icon: BadgeIndianRupee, targetId: "budget-resorts-section" },
+  { label: "Honeymoon Specials", icon: Heart, targetId: "packages-section" },
+  { label: "Custom Plan", icon: SlidersHorizontal, targetId: "enquiry-modal" },
+];
+
+const DEST_OPTIONS = [
+  "Kerala",
+  "Goa",
+  "Dubai",
+  "Kashmir",
+  "Manali",
+  "Rajasthan",
+  "Maldives",
+  "Bali",
+];
+
+const STAY_TYPE_OPTIONS = [
+  "Resorts & Pool Villas",
+  "Budget Resorts",
+  "Domestic Trips",
+  "International Packages",
+  "Honeymoon Specials",
+  "Custom Plan",
+];
+
 export default function HeroSection() {
-  const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
   const { openEnquiryModal } = useEnquiryModal();
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [selectedDest, setSelectedDest] = useState("Kerala");
+  const [selectedType, setSelectedType] = useState("Resorts & Pool Villas");
+  const [selectedBudget, setSelectedBudget] = useState("₹5,000 – ₹15,000");
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) {
+      const y = el.getBoundingClientRect().top + window.scrollY - 84;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
   };
 
+  const handleFinderSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    openEnquiryModal({
+      destination: selectedDest,
+      tripType: selectedType,
+      budget: selectedBudget,
+      budgetBasis: "Per Night",
+    });
+  };
+
+  const current = HERO_SLIDES[activeSlide];
+
   return (
-    <section
-      id="home"
-      className="relative w-full bg-[#FFFFFF] text-[#181415] overflow-hidden min-h-screen min-h-[100dvh] flex flex-col justify-center items-center text-center px-5 sm:px-8 pt-28 sm:pt-32 pb-20 sm:pb-24"
-    >
-      {/* Flowing Curvy White Background Animation (Endless Layered Silk Waves) */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-gradient-to-b from-[#FFFFFF] via-[#FAFAFA] to-[#F5F4F2]"
-        aria-hidden="true"
-      >
-        {/* Wave Layer 1: Broad Upper-Mid Pearl Satin Wave */}
-        <div className="animate-curvy-wave-1 absolute inset-y-0 left-0 w-[200%] h-full">
-          <svg
-            viewBox="0 0 2880 900"
-            preserveAspectRatio="none"
-            className="w-full h-full"
-          >
-            <defs>
-              <linearGradient id="curvyRibbonGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#EBE9E5" stopOpacity="0.45" />
-                <stop offset="35%" stopColor="#F5F3F0" stopOpacity="0.28" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0,330 C360,210 720,460 1080,350 C1260,295 1350,310 1440,330 C1800,210 2160,460 2520,350 C2700,295 2790,310 2880,330 L2880,900 L0,900 Z"
-              fill="url(#curvyRibbonGrad1)"
-            />
-            <path
-              d="M0,330 C360,210 720,460 1080,350 C1260,295 1350,310 1440,330 C1800,210 2160,460 2520,350 C2700,295 2790,310 2880,330"
-              fill="none"
-              stroke="#E2DFDA"
-              strokeWidth="1.5"
-              strokeOpacity="0.7"
-            />
-          </svg>
-        </div>
-
-        {/* Wave Layer 2: Counter-Gliding Intersecting Ribbon Fold */}
-        <div className="animate-curvy-wave-2 absolute inset-y-0 left-0 w-[200%] h-full">
-          <svg
-            viewBox="0 0 2880 900"
-            preserveAspectRatio="none"
-            className="w-full h-full"
-          >
-            <defs>
-              <linearGradient id="curvyRibbonGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#E4E1DC" stopOpacity="0.48" />
-                <stop offset="40%" stopColor="#F4F2EE" stopOpacity="0.24" />
-                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M0,450 C320,560 720,280 1120,420 C1280,475 1360,465 1440,450 C1760,560 2160,280 2560,420 C2720,475 2800,465 2880,450 L2880,900 L0,900 Z"
-              fill="url(#curvyRibbonGrad2)"
-            />
-            <path
-              d="M0,450 C320,560 720,280 1120,420 C1280,475 1360,465 1440,450 C1760,560 2160,280 2560,420 C2720,475 2800,465 2880,450"
-              fill="none"
-              stroke="#DEDAD3"
-              strokeWidth="1.25"
-              strokeOpacity="0.75"
-            />
-          </svg>
-        </div>
-
-        {/* Wave Layer 3: Gentle Vertical-Floating Silky Contour Waves */}
-        <div className="animate-curvy-float absolute inset-0">
-          <div className="animate-curvy-wave-3 absolute inset-y-0 left-0 w-[200%] h-full">
-            <svg
-              viewBox="0 0 2880 900"
-              preserveAspectRatio="none"
-              className="w-full h-full"
+    <section id="home" className="bg-[#FBF7F2] text-[#1A1614]">
+      {/* Rounded Full-Bleed Editorial Photo Showcase (Kamaraa Style) */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6">
+        <div className="relative h-[430px] sm:h-[490px] w-full rounded-[16px] overflow-hidden bg-[#1A1614]">
+          {HERO_SLIDES.map((slide, idx) => (
+            <div
+              key={slide.title}
+              className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+                idx === activeSlide ? "opacity-100" : "opacity-0 pointer-events-none"
+              }`}
             >
-              <defs>
-                <linearGradient id="curvyRibbonGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#E9E6E0" stopOpacity="0.38" />
-                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.85" />
-                  <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M0,560 C420,430 820,680 1200,520 C1320,470 1380,520 1440,560 C1860,430 2260,680 2640,520 C2760,470 2820,520 2880,560 L2880,900 L0,900 Z"
-                fill="url(#curvyRibbonGrad3)"
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={idx === 0}
+                sizes="(max-width: 768px) 100vw, 1440px"
+                className="object-cover object-center"
               />
-              {/* Gossamer Curvy Hairline Strokes Matching Reference Flow */}
-              <path
-                d="M0,250 C360,150 720,340 1080,230 C1260,175 1350,220 1440,250 C1800,150 2160,340 2520,230 C2700,175 2790,220 2880,250"
-                fill="none"
-                stroke="#EAE7E2"
-                strokeWidth="1.2"
-                strokeOpacity="0.8"
+            </div>
+          ))}
+
+          {/* Directional Dark Gradient Scrim Matching Kamaraa */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(20,16,14,0.68) 0%, rgba(20,16,14,0.34) 48%, rgba(20,16,14,0.08) 76%), linear-gradient(180deg, rgba(20,16,14,0.12) 0%, rgba(20,16,14,0.22) 45%, rgba(20,16,14,0.86) 100%)",
+            }}
+          />
+
+          {/* Bottom-Left Slide Editorial Copy */}
+          <div className="relative z-10 h-full flex flex-col justify-end px-5 sm:px-10 lg:px-12 pb-24 sm:pb-28">
+            <div className="max-w-2xl">
+              <span className="inline-block rounded-[8px] bg-[#FBF7F2] px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#610D13] mb-3">
+                {current.tag}
+              </span>
+
+              <h1 className="text-[30px] sm:text-[46px] lg:text-[54px] font-light tracking-[-0.035em] leading-[1.06] text-[#FBF7F2]">
+                {current.title}
+              </h1>
+
+              <p className="mt-2 sm:mt-3 text-xs sm:text-[15px] text-[#FBF7F2]/85 font-normal max-w-xl leading-relaxed line-clamp-2">
+                {current.subtitle}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => scrollTo(current.targetId)}
+                className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#FBF7F2] underline underline-offset-[5px] decoration-[#FBF7F2]/60 hover:decoration-[#E2BC84] cursor-pointer transition-colors"
+              >
+                <span>{current.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Slide Dash Indicators (Top Right on Mobile, Bottom Right above Search on Desktop) */}
+          <div className="absolute right-5 top-5 sm:top-auto sm:right-10 sm:bottom-24 z-20 flex items-center gap-2">
+            {HERO_SLIDES.map((s, idx) => (
+              <button
+                key={s.tag}
+                type="button"
+                onClick={() => setActiveSlide(idx)}
+                aria-label={`View slide ${idx + 1}`}
+                className={`h-[4px] rounded-full transition-all duration-300 cursor-pointer ${
+                  idx === activeSlide
+                    ? "w-[22px] bg-[#FBF7F2]"
+                    : "w-[8px] bg-[#FBF7F2]/55 hover:bg-[#FBF7F2]/80"
+                }`}
               />
-              <path
-                d="M0,560 C420,430 820,680 1200,520 C1320,470 1380,520 1440,560 C1860,430 2260,680 2640,520 C2760,470 2820,520 2880,560"
-                fill="none"
-                stroke="#DFDBD4"
-                strokeWidth="1.35"
-                strokeOpacity="0.68"
-              />
-              <path
-                d="M0,690 C380,770 760,570 1140,660 C1290,695 1370,695 1440,690 C1820,770 2200,570 2580,660 C2730,695 2810,695 2880,690"
-                fill="none"
-                stroke="#E5E1DA"
-                strokeWidth="1.2"
-                strokeOpacity="0.7"
-              />
-            </svg>
+            ))}
+          </div>
+
+          {/* Floating Finder Bar — Desktop & Tablet */}
+          <form
+            onSubmit={handleFinderSubmit}
+            className="hidden md:flex absolute left-6 right-6 bottom-5 z-20 max-w-[960px] mx-auto bg-[#FBF7F2] rounded-[14px] shadow-[0_14px_38px_rgba(20,16,14,0.24)] border border-[#1A1614]/10 p-1.5 items-center"
+          >
+            <div className="flex-1 grid grid-cols-3 divide-x divide-[#1A1614]/13">
+              {/* WHERE */}
+              <div className="px-4 py-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A443E] mb-0.5">
+                  Where
+                </label>
+                <select
+                  value={selectedDest}
+                  onChange={(e) => setSelectedDest(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#1A1614] outline-none cursor-pointer"
+                >
+                  {DEST_OPTIONS.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* TYPE */}
+              <div className="px-4 py-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A443E] mb-0.5">
+                  Trip Type
+                </label>
+                <select
+                  value={selectedType}
+                  onChange={(e) => setSelectedType(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#1A1614] outline-none cursor-pointer"
+                >
+                  {STAY_TYPE_OPTIONS.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* BUDGET */}
+              <div className="px-4 py-1.5">
+                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#4A443E] mb-0.5">
+                  Budget
+                </label>
+                <select
+                  value={selectedBudget}
+                  onChange={(e) => setSelectedBudget(e.target.value)}
+                  className="w-full bg-transparent text-[13px] font-medium text-[#1A1614] outline-none cursor-pointer"
+                >
+                  <option value="Under ₹5,000">Under ₹5,000 / night</option>
+                  <option value="₹5,000 – ₹15,000">₹5,000 – ₹15,000 / night</option>
+                  <option value="₹15,000+">₹15,000+ Luxury</option>
+                  <option value="Flexible">Open / Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="shrink-0 h-[48px] px-6 rounded-[10px] bg-[#610D13] hover:bg-[#7E141C] text-[#FBF7F2] text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+              <span>Enquire</span>
+            </button>
+          </form>
+
+          {/* Compact Mobile Finder Pill */}
+          <div className="md:hidden absolute left-4 right-4 bottom-4 z-20">
+            <button
+              type="button"
+              onClick={() => openEnquiryModal({})}
+              className="w-full h-[56px] px-3 rounded-[14px] bg-[#FBF7F2] shadow-lg border border-[#1A1614]/10 flex items-center gap-3 text-left cursor-pointer"
+            >
+              <span className="w-9 h-9 rounded-[10px] bg-[#610D13] text-[#FBF7F2] flex items-center justify-center shrink-0">
+                <Search className="w-4 h-4" />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-[13px] font-semibold text-[#1A1614] leading-tight">
+                  Plan a stay or holiday
+                </span>
+                <span className="block text-[11px] text-[#4A443E] truncate">
+                  Destination · stay category · guests
+                </span>
+              </span>
+            </button>
           </div>
         </div>
-
-        {/* Soft Studio Luminance Center Diffuser */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 55% at 50% 47%, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 78%)",
-          }}
-        />
-
-        {/* Seamless Fade into Destinations Section */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#FAF8F5]" />
       </div>
 
-      {/* Centered Editorial Content */}
-      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center justify-center text-center">
-        {/* Absans Display Headline — Swiss Architectural Minimalism */}
-        <h1 className="w-full font-hero-display font-normal tracking-[-0.035em] leading-[0.94] mb-8 sm:mb-7 flex flex-col sm:flex-row items-center justify-center sm:gap-4 text-center">
-          <span className="text-[3.85rem] sm:text-7xl md:text-[5.5rem] text-[#141112] block text-center">
-            Beyond
-          </span>
-          <span className="text-[3.85rem] sm:text-7xl md:text-[5.5rem] text-[#610D13] block text-center">
-            borders.
-          </span>
-        </h1>
-
-        {/* Minimal Luxury Subtitle (Desktop / Tablet only — hidden on mobile UI) */}
-        <p className="hidden sm:block text-[15px] md:text-[17px] text-[#524A4C] font-light max-w-xl mx-auto text-center leading-relaxed tracking-[0.005em] mb-10">
-          Crafting bespoke luxury journeys for the discerning traveler. Your gateway to the soul of God&apos;s Own Country and beyond.
-        </p>
-
-        {/* Primary Action Row — Crisp Obsidian & Frosted Pearl */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-9 sm:mb-10 w-full max-w-[285px] sm:max-w-none mx-auto">
-          <button
-            type="button"
-            onClick={() => scrollTo("packages-section")}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#141112] hover:bg-[#610D13] text-[#FAF8F5] font-medium text-[11px] sm:text-xs tracking-[0.14em] uppercase transition-colors duration-300 shadow-[0_10px_28px_rgba(20,17,18,0.14)] cursor-pointer"
-          >
-            <span>Explore Stays &amp; Packages</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/85 hover:bg-white text-[#141112] border border-[#181415]/15 hover:border-[#610D13]/45 text-[11px] sm:text-xs font-medium tracking-[0.14em] uppercase transition-all duration-300 backdrop-blur-md shadow-[0_4px_16px_rgba(0,0,0,0.04)] cursor-pointer"
-          >
-            <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-            <span>For Enquiry</span>
-          </a>
-        </div>
-
-        {/* Minimal Single-Color Frosted White Service Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 max-w-[360px] sm:max-w-2xl mx-auto">
-          <button
-            type="button"
-            onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
-          >
-            International Packages
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
-          >
-            Domestic Trips
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo("featured-resorts-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
-          >
-            Resort Booking
-          </button>
-
-          <button
-            type="button"
-            onClick={() => scrollTo("packages-section")}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
-          >
-            Honeymoon Specials
-          </button>
-
-          <button
-            type="button"
-            onClick={() => openEnquiryModal({ destination: "Custom Plan" })}
-            className="px-3.5 sm:px-4 py-1.5 rounded-full bg-white/80 hover:bg-white text-[#2A2324] border border-[#181415]/10 hover:border-[#181415]/28 text-[11px] sm:text-xs font-normal tracking-wide transition-colors duration-200 backdrop-blur-md shadow-[0_2px_10px_rgba(0,0,0,0.03)] cursor-pointer"
-          >
-            Custom Plan
-          </button>
+      {/* Horizontal Service & Stay Category Strip (Kamaraa Pattern) */}
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 mt-3 border-b border-[#1A1614]/13">
+        <div className="flex items-center justify-between sm:justify-start gap-6 sm:gap-9 overflow-x-auto no-scrollbar py-1">
+          {CATEGORY_STRIP.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => {
+                  if (item.targetId === "enquiry-modal") {
+                    openEnquiryModal({ destination: "Custom Plan" });
+                  } else {
+                    scrollTo(item.targetId);
+                  }
+                }}
+                className="group shrink-0 inline-flex items-center gap-2 py-3.5 text-[12px] sm:text-[13px] font-medium text-[#4A443E] hover:text-[#1A1614] border-b-2 border-transparent hover:border-[#610D13] transition-all cursor-pointer whitespace-nowrap"
+              >
+                <Icon className="w-4 h-4 text-[#4A443E] group-hover:text-[#610D13] transition-colors" />
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
-
-      {/* Ultra-Minimal Bottom Scroll Cue */}
-      <button
-        type="button"
-        onClick={() => scrollTo("destinations-section")}
-        aria-label="Scroll to Destinations"
-        className="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[#181415]/35 hover:text-[#610D13] transition-colors cursor-pointer"
-      >
-        <span className="block w-[1px] h-7 bg-current opacity-60" />
-      </button>
     </section>
   );
 }

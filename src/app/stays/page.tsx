@@ -53,14 +53,14 @@ export default function StaysPage() {
       : resorts.filter((r) => r.category === selectedCategory);
 
   return (
-    <div className="pt-28 pb-24 bg-[#FFFFFF] min-h-screen text-[#181415]">
+    <div className="pt-10 sm:pt-14 pb-20 bg-[#FBF7F2] min-h-screen text-[#1A1614]">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 sm:mb-12">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-500 mb-2">
             HANDPICKED RESORTS &amp; VILLAS
           </p>
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#181415]">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-[#1A1614]">
             Verified Resorts &amp; <span className="font-semibold text-[#110D0E]">Pool Villas</span>
           </h1>
           <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
@@ -134,7 +134,7 @@ export default function StaysPage() {
 
                   {/* Content */}
                   <div className="p-5 sm:p-6">
-                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#181415] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-2">
+                    <h3 className="text-lg sm:text-xl font-sans font-semibold text-[#1A1614] group-hover:text-black transition-colors leading-snug line-clamp-1 mb-2">
                       <Link href={`/stays/${resort.slug}`}>{resort.name}</Link>
                     </h3>
 
@@ -166,7 +166,7 @@ export default function StaysPage() {
                       <span className="text-[10px] uppercase tracking-wider text-stone-400 font-medium block">
                         Direct Partner Rate
                       </span>
-                      <p className="text-sm sm:text-base font-bold text-[#181415]">
+                      <p className="text-sm sm:text-base font-bold text-[#1A1614]">
                         {resort.pricePerNight}
                       </p>
                     </div>

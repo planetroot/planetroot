@@ -1,17 +1,22 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-serif: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: var(--font-absans), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-absans), var(--font-poppins), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   :root {
-    /* PlanRoot Smoked Obsidian & Signature Burgundy Palette */
-    --color-burgundy-deep: #110D0E;
+    /* Kamaraa Editorial Paper & Canvas + PlanRoot Signature Burgundy */
+    --color-paper: #FBF7F2;
+    --color-canvas: #F2EDE6;
+    --color-card: #FFFDFA;
+    --color-sand: #EFE6D9;
+
+    --color-burgundy-deep: #1A1614;
     --color-burgundy: #610D13;
-    --color-burgundy-surface: #1A1314;
+    --color-burgundy-surface: #1A1614;
     --color-burgundy-light: #7E141C;
 
     /* Warm Champagne Bronze-Gold (Logo Accent) */
@@ -20,25 +25,26 @@
     --color-gold-dark: #8E5B24;
     --color-gold-pale: #F6EFE6;
 
-    /* Architectural Alabaster & Warm Stone Surfaces */
-    --color-ivory: #FAF8F5;
-    --color-cream: #F4EFE9;
-    --color-cream-dark: #EAE2D9;
+    /* Editorial Paper & Surface Tokens */
+    --color-ivory: #FBF7F2;
+    --color-cream: #F2EDE6;
+    --color-cream-dark: #E4DACC;
 
-    /* Executive Charcoal Typography */
-    --color-charcoal: #181415;
-    --color-charcoal-mid: #332B2C;
-    --color-charcoal-muted: #5E5456;
-    --color-charcoal-light: #85797B;
+    /* Ink Typography */
+    --color-charcoal: #1A1614;
+    --color-charcoal-mid: #4A443E;
+    --color-charcoal-muted: #6B635B;
+    --color-charcoal-light: #8C857D;
 
-    --border-subtle: rgba(24, 20, 21, 0.09);
+    --border-subtle: rgba(26, 22, 20, 0.13);
+    --border-line: #E4DACC;
     --border-gold: rgba(184, 125, 59, 0.38);
   }
 
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: #FAF8F5;
+    background-color: #FBF7F2;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -48,39 +54,39 @@
   }
 
   body {
-    background-color: #FAF8F5;
+    background-color: #FBF7F2;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: clip;
     max-width: 100vw;
     width: 100%;
-    font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     letter-spacing: -0.01em;
   }
 
   ::selection {
     background-color: #610D13;
-    color: #ffffff;
+    color: #FBF7F2;
   }
 }
 
-/* Unified Architectural Typography — Synchronized with Absans */
+/* Unified Editorial Sans Typography */
 .font-hero-display {
-  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .font-serif-luxury {
-  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 .font-sans-luxury {
-  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.01em;
 }
 
 .font-editorial-italic {
-  font-family: var(--font-absans), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-absans), var(--font-poppins), var(--font-outfit), -apple-system, BlinkMacSystemFont, sans-serif;
   font-style: normal;
   letter-spacing: -0.015em;
 }

@@ -3,29 +3,26 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Clock, RotateCw } from "lucide-react";
-import { useEnquiryModal } from "@/context/EnquiryModalContext";
+import { ArrowRight, X, Check, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { TourTag } from "@/components/common/TourTag";
-import { TOUR_PACKAGES, type TourPackage } from "@/data/packages";
+import { TOUR_PACKAGES, TourPackage } from "@/data/packages";
 import { createWhatsAppUrl } from "@/config/site";
+import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { subscribeExpressSync } from "@/lib/express-sync";
 
-type FilterTab = "All" | "Domestic" | "International" | "Kerala" | "Honeymoon" | "Custom";
-
-const TABS: { label: string; value: FilterTab }[] = [
-  { label: "All Packages", value: "All" },
-  { label: "Domestic Tours", value: "Domestic" },
-  { label: "International Tours", value: "International" },
-  { label: "Kerala Circuits", value: "Kerala" },
-  { label: "Honeymoon Specials", value: "Honeymoon" },
-  { label: "Custom Plans", value: "Custom" },
+const TABS: { label: string; value: string }[] = [
+  { label: "All trips", value: "All" },
+  { label: "International", value: "International" },
+  { label: "Domestic", value: "Domestic" },
+  { label: "Kerala", value: "Kerala" },
+  { label: "Honeymoon", value: "Honeymoon" },
+  { label: "Custom", value: "Custom" },
 ];
 
 export default function TourPackagesSection() {
-  const [activeTab, setActiveTab] = useState<FilterTab>("All");
   const [allPackages, setAllPackages] = useState<TourPackage[]>(TOUR_PACKAGES);
-  const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState("All");
+  const [selectedPackage, setSelectedPackage] = useState<TourPackage | null>(null);
   const { openEnquiryModal } = useEnquiryModal();
 
   const fetchLatestPackages = useCallback(() => {
@@ -44,249 +41,260 @@ export default function TourPackagesSection() {
     return subscribeExpressSync("packages", fetchLatestPackages);
   }, [fetchLatestPackages]);
 
-  const toggleFlip = (id: string) => {
-    setFlippedCardId((prev) => (prev === id ? null : id));
-  };
+  const filtered =
+    activeTab === "All"
+      ? allPackages
+      : allPackages.filter((pkg) => pkg.category === activeTab);
 
-  const filtered = allPackages.filter((pkg) => {
-    if (activeTab === "All") return pkg.featured;
-    if (activeTab === "Domestic") return pkg.category === "Domestic" || pkg.category === "Kerala";
-    if (activeTab === "Kerala") return pkg.category === "Kerala";
-    if (activeTab === "International") return pkg.category === "International";
-    if (activeTab === "Honeymoon") return pkg.category === "Honeymoon";
-    if (activeTab === "Custom") return pkg.category === "Custom";
-    return true;
-  });
-
-  const displayPackages = filtered.slice(0, 9);
+  const displayPackages = filtered.slice(0, 6);
 
   return (
-    <section id="packages-section" className="py-20 sm:py-28 bg-[#FFFFFF] text-[#181415] relative reveal-on-scroll">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <h2 className="text-3xl sm:text-5xl font-serif-luxury tracking-tight text-[#181415] leading-tight">
-            Handcrafted <span className="font-semibold text-[#610D13]">Tour Packages</span>
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-stone-600 font-light leading-relaxed">
-            Hover over any package (or tap on mobile) to flip the card and reveal day-by-day itineraries and inclusions.
-          </p>
+    <section
+      id="packages-section"
+      className="py-12 sm:py-16 bg-[#FBF7F2] text-[#1A1614] border-t border-[#1A1614]/10"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Kamaraa Two-Line Header + Right Link */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-4">
+          <div>
+            <p className="text-[13px] text-[#4A443E] font-normal">Ideas for your next trip</p>
+            <h2 className="text-[26px] sm:text-[30px] font-light tracking-[-0.03em] text-[#1A1614] leading-tight mt-0.5">
+              Curated tour packages
+            </h2>
+          </div>
+
+          <Link
+            href="/packages"
+            className="text-[13px] font-medium text-[#1A1614] hover:text-[#610D13] underline underline-offset-4 transition-colors self-start sm:self-auto"
+          >
+            View all {allPackages.length} packages &rarr;
+          </Link>
         </div>
 
-        {/* Nightingale-Style Filter Pills - Compact height */}
-        <div className="flex items-center justify-start sm:justify-center overflow-x-auto pb-2 mb-8 sm:mb-10 gap-2 no-scrollbar">
+        {/* Clean Underline Filter Tabs (Kamaraa Directory Tab Style) */}
+        <div className="flex items-center gap-6 overflow-x-auto border-b border-[#1A1614]/13 mb-8 no-scrollbar">
           {TABS.map((tab) => {
             const isActive = activeTab === tab.value;
             return (
               <button
                 key={tab.value}
                 type="button"
-                onClick={() => {
-                  setActiveTab(tab.value);
-                  setFlippedCardId(null);
-                }}
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-medium tracking-wide transition-all duration-200 cursor-pointer whitespace-nowrap ${
+                onClick={() => setActiveTab(tab.value)}
+                className={`py-3 text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer border-b-2 ${
                   isActive
-                    ? "bg-[#610D13] text-white shadow-sm"
-                    : "bg-white border border-stone-200 text-stone-600 hover:text-[#610D13] hover:border-[#610D13]/40"
+                    ? "border-[#1A1614] text-[#1A1614]"
+                    : "border-transparent text-[#4A443E] hover:text-[#1A1614]"
                 }`}
               >
-                <span>{tab.label}</span>
+                {tab.label}
               </button>
             );
           })}
         </div>
 
-        {/* 3D Flip Card Grid (Nightingale Signature Architecture) */}
+        {/* Kamaraa Blog-Style 3-Column Editorial Package Cards */}
         {displayPackages.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {displayPackages.map((pkg) => {
-              const isFlipped = flippedCardId === pkg.id;
-              const waUrl = createWhatsAppUrl(
-                `Hello PlanRoot Travels! I am interested in the "${pkg.title}" package (${pkg.destination}). Please share current availability and booking details.`
-              );
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {displayPackages.map((pkg) => (
+              <article
+                key={pkg.id}
+                onClick={() => setSelectedPackage(pkg)}
+                className="group bg-[#FFFDFA] border border-[#E4DACC] hover:border-[#CFC4B5] rounded-[16px] overflow-hidden transition-all duration-200 hover:-translate-y-[2px] hover:shadow-[0_12px_30px_rgba(26,22,20,0.06)] flex flex-col cursor-pointer"
+              >
+                {/* Rectangular 16:10 Image */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#E4DACC]">
+                  <Image
+                    src={pkg.heroImage}
+                    alt={pkg.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-104"
+                  />
+                </div>
 
-              return (
-                <div
-                  key={pkg.id}
-                  onClick={() => toggleFlip(pkg.id)}
-                  className={`flip-card-lux w-full h-[360px] sm:h-[390px] cursor-pointer ${
-                    isFlipped ? "flipped" : ""
-                  }`}
-                >
-                  <div className="flip-card-lux-inner w-full h-full shadow-md rounded-2xl sm:rounded-3xl">
-                    {/* ==================================================== */}
-                    {/* FRONT OF CARD */}
-                    {/* ==================================================== */}
-                    <div className="flip-card-lux-front bg-white border border-stone-200/90 flex flex-col justify-between">
-                      {/* Photo Header */}
-                      <div className="relative h-[190px] sm:h-[210px] w-full overflow-hidden bg-[#161112] shrink-0">
-                        <Image
-                          src={pkg.heroImage}
-                          alt={pkg.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
+                {/* Body Content */}
+                <div className="p-5 flex-1 flex flex-col">
+                  {/* Split Meta Row: Category Left + Duration Right */}
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <span className="font-semibold uppercase tracking-[0.16em] text-[#610D13]">
+                      {pkg.category}
+                    </span>
+                    <span className="text-[#6B635B] font-normal">{pkg.duration}</span>
+                  </div>
 
-                        {/* Distinct Category Tag - Reduced Height */}
-                        <div className="absolute top-2.5 left-2.5 z-10">
-                          <TourTag category={pkg.category} size="sm" />
-                        </div>
+                  {/* Title */}
+                  <h3 className="mt-2.5 text-[18px] sm:text-[19px] font-medium text-[#1A1614] group-hover:text-[#610D13] leading-[1.3] line-clamp-2 transition-colors">
+                    {pkg.title}
+                  </h3>
 
-                        {/* Destination Bar */}
-                        <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-                          <p className="text-[11px] font-medium flex items-center gap-1 drop-shadow-md text-stone-200">
-                            <MapPin className="w-3 h-3 text-white shrink-0" />
-                            <span className="truncate">{pkg.destination}</span>
-                          </p>
-                        </div>
-                      </div>
+                  {/* Concise 2-Line Description */}
+                  <p className="mt-2 text-[14px] text-[#4A443E] leading-relaxed line-clamp-2">
+                    {pkg.overview}
+                  </p>
 
-                      {/* Front Body - Minimal and uncluttered */}
-                      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-                        <div>
-                          <h3 className="text-base sm:text-lg font-sans font-semibold text-[#181415] leading-snug line-clamp-2">
-                            {pkg.title}
-                          </h3>
-                        </div>
-
-                        {/* Bottom Strip with Starting Price and Flip Hint */}
-                        <div className="pt-2.5 border-t border-stone-100 flex items-center justify-between">
-                          <div>
-                            <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
-                              Starting Price
-                            </span>
-                            <span className="text-sm sm:text-base font-bold text-[#181415]">
-                              {pkg.startingPrice}
-                            </span>
-                          </div>
-
-                          <div className="flex items-center gap-1 text-[11px] text-stone-400 font-medium">
-                            <span>{pkg.duration}</span>
-                            <RotateCw className="w-2.5 h-2.5 text-stone-400 ml-1" />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* ==================================================== */}
-                    {/* BACK OF CARD (Nightingale 3D Reveal) */}
-                    {/* ==================================================== */}
-                    <div className="flip-card-lux-back bg-[#110D0E] border border-stone-700/80 p-5 sm:p-6 flex flex-col justify-between text-white">
-                      <div>
-                        {/* Header */}
-                        <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
-                          <div>
-                            <span className="text-[10px] font-semibold tracking-widest uppercase text-stone-400 block">
-                              DAY-BY-DAY SCHEDULE
-                            </span>
-                            <h4 className="text-sm font-semibold text-white line-clamp-1">
-                              {pkg.title}
-                            </h4>
-                          </div>
-
-                          <span className="text-[11px] font-medium text-[#E2BC84] bg-[#610D13]/70 border border-[#E2BC84]/35 px-2 py-0.5 rounded-full">
-                            {pkg.duration}
-                          </span>
-                        </div>
-
-                        {/* Scrollable Day-by-Day Itinerary */}
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="nightingale-scroll max-h-[160px] sm:max-h-[185px] overflow-y-auto space-y-2 pr-1"
-                        >
-                          {pkg.dayByDay && pkg.dayByDay.length > 0 ? (
-                            pkg.dayByDay.map((day) => (
-                              <div
-                                key={day.day}
-                                className="bg-white/5 rounded-xl p-2.5 border border-white/5 text-left"
-                              >
-                                <span className="text-[10px] font-bold text-amber-300 block uppercase tracking-wider">
-                                  Day {day.day}: {day.title}
-                                </span>
-                                <p className="text-[11px] text-stone-300 font-light mt-0.5 leading-relaxed line-clamp-3">
-                                  {day.description}
-                                </p>
-                              </div>
-                            ))
-                          ) : (
-                            <div className="text-xs text-stone-400 py-4">
-                              <p>{pkg.overview}</p>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Back Bottom Actions */}
-                      <div
-                        onClick={(e) => e.stopPropagation()}
-                        className="pt-3 border-t border-white/10"
-                      >
-                        <div className="flex items-center justify-between mb-2.5">
-                          <span className="text-xs text-stone-400">Rate from:</span>
-                          <span className="text-sm font-bold text-white">{pkg.startingPrice}</span>
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-2">
-                          <Link
-                            href={`/packages/${pkg.slug}`}
-                            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold tracking-wide transition-colors"
-                          >
-                            <span>Full Details</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Link>
-
-                          <a
-                            href={waUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-stone-200 text-black text-xs font-semibold tracking-wide transition-colors shadow-sm"
-                          >
-                            <WhatsAppIcon className="w-3.5 h-3.5 text-black" />
-                            <span>Book Now</span>
-                          </a>
-                        </div>
-                      </div>
-                    </div>
+                  {/* Bottom Price & Action Link Pinned */}
+                  <div className="mt-auto pt-4 flex items-center justify-between border-t border-[#E4DACC]/70 mt-4">
+                    <span className="text-[14px] font-medium text-[#1A1614]">
+                      {pkg.startingPrice}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#1A1614] group-hover:text-[#610D13] transition-colors">
+                      <span>View itinerary</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </span>
                   </div>
                 </div>
-              );
-            })}
+              </article>
+            ))}
           </div>
         ) : (
-          <div className="text-center py-16 bg-white rounded-3xl border border-stone-200">
-            <p className="text-stone-500 text-sm">No packages found in this category.</p>
+          <div className="text-center py-14 bg-[#FFFDFA] rounded-[16px] border border-[#E4DACC]">
+            <p className="text-[#4A443E] text-sm">No packages found in this category.</p>
             <button
               type="button"
               onClick={() => setActiveTab("All")}
-              className="mt-3 text-xs font-semibold uppercase tracking-wider text-black underline cursor-pointer"
+              className="mt-2 text-xs font-semibold text-[#610D13] underline cursor-pointer"
             >
-              View All Packages
+              Show all packages
             </button>
           </div>
         )}
-
-        {/* View All Packages CTA Strip */}
-        <div className="mt-12 text-center flex flex-col sm:flex-row items-center justify-center gap-3">
-          <Link
-            href="/packages"
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#610D13] hover:bg-[#110D0E] text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all shadow-lg cursor-pointer"
-          >
-            <span>View All {allPackages.length} Tour Packages</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-
-          <button
-            type="button"
-            onClick={() => openEnquiryModal({ destination: "Custom Itinerary" })}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white hover:bg-stone-100 text-stone-900 border border-stone-300 text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all cursor-pointer"
-          >
-            <span>Plan Custom Trip</span>
-          </button>
-        </div>
       </div>
+
+      {/* Package Itinerary Quick-View Modal */}
+      {selectedPackage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setSelectedPackage(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1A1614]/75 backdrop-blur-xs overflow-y-auto"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-[#FBF7F2] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
+          >
+            <button
+              onClick={() => setSelectedPackage(null)}
+              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#1A1614]/70 hover:bg-[#1A1614] text-[#FBF7F2] flex items-center justify-center cursor-pointer transition-colors"
+              aria-label="Close itinerary"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="relative aspect-16/9 w-full bg-[#E4DACC]">
+              <Image
+                src={selectedPackage.heroImage}
+                alt={selectedPackage.title}
+                fill
+                priority
+                sizes="(max-width: 768px) 100vw, 800px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-[#FBF7F2]">
+                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#FBF7F2] rounded-[7px] text-[#610D13]">
+                  {selectedPackage.category} &middot; {selectedPackage.duration}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-light tracking-[-0.025em] text-[#FBF7F2] mt-2">
+                  {selectedPackage.title}
+                </h3>
+                <p className="text-xs text-[#FBF7F2]/85 flex items-center gap-1 mt-1">
+                  <MapPin className="w-3.5 h-3.5" />
+                  <span>{selectedPackage.destination}</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="p-6 sm:p-8 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4DACC]">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#6B635B] font-semibold">
+                    Starting rate
+                  </p>
+                  <p className="text-2xl font-medium text-[#1A1614]">{selectedPackage.startingPrice}</p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <Link
+                    href={`/packages/${selectedPackage.slug}`}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] border border-[#DED5C9] bg-[#FFFDFA] hover:border-[#1A1614] text-[#1A1614] text-xs font-medium transition-colors"
+                  >
+                    <span>Full itinerary page</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+
+                  <a
+                    href={createWhatsAppUrl(
+                      `Hello PlanRoot Travels! I am interested in "${selectedPackage.title}" (${selectedPackage.destination}). Please share availability and pricing.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[10px] bg-[#610D13] hover:bg-[#7E141C] text-[#FBF7F2] text-xs font-semibold transition-colors"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    <span>Enquire on WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+
+              {selectedPackage.dayByDay && selectedPackage.dayByDay.length > 0 && (
+                <div>
+                  <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-3">
+                    Day-by-day schedule
+                  </h4>
+                  <div className="space-y-2.5">
+                    {selectedPackage.dayByDay.map((day) => (
+                      <div
+                        key={day.day}
+                        className="p-3.5 rounded-[12px] bg-[#FFFDFA] border border-[#E4DACC]"
+                      >
+                        <p className="text-xs font-semibold text-[#610D13] uppercase tracking-wider">
+                          Day {day.day} &middot; {day.title}
+                        </p>
+                        <p className="text-[13px] text-[#4A443E] mt-1 leading-relaxed">
+                          {day.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {selectedPackage.inclusions && selectedPackage.inclusions.length > 0 && (
+                <div>
+                  <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-3">
+                    Included
+                  </h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {selectedPackage.inclusions.map((inc, i) => (
+                      <div
+                        key={i}
+                        className="flex items-start gap-2 p-2.5 rounded-[10px] bg-[#FFFDFA] border border-[#E4DACC] text-xs text-[#1A1614]"
+                      >
+                        <Check className="w-3.5 h-3.5 text-[#610D13] shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const pkg = selectedPackage;
+                    setSelectedPackage(null);
+                    openEnquiryModal({ destination: pkg.destination });
+                  }}
+                  className="text-xs font-medium text-[#610D13] underline underline-offset-4 cursor-pointer"
+                >
+                  Customize dates or hotel category for this itinerary &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

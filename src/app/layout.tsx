@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Outfit, Cormorant_Garamond, Bodoni_Moda } from "next/font/google";
+import { Playfair_Display, Outfit, Cormorant_Garamond, Bodoni_Moda, Poppins } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
@@ -11,7 +11,7 @@ import { EnquiryModalProvider } from "@/context/EnquiryModalContext";
 import EnquiryModal from "@/components/forms/EnquiryModal";
 
 export const viewport: Viewport = {
-  themeColor: "#FAF8F5",
+  themeColor: "#FBF7F2",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -23,6 +23,13 @@ const absans = localFont({
   weight: "400",
   style: "normal",
   variable: "--font-absans",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
@@ -115,9 +122,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${absans.variable} ${playfair.variable} ${outfit.variable} ${cormorant.variable} ${bodoni.variable} font-sans-luxury scroll-smooth`}
+      className={`${absans.variable} ${poppins.variable} ${playfair.variable} ${outfit.variable} ${cormorant.variable} ${bodoni.variable} font-sans-luxury scroll-smooth`}
     >
-      <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#181415] selection:bg-[#610D13] selection:text-white antialiased w-full max-w-full overflow-x-clip">
+      <body className="min-h-screen flex flex-col bg-[#FBF7F2] text-[#1A1614] selection:bg-[#610D13] selection:text-[#FBF7F2] antialiased w-full max-w-full overflow-x-clip">
         <InitialLoader />
         <EnquiryModalProvider>
           <Navbar />

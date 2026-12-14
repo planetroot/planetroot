@@ -3,9 +3,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin, X, Check } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, X, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
-import { TourTag } from "@/components/common/TourTag";
 import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { createWhatsAppUrl } from "@/config/site";
@@ -20,10 +19,7 @@ export default function BudgetResortsSection() {
 
   const fetchLatestResorts = useCallback(() => {
     fetch("/api/resorts", { cache: "no-store" })
-      .then((res) => {
-        if (!res.ok) throw new Error("Network response was not ok");
-        return res.json();
-      })
+      .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (Array.isArray(data)) {
           setResorts(data);
@@ -43,7 +39,6 @@ export default function BudgetResortsSection() {
       (r.category || "").toLowerCase().includes("budget")
   );
 
-  // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
     if (!el || budgetResorts.length === 0) return;
@@ -57,7 +52,7 @@ export default function BudgetResortsSection() {
       lastTime = now;
 
       if (!isHoveredRef.current && el) {
-        carry += delta * 0.044;
+        carry += delta * 0.038;
         const step = Math.floor(carry);
 
         if (step >= 1) {
@@ -92,7 +87,7 @@ export default function BudgetResortsSection() {
     if (scrollRef.current) {
       isHoveredRef.current = true;
       const firstCard = scrollRef.current.firstElementChild as HTMLElement | null;
-      const scrollAmount = firstCard ? firstCard.offsetWidth + 20 : 320;
+      const scrollAmount = firstCard ? firstCard.offsetWidth + 20 : 280;
       scrollRef.current.scrollBy({
         left: direction === "left" ? -scrollAmount : scrollAmount,
         behavior: "smooth",
@@ -105,7 +100,6 @@ export default function BudgetResortsSection() {
 
   if (budgetResorts.length === 0) return null;
 
-  // Tripled list for infinite continuous loop
   const continuousBudgetResorts = [
     ...budgetResorts.map((r, i) => ({ ...r, uniqueCardKey: `b1-${r.id}-${i}` })),
     ...budgetResorts.map((r, i) => ({ ...r, uniqueCardKey: `b2-${r.id}-${i}` })),
@@ -113,26 +107,32 @@ export default function BudgetResortsSection() {
   ];
 
   return (
-    <section id="budget-resorts-section" className="py-14 sm:py-20 bg-[#FAF8F5] reveal-on-scroll">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Left/Right Scroll Controls */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
+    <section
+      id="budget-resorts-section"
+      className="py-10 sm:py-14 bg-[#FBF7F2] border-t border-[#1A1614]/10"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Kamaraa Two-Line Section Header */}
+        <div className="flex items-end justify-between mb-6 gap-4">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight">
-              Budget <span className="font-semibold text-[#610D13]">Resorts</span>
+            <p className="text-[13px] text-[#4A443E] font-normal">Approachable partner rates</p>
+            <h2 className="text-[26px] sm:text-[30px] font-light tracking-[-0.03em] text-[#1A1614] leading-tight mt-0.5">
+              Budget resorts &amp; cottages
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
-              Verified boutique cottages, hill stays, and comfortable getaways at approachable partner rates
-            </p>
           </div>
 
-          <div className="flex items-center gap-2.5 self-start sm:self-auto">
-            {/* Scroll Navigation Arrows */}
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/stays"
+              className="text-[13px] font-medium text-[#1A1614] hover:text-[#610D13] underline underline-offset-4 transition-colors hidden sm:inline"
+            >
+              View all
+            </Link>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => handleScroll("left")}
-                className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-stone-700 transition-colors cursor-pointer shadow-xs"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll left"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -140,41 +140,25 @@ export default function BudgetResortsSection() {
               <button
                 type="button"
                 onClick={() => handleScroll("right")}
-                className="w-8 h-8 rounded-full border border-stone-200 bg-white hover:bg-stone-100 flex items-center justify-center text-stone-700 transition-colors cursor-pointer shadow-xs"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll right"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
-
-            <Link
-              href="/stays"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-stone-300 text-stone-800 hover:border-black hover:bg-[#110D0E] hover:text-white text-xs font-semibold tracking-wider transition-all cursor-pointer bg-white"
-            >
-              <span>View All</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
           </div>
         </div>
 
-        {/* Horizontal Right-Scroll Budget Resort Cards */}
-        <div className="relative group/carousel overflow-hidden">
+        {/* Clean Kamaraa Stay Cards Row */}
+        <div className="relative overflow-hidden">
           <div
             ref={scrollRef}
             onMouseEnter={() => (isHoveredRef.current = true)}
             onMouseLeave={() => (isHoveredRef.current = false)}
             onTouchStart={() => (isHoveredRef.current = true)}
-            onTouchEnd={() => {
-              setTimeout(() => {
-                isHoveredRef.current = false;
-              }, 2500);
-            }}
-            onTouchCancel={() => {
-              setTimeout(() => {
-                isHoveredRef.current = false;
-              }, 2000);
-            }}
-            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
+            onTouchEnd={() => setTimeout(() => (isHoveredRef.current = false), 2500)}
+            onTouchCancel={() => setTimeout(() => (isHoveredRef.current = false), 2000)}
+            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousBudgetResorts.map((resort) => {
               const waUrl = createWhatsAppUrl(
@@ -184,74 +168,41 @@ export default function BudgetResortsSection() {
               return (
                 <article
                   key={resort.uniqueCardKey}
-                  className="group flex-none w-[270px] sm:w-[310px] lg:w-[325px] bg-white border border-stone-200/90 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                  onClick={() => setSelectedResort(resort)}
+                  className="group flex-none w-[235px] sm:w-[252px] cursor-pointer"
                 >
-                  <div
-                    onClick={() => setSelectedResort(resort)}
-                    className="block cursor-pointer"
-                  >
-                    {/* Resort Photograph */}
-                    <div className="relative h-[165px] sm:h-[180px] w-full overflow-hidden bg-[#161112]">
-                      <Image
-                        src={resort.heroImage}
-                        alt={resort.name}
-                        fill
-                        sizes="320px"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-
-                      {/* Budget Resort Tag */}
-                      <div className="absolute top-2.5 left-2.5 z-10">
-                        <TourTag category={resort.category || "Budget Resort"} size="sm" />
-                      </div>
-
-                      <div className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-                        <p className="text-[11px] font-medium flex items-center gap-1 drop-shadow-md text-stone-200 truncate">
-                          <MapPin className="w-3 h-3 text-white shrink-0" />
-                          <span>{resort.destination}</span>
-                        </p>
-                      </div>
-                    </div>
-
-                    {/* Minimal Title Bar */}
-                    <div className="p-4 pb-1">
-                      <h3 className="text-sm sm:text-base font-sans font-semibold text-[#181415] group-hover:text-black transition-colors leading-snug line-clamp-1">
-                        {resort.name}
-                      </h3>
-                    </div>
+                  <div className="relative aspect-[20/19] w-full rounded-[14px] overflow-hidden bg-[#E4DACC]">
+                    <Image
+                      src={resort.heroImage}
+                      alt={resort.name}
+                      fill
+                      sizes="260px"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-104"
+                    />
+                    <span className="absolute top-2.5 left-2.5 z-10 rounded-[7px] bg-[#FBF7F2]/94 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#610D13]">
+                      Budget stay
+                    </span>
                   </div>
 
-                  {/* Bottom Price & Dual Actions */}
-                  <div className="p-4 pt-2.5 border-t border-stone-100 mt-2">
-                    <div className="flex items-center justify-between mb-2.5">
-                      <div>
-                        <span className="text-[9px] uppercase tracking-wider text-stone-400 font-medium block">
-                          Starting Price
-                        </span>
-                        <p className="text-xs sm:text-sm font-bold text-[#181415]">
-                          {resort.pricePerNight}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedResort(resort)}
-                        className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg border border-stone-300 hover:border-black text-stone-800 hover:text-black text-[11px] font-semibold tracking-wide transition-all cursor-pointer"
-                      >
-                        <span>Quick View</span>
-                      </button>
-
+                  <div className="pt-2.5">
+                    <h3 className="text-[15px] font-medium text-[#1A1614] group-hover:underline underline-offset-2 leading-snug line-clamp-1">
+                      {resort.name}
+                    </h3>
+                    <p className="text-[13px] text-[#4A443E] line-clamp-1 mt-0.5">
+                      {resort.destination}
+                    </p>
+                    <div className="flex items-center justify-between gap-2 mt-1">
+                      <span className="text-[13px] font-medium text-[#1A1614]">
+                        {resort.pricePerNight || "Price on request"}
+                      </span>
                       <a
                         href={waUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-lg bg-[#610D13] hover:bg-[#110D0E] text-white text-[11px] font-semibold tracking-wide transition-all shadow-xs cursor-pointer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="text-[12px] font-semibold text-[#610D13] hover:underline shrink-0"
                       >
-                        <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                        <span>WhatsApp</span>
+                        Enquire &rarr;
                       </a>
                     </div>
                   </div>
@@ -262,28 +213,27 @@ export default function BudgetResortsSection() {
         </div>
       </div>
 
-      {/* In-Page Resort Details Modal */}
+      {/* Details Modal */}
       {selectedResort && (
         <div
           role="dialog"
           aria-modal="true"
           onClick={() => setSelectedResort(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-sm animate-fadeIn overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#1A1614]/75 backdrop-blur-xs overflow-y-auto"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200"
+            className="relative bg-[#FBF7F2] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
           >
             <button
               onClick={() => setSelectedResort(null)}
-              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/50 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer transition-all"
+              className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#1A1614]/70 hover:bg-[#1A1614] text-[#FBF7F2] flex items-center justify-center cursor-pointer transition-colors"
               aria-label="Close details"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
 
-            {/* Modal Hero Image */}
-            <div className="relative aspect-16/9 w-full bg-stone-100">
+            <div className="relative aspect-16/9 w-full bg-[#E4DACC]">
               <Image
                 src={selectedResort.heroImage}
                 alt={selectedResort.name}
@@ -292,68 +242,67 @@ export default function BudgetResortsSection() {
                 sizes="(max-width: 768px) 100vw, 800px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 bg-[#610D13] rounded-sm text-[#E2BC84]">
-                  {selectedResort.category}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-5 left-5 right-5 text-[#FBF7F2]">
+                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#FBF7F2] rounded-[7px] text-[#610D13]">
+                  {selectedResort.category || "Budget Resort"}
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-serif-luxury font-normal text-white mt-2">
+                <h3 className="text-2xl sm:text-3xl font-light tracking-[-0.025em] text-[#FBF7F2] mt-2">
                   {selectedResort.name}
                 </h3>
-                <p className="text-xs text-stone-200 flex items-center gap-1 mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#c9a84c]" />
+                <p className="text-xs text-[#FBF7F2]/85 flex items-center gap-1 mt-1">
+                  <MapPin className="w-3.5 h-3.5" />
                   <span>{selectedResort.destination}</span>
                 </p>
               </div>
             </div>
 
-            {/* Modal Body */}
             <div className="p-6 sm:p-8 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-200">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E4DACC]">
                 <div>
-                  <p className="text-[11px] uppercase tracking-wider text-stone-400 font-semibold">Starting Price</p>
-                  <p className="text-2xl font-bold text-[#181415]">{selectedResort.pricePerNight}</p>
+                  <p className="text-[11px] uppercase tracking-[0.14em] text-[#6B635B] font-semibold">
+                    Starting rate
+                  </p>
+                  <p className="text-2xl font-medium text-[#1A1614]">{selectedResort.pricePerNight}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const resortToEnquire = selectedResort;
-                      setSelectedResort(null);
-                      openEnquiryModal({
-                        destination: resortToEnquire.destination,
-                        resortOrProperty: resortToEnquire.name,
-                        stayType: resortToEnquire.category,
-                      });
-                    }}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#B87D3B] hover:bg-[#E2BC84] text-[#161112] text-xs font-semibold tracking-wider transition-all shadow-md cursor-pointer"
-                  >
-                    <WhatsAppIcon className="w-4 h-4 text-[#161112]" />
-                    <span>Enquire on WhatsApp</span>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const resortToEnquire = selectedResort;
+                    setSelectedResort(null);
+                    openEnquiryModal({
+                      destination: resortToEnquire.destination,
+                      resortOrProperty: resortToEnquire.name,
+                      stayType: resortToEnquire.category,
+                    });
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-[10px] bg-[#610D13] hover:bg-[#7E141C] text-[#FBF7F2] text-xs font-semibold tracking-wide transition-colors cursor-pointer"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                  <span>Enquire on WhatsApp</span>
+                </button>
               </div>
 
               <div>
-                <h4 className="text-sm uppercase tracking-wider font-semibold text-stone-800 mb-2">
-                  Property Details
+                <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-2">
+                  About the property
                 </h4>
-                <p className="text-sm text-stone-600 font-light leading-relaxed">
+                <p className="text-[14px] text-[#4A443E] leading-relaxed">
                   {selectedResort.longDescription || selectedResort.description}
                 </p>
               </div>
 
               {selectedResort.verifiedAmenities && selectedResort.verifiedAmenities.length > 0 && (
                 <div>
-                  <h4 className="text-sm uppercase tracking-wider font-semibold text-stone-800 mb-3">
-                    Verified Amenities
+                  <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-3">
+                    Amenities
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                     {selectedResort.verifiedAmenities.map((amenity, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 p-2.5 rounded-lg bg-stone-50 border border-stone-200/60 text-xs text-stone-700 font-medium"
+                        className="flex items-center gap-2 p-2.5 rounded-[10px] bg-[#FFFDFA] border border-[#E4DACC] text-xs text-[#1A1614]"
                       >
                         <Check className="w-3.5 h-3.5 text-[#610D13] shrink-0" />
                         <span>{amenity}</span>
@@ -365,12 +314,12 @@ export default function BudgetResortsSection() {
 
               {selectedResort.galleryImages && selectedResort.galleryImages.length > 1 && (
                 <div>
-                  <h4 className="text-sm uppercase tracking-wider font-semibold text-stone-800 mb-3">
-                    Resort Photography
+                  <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-3">
+                    Photos
                   </h4>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                     {selectedResort.galleryImages.slice(0, 4).map((img, i) => (
-                      <div key={i} className="relative aspect-4/3 rounded-lg overflow-hidden bg-stone-100 border border-stone-200">
+                      <div key={i} className="relative aspect-4/3 rounded-[10px] overflow-hidden bg-[#E4DACC]">
                         <Image
                           src={img}
                           alt={`${selectedResort.name} photo ${i + 1}`}
@@ -386,21 +335,23 @@ export default function BudgetResortsSection() {
 
               {selectedResort.villas && selectedResort.villas.length > 0 && (
                 <div>
-                  <h4 className="text-sm uppercase tracking-wider font-semibold text-stone-800 mb-3">
-                    Available Rooms &amp; Cottages
+                  <h4 className="text-[12px] uppercase tracking-[0.14em] font-semibold text-[#1A1614] mb-3">
+                    Available rooms &amp; cottages
                   </h4>
-                  <div className="space-y-3">
+                  <div className="space-y-2.5">
                     {selectedResort.villas.map((villa) => (
                       <div
                         key={villa.id}
-                        className="p-4 rounded-xl border border-stone-200 bg-stone-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
+                        className="p-3.5 rounded-[12px] border border-[#E4DACC] bg-[#FFFDFA] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2"
                       >
                         <div>
-                          <p className="text-sm font-bold text-stone-900">{villa.name}</p>
-                          <p className="text-xs text-stone-500 mt-0.5">{villa.view} • {villa.size}</p>
+                          <p className="text-sm font-medium text-[#1A1614]">{villa.name}</p>
+                          <p className="text-xs text-[#4A443E] mt-0.5">
+                            {villa.view} &middot; {villa.size}
+                          </p>
                         </div>
                         {villa.priceIndication && (
-                          <span className="text-xs font-semibold text-[#610D13] bg-white px-3 py-1 rounded-full border border-stone-200">
+                          <span className="text-xs font-semibold text-[#610D13] bg-[#F2EDE6] px-3 py-1 rounded-[8px]">
                             {villa.priceIndication}
                           </span>
                         )}

@@ -27,14 +27,14 @@ function ContactContent() {
   const defaultResortOrPkg = pkgParam || stayParam || "";
 
   return (
-    <div className="pt-28 pb-24 bg-[#FAF8F5] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#FBF7F2] min-h-screen">
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] mb-2.5">
             GET IN TOUCH
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#181415] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#1A1614] tracking-tight">
             Contact <span className="text-[#B87D3B]">PlanRoot</span>
           </h1>
           <p className="mt-3 text-base text-stone-600 font-light leading-relaxed max-w-2xl mx-auto">
@@ -49,7 +49,7 @@ function ContactContent() {
           {/* Left Column: Direct Official Contact Information (5 cols) */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <h2 className="text-2xl font-serif-luxury text-[#181415] mb-3">
+              <h2 className="text-2xl font-serif-luxury text-[#1A1614] mb-3">
                 Direct Communication Channels
               </h2>
               <p className="text-sm text-[#5E5456] font-light leading-relaxed font-sans-luxury">
@@ -147,7 +147,7 @@ function ContactContent() {
                   </div>
                   <div>
                     <p className="text-[10px] uppercase font-semibold tracking-widest text-[#85797B]">Enquiry Hours</p>
-                    <p className="text-base font-semibold text-[#181415]">{SITE_CONFIG.workingHours}</p>
+                    <p className="text-base font-semibold text-[#1A1614]">{SITE_CONFIG.workingHours}</p>
                   </div>
                 </div>
                 <p className="text-xs text-[#5E5456] mt-1">24/7 dedicated support for active traveling guests.</p>

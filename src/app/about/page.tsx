@@ -13,14 +13,14 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-28 pb-24 bg-[#FAF8F5] min-h-screen">
+    <div className="pt-28 pb-24 bg-[#FBF7F2] min-h-screen">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
         <div className="text-center max-w-3xl mx-auto">
           <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] mb-2.5">
             ABOUT US
           </p>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#181415] tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-serif-luxury text-[#1A1614] tracking-tight">
             Rooted in Discovery. <span className="text-[#B87D3B]">Beyond Borders.</span>
           </h1>
           <p className="mt-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#610D13]">
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
           {/* Editorial Content */}
           <div className="lg:col-span-6 flex flex-col justify-center space-y-6 text-[#5E5456] font-light text-base leading-relaxed font-sans-luxury">
-            <p className="text-xl sm:text-2xl font-serif-luxury text-[#181415] leading-relaxed">
+            <p className="text-xl sm:text-2xl font-serif-luxury text-[#1A1614] leading-relaxed">
               PlanRoot Travels curates luxury resort stays, domestic getaways, and bespoke international holiday itineraries.
             </p>
 

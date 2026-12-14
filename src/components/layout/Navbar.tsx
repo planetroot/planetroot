@@ -12,9 +12,9 @@ import { useEnquiryModal } from "@/context/EnquiryModalContext";
 const NAV_LINKS = [
   { label: "Destinations", href: "/#destinations-section", targetId: "destinations-section" },
   { label: "Resorts", href: "/#featured-resorts-section", targetId: "featured-resorts-section" },
+  { label: "Budget Stays", href: "/#budget-resorts-section", targetId: "budget-resorts-section" },
   { label: "Packages", href: "/#packages-section", targetId: "packages-section" },
   { label: "About", href: "/#about-section", targetId: "about-section" },
-  { label: "Contact", href: "/#enquiry-section", targetId: "enquiry-section" },
 ];
 
 export default function Navbar() {
@@ -25,18 +25,15 @@ export default function Navbar() {
   const { openEnquiryModal } = useEnquiryModal();
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
-  // Close mobile drawer when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Accurate scroll-spy on homepage & route matching on subpages
   useEffect(() => {
     if (pathname !== "/") {
       if (pathname.startsWith("/stays")) setActiveSection("featured-resorts-section");
       else if (pathname.startsWith("/packages")) setActiveSection("packages-section");
       else if (pathname.startsWith("/about")) setActiveSection("about-section");
-      else if (pathname.startsWith("/contact")) setActiveSection("enquiry-section");
       else setActiveSection("");
       return;
     }
@@ -67,13 +64,8 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [pathname]);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -90,7 +82,7 @@ export default function Navbar() {
       }
       const el = document.getElementById(targetId);
       if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 72;
+        const y = el.getBoundingClientRect().top + window.scrollY - 84;
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       }
     } else {
@@ -100,89 +92,90 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-40 bg-white/82 backdrop-blur-xl border-b border-stone-200/70 text-[#181415] py-3 transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* Brand Logo */}
-            <Link
-              href="/"
-              onClick={(e) => handleNavClick(e, "home")}
-              className="flex items-center transition-opacity duration-300 hover:opacity-85 py-0.5 cursor-pointer"
-            >
-              <Image
-                src="/images/planroot-logo.png"
-                alt="PlanRoot Travels"
-                width={220}
-                height={52}
-                priority
-                className="h-9 sm:h-11 w-auto object-contain"
-              />
-            </Link>
+      <header className="sticky top-0 left-0 right-0 z-40 h-[72px] sm:h-[76px] bg-[#FBF7F2]/96 backdrop-blur-md border-b border-[#1A1614]/13 text-[#1A1614] flex items-center">
+        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="flex items-center justify-between gap-4">
+            {/* Left Group: Brand Logo + Inline Navigation Links */}
+            <div className="flex items-center gap-6 xl:gap-8">
+              <Link
+                href="/"
+                onClick={(e) => handleNavClick(e, "home")}
+                className="flex items-center shrink-0 transition-opacity hover:opacity-85 cursor-pointer"
+              >
+                <Image
+                  src="/images/planroot-logo.png"
+                  alt="PlanRoot Travels"
+                  width={200}
+                  height={48}
+                  priority
+                  className="h-9 sm:h-10 w-auto object-contain"
+                />
+              </Link>
 
-            {/* Desktop Minimal Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
-              {NAV_LINKS.map((link) => {
-                const isActive = activeSection === link.targetId;
-                return (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.targetId)}
-                    className={`text-xs tracking-wider uppercase transition-all duration-200 relative py-1 cursor-pointer font-medium ${
-                      isActive
-                        ? "text-[#610D13] font-semibold"
-                        : "text-[#332B2C]/85 hover:text-[#610D13]"
-                    }`}
-                  >
-                    {link.label}
-                    {isActive && (
-                      <span className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#610D13] rounded-full animate-fadeIn" />
-                    )}
-                  </Link>
-                );
-              })}
-            </nav>
+              <nav className="hidden lg:flex items-center gap-1">
+                {NAV_LINKS.map((link) => {
+                  const isActive = activeSection === link.targetId;
+                  return (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.targetId)}
+                      className={`text-[14px] font-medium px-3 py-2 rounded-[10px] transition-colors cursor-pointer whitespace-nowrap ${
+                        isActive
+                          ? "bg-[#F2EDE6] text-[#610D13]"
+                          : "text-[#1A1614] hover:bg-[#F2EDE6]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
 
-            {/* Right Side: Dual Actions (WhatsApp + Enquire Now) */}
-            <div className="hidden lg:flex items-center gap-3">
+            {/* Right Actions (Desktop) */}
+            <div className="hidden lg:flex items-center gap-4">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#181415]/15 hover:border-[#610D13] text-[#181415] hover:bg-[#610D13] hover:text-white text-xs font-medium tracking-wider transition-all duration-300 cursor-pointer"
+                className="text-[14px] font-medium text-[#1A1614] hover:text-[#610D13] px-2.5 py-2 rounded-[10px] hover:bg-[#F2EDE6] transition-colors cursor-pointer"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
-                <span>WhatsApp</span>
+                WhatsApp desk
               </a>
 
               <button
                 type="button"
                 onClick={() => openEnquiryModal({})}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#141112] hover:bg-[#610D13] text-[#FAF8F5] text-xs font-medium tracking-wider uppercase transition-all shadow-sm cursor-pointer"
+                className="h-[44px] pl-4 pr-1.5 rounded-[12px] bg-[#FBF7F2] border border-[#DED5C9] hover:border-[#1A1614]/35 text-[#1A1614] text-[13px] font-medium inline-flex items-center gap-3 transition-colors cursor-pointer"
               >
                 <span>For Enquiry</span>
+                <span className="w-8 h-8 rounded-[8px] bg-[#610D13] text-[#FBF7F2] flex items-center justify-center">
+                  <WhatsAppIcon className="w-4 h-4 text-[#FBF7F2]" />
+                </span>
               </button>
             </div>
 
-            {/* Mobile Minimal Button & Hamburger */}
+            {/* Mobile Controls */}
             <div className="flex items-center gap-2 lg:hidden">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[11px] font-medium px-3 py-1.5 rounded-full border border-[#181415]/15 text-[#181415] hover:bg-[#610D13] hover:text-white hover:border-[#610D13] flex items-center gap-1.5 transition-all"
+                className="h-9 px-3 rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] text-[#1A1614] text-xs font-medium inline-flex items-center gap-1.5"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
               </a>
+
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2 text-[#181415] hover:text-[#610D13] hover:bg-stone-100 rounded-md transition-colors cursor-pointer"
+                className="h-9 w-9 rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] text-[#1A1614] inline-flex items-center justify-center hover:bg-[#F2EDE6] transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
-                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
           </div>
@@ -191,9 +184,8 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#FAF8F5] text-[#181415] min-h-[100dvh]">
-          {/* Header */}
-          <div className="flex items-center justify-between px-5 py-3.5 border-b border-stone-200 bg-white">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#FBF7F2] text-[#1A1614] min-h-[100dvh]">
+          <div className="flex items-center justify-between px-4 h-[72px] border-b border-[#1A1614]/13">
             <Link
               href="/"
               onClick={(e) => handleNavClick(e, "home")}
@@ -202,23 +194,22 @@ export default function Navbar() {
               <Image
                 src="/images/planroot-logo.png"
                 alt="PlanRoot Travels"
-                width={190}
-                height={44}
+                width={180}
+                height={42}
                 className="h-9 w-auto object-contain"
               />
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-[#5E5456] hover:text-[#181415] hover:bg-stone-100 rounded-md cursor-pointer"
+              className="h-9 w-9 rounded-[10px] border border-[#DED5C9] text-[#1A1614] inline-flex items-center justify-center cursor-pointer"
               aria-label="Close menu"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Nav Links */}
-          <nav className="flex-1 overflow-y-auto px-6 py-8 space-y-4">
+          <nav className="flex-1 overflow-y-auto px-5 py-6 space-y-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.targetId;
               return (
@@ -226,8 +217,10 @@ export default function Navbar() {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.targetId)}
-                  className={`block text-base tracking-wide uppercase transition-colors font-medium py-2 border-b border-stone-200 ${
-                    isActive ? "text-[#610D13] font-semibold" : "text-[#332B2C] hover:text-[#610D13]"
+                  className={`block text-[15px] font-medium px-3.5 py-3 rounded-[10px] transition-colors ${
+                    isActive
+                      ? "bg-[#F2EDE6] text-[#610D13]"
+                      : "text-[#1A1614] hover:bg-[#F2EDE6]"
                   }`}
                 >
                   {link.label}
@@ -235,27 +228,27 @@ export default function Navbar() {
               );
             })}
 
-            <div className="pt-6 space-y-3">
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3.5 rounded-full bg-[#141112] text-[#FAF8F5] font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-colors hover:bg-[#610D13]"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-                <span>Chat on WhatsApp</span>
-              </a>
-
+            <div className="pt-6 mt-4 border-t border-[#1A1614]/13 space-y-3">
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   openEnquiryModal({});
                 }}
-                className="w-full py-3.5 rounded-full bg-white hover:bg-stone-100 text-[#181415] font-medium text-xs uppercase tracking-wider flex items-center justify-center gap-2 border border-stone-300 transition-colors cursor-pointer"
+                className="w-full h-11 rounded-[10px] bg-[#610D13] hover:bg-[#7E141C] text-[#FBF7F2] font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span>For Enquiry</span>
               </button>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full h-11 rounded-[10px] bg-[#FFFDFA] border border-[#DED5C9] text-[#1A1614] font-medium text-sm flex items-center justify-center gap-2 transition-colors"
+              >
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                <span>Chat on WhatsApp</span>
+              </a>
             </div>
           </nav>
         </div>

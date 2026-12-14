@@ -11,7 +11,6 @@ export default function ResortGallerySection() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isHoveredRef = useRef(false);
 
-  // Seamless continuous infinite right scroll animation (mobile-safe integer accumulator)
   useEffect(() => {
     const el = scrollRef.current;
     if (!el) return;
@@ -25,7 +24,7 @@ export default function ResortGallerySection() {
       lastTime = now;
 
       if (!isHoveredRef.current && el) {
-        carry += delta * 0.052;
+        carry += delta * 0.044;
         const step = Math.floor(carry);
 
         if (step >= 1) {
@@ -59,9 +58,8 @@ export default function ResortGallerySection() {
   const handleScroll = (direction: "left" | "right") => {
     if (scrollRef.current) {
       isHoveredRef.current = true;
-      const scrollAmount = 350;
       scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
+        left: direction === "left" ? -320 : 320,
         behavior: "smooth",
       });
       setTimeout(() => {
@@ -70,10 +68,8 @@ export default function ResortGallerySection() {
     }
   };
 
-  // Keyboard navigation for Lightbox
   useEffect(() => {
     if (selectedItemIndex === null) return;
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setSelectedItemIndex(null);
@@ -87,15 +83,12 @@ export default function ResortGallerySection() {
         );
       }
     };
-
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedItemIndex]);
 
-  const activeItem =
-    selectedItemIndex !== null ? GALLERY_ITEMS[selectedItemIndex] : null;
+  const activeItem = selectedItemIndex !== null ? GALLERY_ITEMS[selectedItemIndex] : null;
 
-  // Tripled list for infinite continuous loop
   const continuousGallery = [
     ...GALLERY_ITEMS.map((item, idx) => ({ ...item, uniqueKey: `g1-${item.id}-${idx}`, originalIndex: idx })),
     ...GALLERY_ITEMS.map((item, idx) => ({ ...item, uniqueKey: `g2-${item.id}-${idx}`, originalIndex: idx })),
@@ -103,153 +96,163 @@ export default function ResortGallerySection() {
   ];
 
   return (
-    <section id="resort-gallery-section" className="py-20 sm:py-28 bg-[#FAF8F5] overflow-hidden reveal-on-scroll">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <h2 className="text-3xl sm:text-4xl font-serif-luxury text-[#181415] tracking-tight">
-            Resorts, Villas &amp; <span className="font-semibold text-[#610D13]">Tours Gallery</span>
-          </h2>
-          <p className="mt-1 text-xs sm:text-sm text-stone-600 font-light">
-            Moments from handpicked pool villas, hill station tea chalets, overwater bungalows, and mountain escapes
-          </p>
+    <section
+      id="resort-gallery-section"
+      className="py-10 sm:py-14 bg-[#FBF7F2] border-t border-[#1A1614]/10 overflow-hidden"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Kamaraa Two-Line Header */}
+        <div className="flex items-end justify-between mb-6 gap-4">
+          <div>
+            <p className="text-[13px] text-[#4A443E] font-normal">Snapshots from stays &amp; routes</p>
+            <h2 className="text-[26px] sm:text-[30px] font-light tracking-[-0.03em] text-[#1A1614] leading-tight mt-0.5">
+              Property &amp; travel gallery
+            </h2>
+          </div>
+
+          <div className="flex items-center gap-3 shrink-0">
+            <Link
+              href="/stays"
+              className="text-[13px] font-medium text-[#1A1614] hover:text-[#610D13] underline underline-offset-4 transition-colors hidden sm:inline"
+            >
+              View all stays
+            </Link>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleScroll("left")}
+                aria-label="Scroll left"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll("right")}
+                aria-label="Scroll right"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Carousel Container with Left/Right Arrow Buttons */}
-        <div className="relative group/carousel overflow-hidden">
-          {/* Left Arrow Button */}
-          <button
-            type="button"
-            onClick={() => handleScroll("left")}
-            aria-label="Scroll left"
-            className="hidden sm:flex absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            type="button"
-            onClick={() => handleScroll("right")}
-            aria-label="Scroll right"
-            className="hidden sm:flex absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-lg border border-stone-200 items-center justify-center text-stone-700 hover:text-black hover:scale-105 transition-all cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-
-          {/* Smooth Continuous Scrollable Gallery Row */}
+        {/* Continuous Scrollable Gallery Strip */}
+        <div className="relative overflow-hidden">
           <div
             ref={scrollRef}
             onMouseEnter={() => (isHoveredRef.current = true)}
             onMouseLeave={() => (isHoveredRef.current = false)}
             onTouchStart={() => (isHoveredRef.current = true)}
-            onTouchEnd={() => {
-              setTimeout(() => {
-                isHoveredRef.current = false;
-              }, 2500);
-            }}
-            onTouchCancel={() => {
-              setTimeout(() => {
-                isHoveredRef.current = false;
-              }, 2000);
-            }}
-            className="flex items-center gap-4 sm:gap-5 overflow-x-auto pb-4 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
+            onTouchEnd={() => setTimeout(() => (isHoveredRef.current = false), 2500)}
+            onTouchCancel={() => setTimeout(() => (isHoveredRef.current = false), 2000)}
+            className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousGallery.map((item) => (
               <div
                 key={item.uniqueKey}
                 onClick={() => setSelectedItemIndex(item.originalIndex)}
-                className="group relative shrink-0 w-[270px] sm:w-[340px] aspect-16/11 overflow-hidden rounded-2xl bg-[#EDE2D8] cursor-pointer border border-stone-200/80 shadow-xs hover:shadow-xl transition-all duration-500"
+                className="group flex-none w-[240px] sm:w-[270px] cursor-pointer"
               >
-                <Image
-                  src={item.image}
-                  alt="PlanRoot Resort & Villa Gallery photograph"
-                  fill
-                  sizes="(max-width: 640px) 280px, 350px"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
+                <div className="relative aspect-[4/3] w-full rounded-[14px] overflow-hidden bg-[#E4DACC]">
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="280px"
+                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-104"
+                  />
+                </div>
+                <div className="pt-2">
+                  <p className="text-[14px] font-medium text-[#1A1614] line-clamp-1 group-hover:underline">
+                    {item.title}
+                  </p>
+                  <p className="text-[12px] text-[#4A443E] line-clamp-1">{item.location}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* View All Button at the bottom of the section */}
-        <div className="mt-10 sm:mt-12 flex justify-center">
+        {/* View All Mobile Button */}
+        <div className="mt-4 sm:hidden">
           <Link
             href="/stays"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-stone-300 hover:border-black bg-white hover:bg-[#110D0E] text-stone-800 hover:text-white text-xs sm:text-sm font-semibold tracking-wider uppercase transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#610D13] underline underline-offset-4"
           >
-            <span>View All Photos</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>View all properties</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </div>
 
-      {/* Pure & Minimal Lightbox Modal */}
+      {/* Lightbox Modal */}
       {activeItem && selectedItemIndex !== null && (
         <div
           role="dialog"
           aria-modal="true"
           onClick={() => setSelectedItemIndex(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/95 backdrop-blur-md animate-fadeIn"
+          className="fixed inset-0 z-50 bg-[#1A1614]/88 backdrop-blur-xs flex items-center justify-center p-4"
         >
-          {/* Close Button */}
-          <button
-            onClick={() => setSelectedItemIndex(null)}
-            aria-label="Close Lightbox"
-            className="absolute top-5 right-5 z-30 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {/* Left Arrow Button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedItemIndex((prev) =>
-                prev !== null ? (prev > 0 ? prev - 1 : GALLERY_ITEMS.length - 1) : null
-              );
-            }}
-            aria-label="Previous Image"
-            className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
-          >
-            <ChevronLeft className="w-6 h-6" />
-          </button>
-
-          {/* Right Arrow Button */}
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setSelectedItemIndex((prev) =>
-                prev !== null ? (prev < GALLERY_ITEMS.length - 1 ? prev + 1 : 0) : null
-              );
-            }}
-            aria-label="Next Image"
-            className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition-all cursor-pointer shadow-lg"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
-
-          {/* Lightbox Image Container */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full flex flex-col items-center"
+            className="relative max-w-4xl w-full bg-[#FBF7F2] rounded-[16px] overflow-hidden border border-[#E4DACC] shadow-2xl"
           >
-            <div className="relative w-full h-[70vh] sm:h-[80vh] rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setSelectedItemIndex(null)}
+              aria-label="Close gallery view"
+              className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-[#1A1614]/75 hover:bg-[#1A1614] text-[#FBF7F2] flex items-center justify-center cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
+
+            <div className="relative aspect-[16/10] w-full bg-[#E4DACC]">
               <Image
                 src={activeItem.image}
-                alt="PlanRoot Resort & Villa Gallery photograph"
+                alt={activeItem.title}
                 fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-contain"
+                sizes="900px"
+                className="object-cover"
               />
             </div>
 
-            {/* Understated Minimal Image Counter */}
-            <div className="mt-3 text-stone-400 text-xs font-medium tracking-widest">
-              {selectedItemIndex + 1} / {GALLERY_ITEMS.length}
+            <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#610D13]">
+                  {activeItem.category} &middot; {activeItem.location}
+                </p>
+                <h3 className="text-lg font-medium text-[#1A1614] mt-0.5">{activeItem.title}</h3>
+                <p className="text-xs text-[#4A443E] mt-1">{activeItem.caption}</p>
+              </div>
+
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedItemIndex(
+                      selectedItemIndex > 0 ? selectedItemIndex - 1 : GALLERY_ITEMS.length - 1
+                    )
+                  }
+                  className="w-9 h-9 rounded-[10px] border border-[#DED5C9] flex items-center justify-center text-[#1A1614] hover:border-[#1A1614] cursor-pointer"
+                  aria-label="Previous photo"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setSelectedItemIndex(
+                      selectedItemIndex < GALLERY_ITEMS.length - 1 ? selectedItemIndex + 1 : 0
+                    )
+                  }
+                  className="w-9 h-9 rounded-[10px] border border-[#DED5C9] flex items-center justify-center text-[#1A1614] hover:border-[#1A1614] cursor-pointer"
+                  aria-label="Next photo"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

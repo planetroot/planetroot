@@ -284,17 +284,17 @@ export default function EnquiryForm({
 
   return (
     <div
-      className={`bg-white border border-stone-200/90 rounded-3xl p-6 sm:p-9 lg:p-10 shadow-xl shadow-stone-200/40 relative ${className}`}
+      className={`bg-[#FFFDFA] border border-[#E4DACC] rounded-[16px] p-6 sm:p-8 lg:p-9 relative ${className}`}
     >
       {/* Form Header */}
-      <div className="mb-8">
-        <p className="text-[10px] sm:text-[11px] font-semibold tracking-[0.25em] uppercase text-stone-400 mb-1.5">
-          BESPOKE RESERVATIONS
+      <div className="mb-7">
+        <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#610D13] mb-1.5">
+          Trip Enquiry
         </p>
-        <h3 className="text-2xl sm:text-3xl font-sans font-light text-[#181415] tracking-tight">
+        <h3 className="text-2xl sm:text-[26px] font-light text-[#1A1614] tracking-[-0.03em]">
           {formTitle}
         </h3>
-        <p className="mt-2 text-xs sm:text-sm text-stone-500 font-light leading-relaxed font-sans">
+        <p className="mt-1.5 text-[13px] text-[#4A443E] font-normal leading-relaxed">
           {formSubtitle}
         </p>
       </div>

@@ -1,71 +1,175 @@
 "use client";
 
+import { useState } from "react";
+import { useEnquiryModal } from "@/context/EnquiryModalContext";
+
 const PILLARS = [
   {
     index: "01",
-    title: "Personally Inspected Stays",
-    subtitle: "Verified Quality & Privacy",
+    title: "Inspected properties",
     description:
-      "We visit and certify every partner resort, private pool villa, and houseboat to confirm hygiene, scenic views, and hospitality standards.",
+      "Every featured resort, private villa, and budget stay is checked for room hygiene, views, and host reliability.",
   },
   {
     index: "02",
-    title: "Dedicated Private Chauffeurs",
-    subtitle: "Comfortable Transfers",
+    title: "Private vehicles & drivers",
     description:
-      "Travel in sanitized, well-maintained air-conditioned vehicles with experienced local drivers who know every scenic route and viewpoint.",
+      "Clean air-conditioned vehicles with experienced regional drivers who know hill routes, viewpoints, and timing.",
   },
   {
     index: "03",
-    title: "Direct Partner Pricing",
-    subtitle: "Transparent Rates",
+    title: "Direct partner tariffs",
     description:
-      "Direct contracts with properties and local logistics partners allow us to provide clear, itemized rates with zero hidden markups.",
+      "Contracted property rates mean clear itemized quotes upfront—whether for pool villas or budget cottages.",
   },
   {
     index: "04",
-    title: "Direct WhatsApp Support",
-    subtitle: "24/7 Dedicated Assistance",
+    title: "Dedicated WhatsApp desk",
     description:
-      "Work directly with an experienced trip planner who helps coordinate your itinerary and remains reachable throughout your journey.",
+      "Speak directly with the coordinator managing your dates, room categories, and on-trip assistance.",
+  },
+];
+
+const DIRECTORY_TABS = [
+  {
+    id: "resorts",
+    label: "Featured Resorts",
+    items: [
+      { place: "Wayanad", meta: "Pool villas & forest retreats" },
+      { place: "Munnar", meta: "Tea estate bungalows" },
+      { place: "Alleppey", meta: "Backwater heritage villas" },
+      { place: "Goa", meta: "Coastal & boutique villas" },
+      { place: "Kumarakom", meta: "Lakefront suites" },
+      { place: "Thekkady", meta: "Spice reserve lodges" },
+      { place: "Coorg", meta: "Coffee plantation villas" },
+      { place: "Vagamon", meta: "Private hillside chalets" },
+      { place: "Kovalam", meta: "Cliffside sea stays" },
+      { place: "Kashmir", meta: "Dal Lake & Gulmarg stays" },
+    ],
+  },
+  {
+    id: "budget",
+    label: "Budget Resorts",
+    items: [
+      { place: "Wayanad", meta: "Plantation cottages from ₹3,800" },
+      { place: "Munnar", meta: "Cardamom valley stays from ₹3,500" },
+      { place: "Manali", meta: "Alpine timber cabins from ₹4,200" },
+      { place: "Goa", meta: "South Goa patio rooms from ₹4,800" },
+      { place: "Vagamon", meta: "Meadow cottages" },
+      { place: "Thekkady", meta: "Family hillside rooms" },
+      { place: "Kodaikanal", meta: "Cozy forest cabins" },
+      { place: "Ooty", meta: "Garden hill stays" },
+      { place: "Coorg", meta: "Budget coffee estates" },
+      { place: "Varkala", meta: "Cliff-walk boutique rooms" },
+    ],
+  },
+  {
+    id: "domestic",
+    label: "Domestic Tours",
+    items: [
+      { place: "Kerala Circuit", meta: "Munnar, Thekkady & Alleppey" },
+      { place: "Kashmir", meta: "Srinagar, Gulmarg & Pahalgam" },
+      { place: "Manali & Kullu", meta: "Atal Tunnel & alpine valleys" },
+      { place: "Rajasthan", meta: "Jaipur, Udaipur & Jodhpur" },
+      { place: "Goa", meta: "Coastal stays & private transfers" },
+      { place: "Wayanad", meta: "Weekend rainforest escapes" },
+      { place: "Himachal", meta: "Shimla & Manali road trips" },
+      { place: "Golden Triangle", meta: "Delhi, Agra & Jaipur" },
+      { place: "Andaman", meta: "Beach & island circuits" },
+      { place: "Northeast", meta: "Custom family itineraries" },
+    ],
+  },
+  {
+    id: "international",
+    label: "International",
+    items: [
+      { place: "Dubai", meta: "Palm Jumeirah & desert stays" },
+      { place: "Maldives", meta: "Overwater & beach pool villas" },
+      { place: "Bali", meta: "Ubud jungle pools & Uluwatu" },
+      { place: "Thailand", meta: "Phuket, Krabi & Koh Samui" },
+      { place: "Vietnam", meta: "Ha Long Bay & Hoi An" },
+      { place: "Singapore", meta: "Family city & resort stays" },
+      { place: "Sri Lanka", meta: "Tea country & coastal villas" },
+      { place: "Malaysia", meta: "Langkawi & Kuala Lumpur" },
+      { place: "Malaysia & Singapore", meta: "Twin-country itineraries" },
+      { place: "Custom Global", meta: "Tailored route planning" },
+    ],
   },
 ];
 
 export default function WhyChooseSection() {
-  return (
-    <section id="why-choose-section" className="py-20 sm:py-24 bg-[#110D0E] text-white relative overflow-hidden reveal-on-scroll">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-light tracking-tight text-white">
-            Why Travel With <span className="font-semibold text-white">PlanRoot</span>
-          </h2>
-        </div>
+  const [activeTab, setActiveTab] = useState("resorts");
+  const { openEnquiryModal } = useEnquiryModal();
+  const currentTab = DIRECTORY_TABS.find((t) => t.id === activeTab) || DIRECTORY_TABS[0];
 
-        {/* 4-Pillar Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+  return (
+    <section
+      id="why-choose-section"
+      className="py-12 sm:py-16 bg-[#F2EDE6] text-[#1A1614] border-t border-[#1A1614]/13"
+    >
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Top 4 Standards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-12 mb-12 border-b border-[#1A1614]/13">
           {PILLARS.map((pillar) => (
-            <div
-              key={pillar.index}
-              className="relative bg-white/[0.03] border border-[#E2BC84]/15 rounded-2xl p-7 sm:p-8 backdrop-blur-sm transition-all duration-300 hover:border-[#E2BC84]/40 hover:bg-[#610D13]/20"
-            >
-              <span className="font-mono text-2xl font-medium text-[#E2BC84] block mb-4">
+            <div key={pillar.index} className="space-y-2">
+              <span className="text-[11px] font-semibold tracking-[0.16em] text-[#610D13] block">
                 {pillar.index}
               </span>
-
-              <h3 className="text-lg sm:text-xl font-medium text-white mb-1">
-                {pillar.title}
-              </h3>
-
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[#B87D3B] mb-3">
-                {pillar.subtitle}
-              </p>
-
-              <p className="text-xs sm:text-sm text-stone-300 font-light leading-relaxed">
-                {pillar.description}
-              </p>
+              <h3 className="text-[16px] font-medium text-[#1A1614]">{pillar.title}</h3>
+              <p className="text-[13px] text-[#4A443E] leading-relaxed">{pillar.description}</p>
             </div>
           ))}
+        </div>
+
+        {/* Kamaraa "Plan your next trip / Stays & tours by type" Tabbed Directory */}
+        <div>
+          <p className="text-[13px] text-[#4A443E]">Plan your next trip</p>
+          <h2 className="text-[26px] sm:text-[30px] font-light tracking-[-0.03em] text-[#1A1614] leading-tight mt-0.5 mb-6">
+            Stays &amp; circuits by destination
+          </h2>
+
+          {/* Underline Tabs */}
+          <div className="flex items-center gap-6 overflow-x-auto border-b border-[#1A1614]/13 mb-8 no-scrollbar">
+            {DIRECTORY_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`py-3 text-[13px] font-medium whitespace-nowrap cursor-pointer border-b-2 transition-colors ${
+                    isActive
+                      ? "border-[#1A1614] text-[#1A1614]"
+                      : "border-transparent text-[#4A443E] hover:text-[#1A1614]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* 5-Column Directory Link Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-y-5 gap-x-6">
+            {currentTab.items.map((item) => (
+              <button
+                key={item.place}
+                type="button"
+                onClick={() =>
+                  openEnquiryModal({
+                    destination: item.place,
+                    stayType: currentTab.label,
+                  })
+                }
+                className="group text-left cursor-pointer"
+              >
+                <span className="block text-[14px] font-medium text-[#1A1614] group-hover:text-[#610D13] group-hover:underline underline-offset-3">
+                  {item.place}
+                </span>
+                <span className="block text-[12px] text-[#4A443E] mt-0.5">{item.meta}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>
