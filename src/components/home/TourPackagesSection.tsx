@@ -51,7 +51,7 @@ export default function TourPackagesSection() {
   return (
     <section
       id="packages-section"
-      className="py-12 sm:py-16 bg-[#FBF7F2] text-[#1A1614] border-t border-[#1A1614]/10"
+      className="py-12 sm:py-16 bg-[#F2EDE6] text-[#1A1614] border-t border-[#1A1614]/10"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Kamaraa Two-Line Header + Right Link */}
@@ -170,7 +170,7 @@ export default function TourPackagesSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-[#FBF7F2] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
+            className="relative bg-[#F2EDE6] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
           >
             <button
               onClick={() => setSelectedPackage(null)}
@@ -191,7 +191,7 @@ export default function TourPackagesSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/85 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-[#FBF7F2]">
-                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#FBF7F2] rounded-[7px] text-[#610D13]">
+                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#F2EDE6] rounded-[7px] text-[#610D13]">
                   {selectedPackage.category} &middot; {selectedPackage.duration}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-light tracking-[-0.025em] text-[#FBF7F2] mt-2">

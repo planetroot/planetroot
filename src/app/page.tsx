@@ -11,7 +11,7 @@ import HomeEnquirySection from "@/components/home/HomeEnquirySection";
 
 export default function HomePage() {
   return (
-    <div className="bg-[#FBF7F2] text-[#1A1614]">
+    <div className="bg-[#F2EDE6] text-[#1A1614]">
       {/* 1. Editorial Photo Hero + Integrated Finder & Category Strip */}
       <HeroSection />
 

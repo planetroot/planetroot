@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-[#FBF7F2] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-[#F2EDE6] min-h-screen">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
         <div className="text-center max-w-3xl mx-auto">

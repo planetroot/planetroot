@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function Loading() {
   return (
-    <div className="fixed inset-0 z-50 bg-[#FBF7F2] flex flex-col items-center justify-center pointer-events-none select-none">
+    <div className="fixed inset-0 z-50 bg-[#F2EDE6] flex flex-col items-center justify-center pointer-events-none select-none">
       <div className="relative flex flex-col items-center justify-center animate-logo-reveal">
         <Image
           src="/images/planroot-logo.png"

@@ -25,7 +25,7 @@ export default function InitialLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#FBF7F2] flex flex-col items-center justify-center transition-opacity duration-300 ease-out pointer-events-none select-none ${
+      className={`fixed inset-0 z-[100] bg-[#F2EDE6] flex flex-col items-center justify-center transition-opacity duration-300 ease-out pointer-events-none select-none ${
         phase === "fading" ? "opacity-0" : "opacity-100"
       }`}
       aria-hidden="true"

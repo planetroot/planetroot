@@ -54,7 +54,7 @@ export default function BudgetResortsSection() {
   return (
     <section
       id="budget-resorts-section"
-      className="py-10 sm:py-14 bg-[#FBF7F2] border-t border-[#1A1614]/10"
+      className="py-10 sm:py-14 bg-[#F2EDE6] border-t border-[#1A1614]/10"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Kamaraa Two-Line Section Header */}
@@ -77,7 +77,7 @@ export default function BudgetResortsSection() {
               <button
                 type="button"
                 onClick={() => scrollByStep("left", 280)}
-                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll left"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -85,7 +85,7 @@ export default function BudgetResortsSection() {
               <button
                 type="button"
                 onClick={() => scrollByStep("right", 280)}
-                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll right"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -120,7 +120,7 @@ export default function BudgetResortsSection() {
                       sizes="260px"
                       className="object-cover transition-transform duration-500 ease-out group-hover:scale-104"
                     />
-                    <span className="absolute top-2.5 left-2.5 z-10 rounded-[7px] bg-[#FBF7F2]/94 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#610D13]">
+                    <span className="absolute top-2.5 left-2.5 z-10 rounded-[7px] bg-[#F2EDE6]/94 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#610D13]">
                       Budget stay
                     </span>
                   </div>
@@ -164,7 +164,7 @@ export default function BudgetResortsSection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative bg-[#FBF7F2] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
+            className="relative bg-[#F2EDE6] rounded-[16px] max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#E4DACC]"
           >
             <button
               onClick={() => setSelectedResort(null)}
@@ -185,7 +185,7 @@ export default function BudgetResortsSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/85 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 text-[#FBF7F2]">
-                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#FBF7F2] rounded-[7px] text-[#610D13]">
+                <span className="inline-block text-[10px] font-semibold uppercase tracking-[0.14em] px-2.5 py-1 bg-[#F2EDE6] rounded-[7px] text-[#610D13]">
                   {selectedResort.category || "Budget Resort"}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-light tracking-[-0.025em] text-[#FBF7F2] mt-2">

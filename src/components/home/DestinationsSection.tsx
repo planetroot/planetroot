@@ -56,7 +56,7 @@ export default function DestinationsSection() {
   if (displayList.length === 0) return null;
 
   return (
-    <section id="destinations-section" className="py-10 sm:py-14 bg-[#FBF7F2]">
+    <section id="destinations-section" className="py-10 sm:py-14 bg-[#F2EDE6]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Kamaraa Two-Line Header */}
         <div className="flex items-end justify-between mb-6 gap-4">
@@ -72,7 +72,7 @@ export default function DestinationsSection() {
               type="button"
               onClick={() => scrollByStep("left", 260)}
               aria-label="Scroll left"
-              className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+              className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -80,7 +80,7 @@ export default function DestinationsSection() {
               type="button"
               onClick={() => scrollByStep("right", 260)}
               aria-label="Scroll right"
-              className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+              className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

@@ -10,7 +10,7 @@ export default function AboutSection() {
   return (
     <section
       id="about-section"
-      className="py-14 sm:py-20 bg-[#FBF7F2] text-[#1A1614] border-t border-[#1A1614]/13"
+      className="py-14 sm:py-20 bg-[#F2EDE6] text-[#1A1614] border-t border-[#1A1614]/13"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

@@ -91,9 +91,13 @@ export default function Navbar() {
     }
   };
 
+  if (pathname === "/admin/login") {
+    return null;
+  }
+
   return (
     <>
-      <header className="sticky top-0 left-0 right-0 z-40 h-[72px] sm:h-[76px] bg-[#FBF7F2]/96 backdrop-blur-md border-b border-[#1A1614]/13 text-[#1A1614] flex items-center">
+      <header className="sticky top-0 left-0 right-0 z-40 h-[72px] sm:h-[76px] bg-[#F2EDE6]/96 backdrop-blur-md border-b border-[#1A1614]/13 text-[#1A1614] flex items-center">
         <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex items-center justify-between gap-4">
             {/* Left Group: Brand Logo + Inline Navigation Links */}
@@ -116,19 +120,15 @@ export default function Navbar() {
               <nav className="hidden lg:flex items-center gap-1">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeSection === link.targetId;
-                  if (pathname === "/admin/login") {
-    return null;
-  }
-
-  return (
+                  return (
                     <Link
                       key={link.label}
                       href={link.href}
                       onClick={(e) => handleNavClick(e, link.targetId)}
                       className={`text-[14px] font-medium px-3 py-2 rounded-[10px] transition-colors cursor-pointer whitespace-nowrap ${
                         isActive
-                          ? "bg-[#F2EDE6] text-[#610D13]"
-                          : "text-[#1A1614] hover:bg-[#F2EDE6]"
+                          ? "bg-[#E6DFD4] text-[#610D13]"
+                          : "text-[#1A1614] hover:bg-[#E6DFD4]/75"
                       }`}
                     >
                       {link.label}
@@ -144,7 +144,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[14px] font-medium text-[#1A1614] hover:text-[#610D13] px-2.5 py-2 rounded-[10px] hover:bg-[#F2EDE6] transition-colors cursor-pointer"
+                className="text-[14px] font-medium text-[#1A1614] hover:text-[#610D13] px-2.5 py-2 rounded-[10px] hover:bg-[#E6DFD4]/75 transition-colors cursor-pointer"
               >
                 WhatsApp desk
               </a>
@@ -152,7 +152,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => openEnquiryModal({})}
-                className="h-[44px] pl-4 pr-1.5 rounded-[12px] bg-[#FBF7F2] border border-[#DED5C9] hover:border-[#1A1614]/35 text-[#1A1614] text-[13px] font-medium inline-flex items-center gap-3 transition-colors cursor-pointer"
+                className="h-[44px] pl-4 pr-1.5 rounded-[12px] bg-[#FFFDFA] border border-[#DED5C9] hover:border-[#1A1614]/35 text-[#1A1614] text-[13px] font-medium inline-flex items-center gap-3 transition-colors cursor-pointer"
               >
                 <span>For Enquiry</span>
                 <span className="w-8 h-8 rounded-[8px] bg-[#610D13] text-[#FBF7F2] flex items-center justify-center">
@@ -167,7 +167,7 @@ export default function Navbar() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-9 px-3 rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] text-[#1A1614] text-xs font-medium inline-flex items-center gap-1.5"
+                className="h-9 px-3 rounded-[10px] border border-[#DED5C9] bg-[#FFFDFA] text-[#1A1614] text-xs font-medium inline-flex items-center gap-1.5"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
                 <span>WhatsApp</span>
@@ -176,7 +176,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="h-9 w-9 rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] text-[#1A1614] inline-flex items-center justify-center hover:bg-[#F2EDE6] transition-colors cursor-pointer"
+                className="h-9 w-9 rounded-[10px] border border-[#DED5C9] bg-[#FFFDFA] text-[#1A1614] inline-flex items-center justify-center hover:bg-[#E6DFD4] transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -189,7 +189,7 @@ export default function Navbar() {
 
       {/* Mobile Slide-out Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#FBF7F2] text-[#1A1614] min-h-[100dvh]">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col bg-[#F2EDE6] text-[#1A1614] min-h-[100dvh]">
           <div className="flex items-center justify-between px-4 h-[72px] border-b border-[#1A1614]/13">
             <Link
               href="/"
@@ -207,7 +207,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="h-9 w-9 rounded-[10px] border border-[#DED5C9] text-[#1A1614] inline-flex items-center justify-center cursor-pointer"
+              className="h-9 w-9 rounded-[10px] border border-[#DED5C9] bg-[#FFFDFA] text-[#1A1614] inline-flex items-center justify-center cursor-pointer"
               aria-label="Close menu"
             >
               <X className="w-4 h-4" />
@@ -217,19 +217,15 @@ export default function Navbar() {
           <nav className="flex-1 overflow-y-auto px-5 py-6 space-y-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.targetId;
-              if (pathname === "/admin/login") {
-    return null;
-  }
-
-  return (
+              return (
                 <Link
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.targetId)}
                   className={`block text-[15px] font-medium px-3.5 py-3 rounded-[10px] transition-colors ${
                     isActive
-                      ? "bg-[#F2EDE6] text-[#610D13]"
-                      : "text-[#1A1614] hover:bg-[#F2EDE6]"
+                      ? "bg-[#E6DFD4] text-[#610D13]"
+                      : "text-[#1A1614] hover:bg-[#E6DFD4]/75"
                   }`}
                 >
                   {link.label}

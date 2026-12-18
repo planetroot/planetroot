@@ -44,7 +44,7 @@ export default function ResortGallerySection() {
   return (
     <section
       id="resort-gallery-section"
-      className="py-10 sm:py-14 bg-[#FBF7F2] border-t border-[#1A1614]/10 overflow-hidden"
+      className="py-10 sm:py-14 bg-[#F2EDE6] border-t border-[#1A1614]/10 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Kamaraa Two-Line Header */}
@@ -68,7 +68,7 @@ export default function ResortGallerySection() {
                 type="button"
                 onClick={() => scrollByStep("left", 320)}
                 aria-label="Scroll left"
-                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -76,7 +76,7 @@ export default function ResortGallerySection() {
                 type="button"
                 onClick={() => scrollByStep("right", 320)}
                 aria-label="Scroll right"
-                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
+                className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#F2EDE6] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -139,7 +139,7 @@ export default function ResortGallerySection() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-[#FBF7F2] rounded-[16px] overflow-hidden border border-[#E4DACC] shadow-2xl"
+            className="relative max-w-4xl w-full bg-[#F2EDE6] rounded-[16px] overflow-hidden border border-[#E4DACC] shadow-2xl"
           >
             <button
               type="button"

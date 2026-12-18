@@ -9,7 +9,7 @@
 @layer base {
   :root {
     /* Kamaraa Editorial Paper & Canvas + PlanRoot Signature Burgundy */
-    --color-paper: #FBF7F2;
+    --color-paper: #F2EDE6;
     --color-canvas: #F2EDE6;
     --color-card: #FFFDFA;
     --color-sand: #EFE6D9;
@@ -26,7 +26,7 @@
     --color-gold-pale: #F6EFE6;
 
     /* Editorial Paper & Surface Tokens */
-    --color-ivory: #FBF7F2;
+    --color-ivory: #F2EDE6;
     --color-cream: #F2EDE6;
     --color-cream-dark: #E4DACC;
 
@@ -44,7 +44,7 @@
   html {
     scroll-behavior: smooth;
     color: var(--color-charcoal);
-    background-color: #FBF7F2;
+    background-color: #F2EDE6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -54,7 +54,7 @@
   }
 
   body {
-    background-color: #FBF7F2;
+    background-color: #F2EDE6;
     color: var(--color-charcoal);
     min-height: 100vh;
     overflow-x: clip;

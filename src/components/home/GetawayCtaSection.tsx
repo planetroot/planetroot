@@ -10,7 +10,7 @@ export default function GetawayCtaSection() {
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
   return (
-    <section className="py-10 sm:py-14 bg-[#FBF7F2]">
+    <section className="py-10 sm:py-14 bg-[#F2EDE6]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Kamaraa Signature Split Dark Card Banner */}
         <div className="rounded-[14px] overflow-hidden bg-[#1A1614] grid grid-cols-1 lg:grid-cols-12">
@@ -32,7 +32,7 @@ export default function GetawayCtaSection() {
               <button
                 type="button"
                 onClick={() => openEnquiryModal({ destination: "Custom Itinerary" })}
-                className="h-[44px] px-5 rounded-[10px] bg-[#FBF7F2] hover:bg-white text-[#1A1614] hover:text-[#610D13] text-[13px] font-semibold transition-colors cursor-pointer"
+                className="h-[44px] px-5 rounded-[10px] bg-[#FFFDFA] hover:bg-white text-[#1A1614] hover:text-[#610D13] text-[13px] font-semibold transition-colors cursor-pointer"
               >
                 Plan your trip
               </button>

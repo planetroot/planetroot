@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-[#FBF7F2] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-[#F2EDE6] min-h-screen">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
           <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#B87D3B] block mb-2">

@@ -101,7 +101,7 @@ function AdminLoginForm() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
-              className="w-full h-11 px-3.5 rounded-[10px] border border-[#E4DACC] bg-[#FBF7F2] text-[14px] text-[#1A1614] placeholder:text-[#8C857D] focus:bg-[#FFFDFA] focus:border-[#610D13] outline-hidden transition-colors"
+              className="w-full h-11 px-3.5 rounded-[10px] border border-[#E4DACC] bg-[#F2EDE6] text-[14px] text-[#1A1614] placeholder:text-[#8C857D] focus:bg-[#FFFDFA] focus:border-[#610D13] outline-hidden transition-colors"
             />
           </div>
 
@@ -121,7 +121,7 @@ function AdminLoginForm() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full h-11 pl-3.5 pr-10 rounded-[10px] border border-[#E4DACC] bg-[#FBF7F2] text-[14px] text-[#1A1614] placeholder:text-[#8C857D] focus:bg-[#FFFDFA] focus:border-[#610D13] outline-hidden transition-colors"
+                className="w-full h-11 pl-3.5 pr-10 rounded-[10px] border border-[#E4DACC] bg-[#F2EDE6] text-[14px] text-[#1A1614] placeholder:text-[#8C857D] focus:bg-[#FFFDFA] focus:border-[#610D13] outline-hidden transition-colors"
               />
               <button
                 type="button"
@@ -159,7 +159,7 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen min-h-[100dvh] bg-[#FBF7F2] text-[#1A1614] flex items-center justify-center px-4 py-10">
+    <div className="min-h-screen min-h-[100dvh] bg-[#F2EDE6] text-[#1A1614] flex items-center justify-center px-4 py-10">
       <Suspense fallback={<div className="w-full max-w-[380px] h-[360px]" />}>
         <AdminLoginForm />
       </Suspense>

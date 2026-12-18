@@ -526,7 +526,7 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FBF7F2] text-[#1A1614] pt-8 sm:pt-10 pb-20">
+    <div className="min-h-screen bg-[#F2EDE6] text-[#1A1614] pt-8 sm:pt-10 pb-20">
       {/* Toast Notification */}
       {notification && (
         <div

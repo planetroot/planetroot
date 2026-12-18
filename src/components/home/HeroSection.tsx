@@ -121,7 +121,7 @@ export default function HeroSection() {
   const current = HERO_SLIDES[activeSlide];
 
   return (
-    <section id="home" className="bg-[#FBF7F2] text-[#1A1614]">
+    <section id="home" className="bg-[#F2EDE6] text-[#1A1614]">
       {/* Rounded Full-Bleed Editorial Photo Showcase (Kamaraa Style) */}
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pt-4 sm:pt-6">
         <div className="relative h-[430px] sm:h-[490px] w-full rounded-[16px] overflow-hidden bg-[#1A1614]">
@@ -155,7 +155,7 @@ export default function HeroSection() {
           {/* Bottom-Left Slide Editorial Copy */}
           <div className="relative z-10 h-full flex flex-col justify-end px-5 sm:px-10 lg:px-12 pb-24 sm:pb-28">
             <div className="max-w-2xl">
-              <span className="inline-block rounded-[8px] bg-[#FBF7F2] px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#610D13] mb-3">
+              <span className="inline-block rounded-[8px] bg-[#FFFDFA] px-2.5 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#610D13] mb-3">
                 {current.tag}
               </span>
 
@@ -188,8 +188,8 @@ export default function HeroSection() {
                 aria-label={`View slide ${idx + 1}`}
                 className={`h-[4px] rounded-full transition-all duration-300 cursor-pointer ${
                   idx === activeSlide
-                    ? "w-[22px] bg-[#FBF7F2]"
-                    : "w-[8px] bg-[#FBF7F2]/55 hover:bg-[#FBF7F2]/80"
+                    ? "w-[22px] bg-[#FFFDFA]"
+                    : "w-[8px] bg-[#FFFDFA]/55 hover:bg-[#FFFDFA]/80"
                 }`}
               />
             ))}
@@ -198,7 +198,7 @@ export default function HeroSection() {
           {/* Floating Finder Bar — Desktop & Tablet */}
           <form
             onSubmit={handleFinderSubmit}
-            className="hidden md:flex absolute left-6 right-6 bottom-5 z-20 max-w-[960px] mx-auto bg-[#FBF7F2] rounded-[14px] shadow-[0_14px_38px_rgba(20,16,14,0.24)] border border-[#1A1614]/10 p-1.5 items-center"
+            className="hidden md:flex absolute left-6 right-6 bottom-5 z-20 max-w-[960px] mx-auto bg-[#FFFDFA] rounded-[14px] shadow-[0_14px_38px_rgba(20,16,14,0.24)] border border-[#1A1614]/10 p-1.5 items-center"
           >
             <div className="flex-1 grid grid-cols-3 divide-x divide-[#1A1614]/13">
               {/* WHERE */}
@@ -269,7 +269,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={() => openEnquiryModal({})}
-              className="w-full h-[56px] px-3 rounded-[14px] bg-[#FBF7F2] shadow-lg border border-[#1A1614]/10 flex items-center gap-3 text-left cursor-pointer"
+              className="w-full h-[56px] px-3 rounded-[14px] bg-[#FFFDFA] shadow-lg border border-[#1A1614]/10 flex items-center gap-3 text-left cursor-pointer"
             >
               <span className="w-9 h-9 rounded-[10px] bg-[#610D13] text-[#FBF7F2] flex items-center justify-center shrink-0">
                 <Search className="w-4 h-4" />

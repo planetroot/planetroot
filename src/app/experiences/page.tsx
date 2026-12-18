@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ExperiencesPage() {
   return (
-    <div className="pt-10 sm:pt-14 pb-20 bg-[#FBF7F2] text-[#1A1614] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-[#F2EDE6] text-[#1A1614] min-h-screen">
       {/* Header Banner */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14">
         <div className="text-center max-w-3xl mx-auto">
@@ -49,7 +49,7 @@ export default function ExperiencesPage() {
                     className="object-cover transition-transform duration-700 hover:scale-105"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="text-[10px] font-semibold tracking-widest uppercase px-3 py-1 rounded-[7px] bg-[#FBF7F2]/95 text-[#610D13]">
+                    <span className="text-[10px] font-semibold tracking-widest uppercase px-3 py-1 rounded-[7px] bg-[#F2EDE6]/95 text-[#610D13]">
                       {exp.feeling}
                     </span>
                   </div>
