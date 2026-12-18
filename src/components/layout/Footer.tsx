@@ -2,11 +2,17 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { SITE_CONFIG, createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
 
 export default function Footer() {
+  const pathname = usePathname();
   const currentYear = 2026;
+
+  if (pathname === "/admin/login") {
+    return null;
+  }
 
   return (
     <footer className="bg-[#F2EDE6] text-[#1A1614] border-t border-[#1A1614]/13 pt-14 pb-10">

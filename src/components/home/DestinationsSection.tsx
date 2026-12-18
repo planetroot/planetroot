@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DESTINATIONS, Destination } from "@/data/destinations";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { subscribeExpressSync } from "@/lib/express-sync";
+import { useSmoothCarousel } from "@/lib/use-smooth-carousel";
 
 const DEST_LABELS: Record<string, string> = {
   kerala: "Backwaters & Hills",
@@ -20,8 +21,6 @@ const DEST_LABELS: Record<string, string> = {
 
 export default function DestinationsSection() {
   const [destinations, setDestinations] = useState<Destination[]>(DESTINATIONS);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
 
   const fetchLatestDestinations = useCallback(() => {
@@ -43,62 +42,10 @@ export default function DestinationsSection() {
   const activeDestinations = destinations.filter((d) => d.featured !== false);
   const displayList = activeDestinations.length > 0 ? activeDestinations : destinations;
 
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || displayList.length === 0) return;
-
-    let animId: number;
-    let lastTime = performance.now();
-    let carry = 0;
-
-    const tick = (now: number) => {
-      const delta = Math.min(now - lastTime, 50);
-      lastTime = now;
-
-      if (!isHoveredRef.current && el) {
-        carry += delta * 0.042;
-        const step = Math.floor(carry);
-
-        if (step >= 1) {
-          carry -= step;
-          el.scrollLeft += step;
-
-          const firstChild = el.children[0] as HTMLElement | undefined;
-          const secondSetChild = el.children[displayList.length] as HTMLElement | undefined;
-          const loopWidth =
-            firstChild && secondSetChild
-              ? secondSetChild.offsetLeft - firstChild.offsetLeft
-              : el.scrollWidth / 3;
-
-          if (loopWidth > 20) {
-            if (el.scrollLeft >= loopWidth * 2) {
-              el.scrollLeft -= loopWidth;
-            } else if (el.scrollLeft <= 2) {
-              el.scrollLeft += loopWidth;
-            }
-          }
-        }
-      }
-
-      animId = requestAnimationFrame(tick);
-    };
-
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [displayList.length]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      isHoveredRef.current = true;
-      scrollRef.current.scrollBy({
-        left: direction === "left" ? -260 : 260,
-        behavior: "smooth",
-      });
-      setTimeout(() => {
-        isHoveredRef.current = false;
-      }, 3000);
-    }
-  };
+  const { scrollRef, scrollByStep, carouselInteractionProps } = useSmoothCarousel({
+    itemCount: displayList.length,
+    speedPxPerMs: 0.042,
+  });
 
   const continuousDestinations = [
     ...displayList.map((d) => ({ ...d, uniqueKey: `set1-${d.id}` })),
@@ -123,7 +70,7 @@ export default function DestinationsSection() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => handleScroll("left")}
+              onClick={() => scrollByStep("left", 260)}
               aria-label="Scroll left"
               className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
             >
@@ -131,7 +78,7 @@ export default function DestinationsSection() {
             </button>
             <button
               type="button"
-              onClick={() => handleScroll("right")}
+              onClick={() => scrollByStep("right", 260)}
               aria-label="Scroll right"
               className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
             >
@@ -144,11 +91,7 @@ export default function DestinationsSection() {
         <div className="relative overflow-hidden">
           <div
             ref={scrollRef}
-            onMouseEnter={() => (isHoveredRef.current = true)}
-            onMouseLeave={() => (isHoveredRef.current = false)}
-            onTouchStart={() => (isHoveredRef.current = true)}
-            onTouchEnd={() => setTimeout(() => (isHoveredRef.current = false), 2500)}
-            onTouchCancel={() => setTimeout(() => (isHoveredRef.current = false), 2000)}
+            {...carouselInteractionProps}
             className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousDestinations.map((dest) => {

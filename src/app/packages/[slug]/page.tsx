@@ -4,7 +4,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import {
   ArrowLeft,
-  Clock,
   MapPin,
   Check,
   AlertCircle,
@@ -13,7 +12,6 @@ import {
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import { TourTag } from "@/components/common/TourTag";
-import { TourPackage } from "@/data/packages";
 import { getAllPackages, getPackageBySlug } from "@/lib/packages-storage";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { SITE_CONFIG, createWhatsAppUrl } from "@/config/site";
@@ -57,7 +55,7 @@ export default async function PackageDetailPage({ params }: PageProps) {
   const directWhatsAppUrl = createWhatsAppUrl(quickEnquiryText);
 
   return (
-    <div className="pt-24 pb-24 bg-[#FAF8F5]">
+    <div className="pt-8 sm:pt-10 pb-20 bg-[#FBF7F2]">
       {/* Top Back Link */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-6">
         <Link

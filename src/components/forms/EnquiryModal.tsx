@@ -54,6 +54,7 @@ export default function EnquiryModal() {
         </button>
 
         <EnquiryForm
+          key={`${initialData.destination || ""}-${initialData.resortOrProperty || ""}-${initialData.stayType || ""}-${initialData.tripType || ""}-${initialData.budget || ""}`}
           initialDestination={initialData.destination}
           initialResortOrPackage={initialData.resortOrProperty}
           initialStayType={initialData.stayType}

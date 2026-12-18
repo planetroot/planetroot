@@ -18,10 +18,7 @@ import {
   Pencil,
   Compass,
   Calendar,
-  Utensils,
   Car,
-  ShieldCheck,
-  Tag,
   DollarSign,
   FileText,
   RotateCcw,
@@ -187,7 +184,6 @@ export default function PackagesAdmin({
     "Add romantic candlelight dinner with floral bed setup",
     "Extend stay duration or combine connected destinations",
   ]);
-  const [customizationInput, setCustomizationInput] = useState("");
 
   const [cancellationTerms, setCancellationTerms] = useState("Flexible alteration up to 10 days prior to arrival.");
   const [advisoryNotice, setAdvisoryNotice] = useState("");
@@ -195,7 +191,6 @@ export default function PackagesAdmin({
   // Fetch Packages
   const fetchPackages = async () => {
     try {
-      setIsLoading(true);
       const res = await fetch("/api/packages", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
@@ -210,8 +205,23 @@ export default function PackagesAdmin({
   };
 
   useEffect(() => {
-    fetchPackages();
-  }, []);
+    let active = true;
+    fetch("/api/packages", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setPackages(data);
+          onCountChange?.(data.length);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [onCountChange]);
 
   const showNotification = (type: "success" | "error", message: string) => {
     setNotification({ type, message });
@@ -348,8 +358,8 @@ export default function PackagesAdmin({
         setGallery((prev) => [...prev, data.url]);
         showNotification("success", "Image added to gallery!");
       }
-    } catch (err: any) {
-      showNotification("error", err.message || "Upload failed");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Upload failed");
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -382,7 +392,11 @@ export default function PackagesAdmin({
     setDayByDay(updated);
   };
 
-  const handleUpdateDay = (index: number, field: keyof ItineraryDay, value: any) => {
+  const handleUpdateDay = <K extends keyof ItineraryDay>(
+    index: number,
+    field: K,
+    value: ItineraryDay[K]
+  ) => {
     setDayByDay((prev) => {
       const copy = [...prev];
       copy[index] = { ...copy[index], [field]: value };
@@ -470,8 +484,8 @@ export default function PackagesAdmin({
       resetForm();
       await fetchPackages();
       setActiveTab("list");
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to save package");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to save package");
     } finally {
       setIsSubmitting(false);
     }
@@ -497,8 +511,8 @@ export default function PackagesAdmin({
       showNotification("success", `Package "${pkgTitle}" deleted & synced.`);
       if (editingPkgId === id) resetForm();
       await fetchPackages();
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to delete package");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to delete package");
     }
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { Star, CheckCircle, Quote, ArrowRight } from "lucide-react";
+import { Star, CheckCircle, ArrowRight } from "lucide-react";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 
 const REVIEWS = [

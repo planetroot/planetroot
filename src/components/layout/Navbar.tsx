@@ -19,24 +19,25 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [homeActiveSection, setHomeActiveSection] = useState("home");
   const pathname = usePathname();
   const router = useRouter();
   const { openEnquiryModal } = useEnquiryModal();
   const whatsappUrl = createWhatsAppUrl(DEFAULT_WHATSAPP_MESSAGE);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  const activeSection =
+    pathname !== "/"
+      ? pathname.startsWith("/stays")
+        ? "featured-resorts-section"
+        : pathname.startsWith("/packages")
+        ? "packages-section"
+        : pathname.startsWith("/about")
+        ? "about-section"
+        : ""
+      : homeActiveSection;
 
   useEffect(() => {
-    if (pathname !== "/") {
-      if (pathname.startsWith("/stays")) setActiveSection("featured-resorts-section");
-      else if (pathname.startsWith("/packages")) setActiveSection("packages-section");
-      else if (pathname.startsWith("/about")) setActiveSection("about-section");
-      else setActiveSection("");
-      return;
-    }
+    if (pathname !== "/") return;
 
     const handleScroll = () => {
       const scrollPos = window.scrollY + 140;
@@ -52,11 +53,11 @@ export default function Navbar() {
 
       for (let i = sections.length - 1; i >= 0; i--) {
         if (sections[i].top <= scrollPos) {
-          setActiveSection(sections[i].id);
+          setHomeActiveSection(sections[i].id);
           return;
         }
       }
-      setActiveSection("home");
+      setHomeActiveSection("home");
     };
 
     handleScroll();
@@ -115,7 +116,11 @@ export default function Navbar() {
               <nav className="hidden lg:flex items-center gap-1">
                 {NAV_LINKS.map((link) => {
                   const isActive = activeSection === link.targetId;
-                  return (
+                  if (pathname === "/admin/login") {
+    return null;
+  }
+
+  return (
                     <Link
                       key={link.label}
                       href={link.href}
@@ -212,7 +217,11 @@ export default function Navbar() {
           <nav className="flex-1 overflow-y-auto px-5 py-6 space-y-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.targetId;
-              return (
+              if (pathname === "/admin/login") {
+    return null;
+  }
+
+  return (
                 <Link
                   key={link.label}
                   href={link.href}

@@ -109,7 +109,6 @@ export default function DestinationsAdmin({
 
   const fetchDestinations = async () => {
     try {
-      setIsLoading(true);
       const res = await fetch("/api/destinations", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
@@ -124,8 +123,23 @@ export default function DestinationsAdmin({
   };
 
   useEffect(() => {
-    fetchDestinations();
-  }, []);
+    let active = true;
+    fetch("/api/destinations", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data)) {
+          setDestinations(data);
+          onCountChange?.(data.length);
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [onCountChange]);
 
   const showNotification = (type: "success" | "error", message: string) => {
     setNotification({ type, message });
@@ -209,8 +223,8 @@ export default function DestinationsAdmin({
         setGallery((prev) => [...prev, data.url]);
       }
       showNotification("success", "Image uploaded successfully!");
-    } catch (err: any) {
-      showNotification("error", err.message || "Upload failed");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Upload failed");
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -277,8 +291,8 @@ export default function DestinationsAdmin({
       resetForm();
       await fetchDestinations();
       setActiveTab("list");
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to save destination");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to save destination");
     } finally {
       setIsSubmitting(false);
     }
@@ -300,8 +314,8 @@ export default function DestinationsAdmin({
       showNotification("success", `Destination "${destName}" deleted & synced.`);
       if (editingDestId === id) resetForm();
       await fetchDestinations();
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to delete destination");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to delete destination");
     }
   };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, MapPin, X, Check } from "lucide-react";
@@ -9,12 +9,11 @@ import { RESORTS, Resort } from "@/data/resorts";
 import { useEnquiryModal } from "@/context/EnquiryModalContext";
 import { createWhatsAppUrl } from "@/config/site";
 import { subscribeExpressSync } from "@/lib/express-sync";
+import { useSmoothCarousel } from "@/lib/use-smooth-carousel";
 
 export default function ResortDiscoverySection() {
   const [resorts, setResorts] = useState<Resort[]>(RESORTS);
   const [selectedResort, setSelectedResort] = useState<Resort | null>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const isHoveredRef = useRef(false);
   const { openEnquiryModal } = useEnquiryModal();
 
   const fetchLatestResorts = useCallback(() => {
@@ -35,64 +34,10 @@ export default function ResortDiscoverySection() {
 
   const featuredResorts = resorts.filter((r) => r.featured !== false);
 
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || featuredResorts.length === 0) return;
-
-    let animId: number;
-    let lastTime = performance.now();
-    let carry = 0;
-
-    const tick = (now: number) => {
-      const delta = Math.min(now - lastTime, 50);
-      lastTime = now;
-
-      if (!isHoveredRef.current && el) {
-        carry += delta * 0.04;
-        const step = Math.floor(carry);
-
-        if (step >= 1) {
-          carry -= step;
-          el.scrollLeft += step;
-
-          const firstChild = el.children[0] as HTMLElement | undefined;
-          const secondSetChild = el.children[featuredResorts.length] as HTMLElement | undefined;
-          const loopWidth =
-            firstChild && secondSetChild
-              ? secondSetChild.offsetLeft - firstChild.offsetLeft
-              : el.scrollWidth / 3;
-
-          if (loopWidth > 20) {
-            if (el.scrollLeft >= loopWidth * 2) {
-              el.scrollLeft -= loopWidth;
-            } else if (el.scrollLeft <= 2) {
-              el.scrollLeft += loopWidth;
-            }
-          }
-        }
-      }
-
-      animId = requestAnimationFrame(tick);
-    };
-
-    animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [featuredResorts]);
-
-  const handleScroll = (direction: "left" | "right") => {
-    if (scrollRef.current) {
-      isHoveredRef.current = true;
-      const firstCard = scrollRef.current.firstElementChild as HTMLElement | null;
-      const scrollAmount = firstCard ? firstCard.offsetWidth + 20 : 280;
-      scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
-        behavior: "smooth",
-      });
-      setTimeout(() => {
-        isHoveredRef.current = false;
-      }, 3000);
-    }
-  };
+  const { scrollRef, scrollByStep, carouselInteractionProps } = useSmoothCarousel({
+    itemCount: featuredResorts.length,
+    speedPxPerMs: 0.04,
+  });
 
   if (featuredResorts.length === 0) return null;
 
@@ -127,7 +72,7 @@ export default function ResortDiscoverySection() {
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => handleScroll("left")}
+                onClick={() => scrollByStep("left", 280)}
                 className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll left"
               >
@@ -135,7 +80,7 @@ export default function ResortDiscoverySection() {
               </button>
               <button
                 type="button"
-                onClick={() => handleScroll("right")}
+                onClick={() => scrollByStep("right", 280)}
                 className="w-[34px] h-[34px] rounded-[10px] border border-[#DED5C9] bg-[#FBF7F2] hover:border-[#1A1614]/40 flex items-center justify-center text-[#1A1614] transition-colors cursor-pointer"
                 aria-label="Scroll right"
               >
@@ -149,11 +94,7 @@ export default function ResortDiscoverySection() {
         <div className="relative overflow-hidden">
           <div
             ref={scrollRef}
-            onMouseEnter={() => (isHoveredRef.current = true)}
-            onMouseLeave={() => (isHoveredRef.current = false)}
-            onTouchStart={() => (isHoveredRef.current = true)}
-            onTouchEnd={() => setTimeout(() => (isHoveredRef.current = false), 2500)}
-            onTouchCancel={() => setTimeout(() => (isHoveredRef.current = false), 2000)}
+            {...carouselInteractionProps}
             className="flex items-stretch gap-4 sm:gap-5 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 overscroll-x-contain"
           >
             {continuousResorts.map((resort) => {

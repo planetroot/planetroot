@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   CheckCircle2,
   AlertCircle,
@@ -132,16 +132,7 @@ export default function EnquiryForm({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [generatedWhatsAppUrl, setGeneratedWhatsAppUrl] = useState("");
 
-  // Sync props when modal opens with new params
-  useEffect(() => {
-    if (initialDestination) setDestination(initialDestination);
-    if (initialResortOrPackage) setResortOrProperty(initialResortOrPackage);
-    if (initialStayType) setStayType(initialStayType);
-    if (initialTripType) setTripType(initialTripType);
-    if (initialBudget) setBudget(initialBudget);
-  }, [initialDestination, initialResortOrPackage, initialStayType, initialTripType, initialBudget]);
-
-  const todayStr = "2026-11-02";
+  const todayStr = "2026-12-01";
 
   const calculateDurationNights = (): number => {
     if (!checkInDate || !checkOutDate) return 0;

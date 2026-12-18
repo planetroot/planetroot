@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Plus,
   Upload,
@@ -13,10 +14,7 @@ import {
   Building2,
   DollarSign,
   MapPin,
-  Tag,
   FileText,
-  ListPlus,
-  ArrowRight,
   Eye,
   AlertCircle,
   X,
@@ -25,6 +23,7 @@ import {
   RotateCcw,
   Compass,
   Globe2,
+  LogOut,
 } from "lucide-react";
 import { Resort, ResortVilla } from "@/data/resorts";
 import PackagesAdmin from "@/components/admin/PackagesAdmin";
@@ -136,6 +135,7 @@ const PRESET_PHOTOS = [
 ];
 
 export default function AdminPage() {
+  const router = useRouter();
   const [adminSection, setAdminSection] = useState<"resorts" | "packages" | "destinations">("resorts");
   const [activeTab, setActiveTab] = useState<"add" | "list">("list");
   const [resorts, setResorts] = useState<Resort[]>([]);
@@ -191,9 +191,9 @@ export default function AdminPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch resorts
-  const fetchResorts = async () => {
+  const fetchResorts = useCallback(async (showSpinner = false) => {
     try {
-      setIsLoading(true);
+      if (showSpinner) setIsLoading(true);
       const res = await fetch("/api/resorts", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
@@ -204,19 +204,41 @@ export default function AdminPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchResorts();
+    let active = true;
+    fetch("/api/resorts", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (active && Array.isArray(data)) setResorts(data);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
     fetch("/api/packages", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
-      .then((d) => Array.isArray(d) && setPackageCount(d.length))
+      .then((d) => {
+        if (active && Array.isArray(d)) setPackageCount(d.length);
+      })
       .catch(() => {});
     fetch("/api/destinations", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
-      .then((d) => Array.isArray(d) && setDestinationCount(d.length))
+      .then((d) => {
+        if (active && Array.isArray(d)) setDestinationCount(d.length);
+      })
       .catch(() => {});
+    return () => {
+      active = false;
+    };
   }, []);
+
+  const handleLogout = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
+    router.replace("/admin/login");
+    router.refresh();
+  };
 
   const showNotification = (type: "success" | "error", message: string) => {
     setNotification({ type, message });
@@ -347,8 +369,8 @@ export default function AdminPage() {
         }
       }
       showNotification("success", "Photo uploaded successfully!");
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to upload photo");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to upload photo");
     } finally {
       setIsUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -471,8 +493,8 @@ export default function AdminPage() {
       resetForm();
       await fetchResorts();
       setActiveTab("list");
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to save resort");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to save resort");
     } finally {
       setIsSubmitting(false);
     }
@@ -498,8 +520,8 @@ export default function AdminPage() {
       if (editingResortId === id) {
         resetForm();
       }
-    } catch (err: any) {
-      showNotification("error", err.message || "Failed to delete resort");
+    } catch (err: unknown) {
+      showNotification("error", err instanceof Error ? err.message : "Failed to delete resort");
     }
   };
 
@@ -601,7 +623,7 @@ export default function AdminPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href={
                   adminSection === "resorts"
@@ -622,6 +644,15 @@ export default function AdminPage() {
                 </span>
                 <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
               </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-stone-900 hover:bg-red-950/60 text-stone-300 hover:text-red-200 border border-stone-700 hover:border-red-800/60 text-xs font-medium transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign Out</span>
+              </button>
             </div>
           </div>
 

@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { Phone, Mail, Clock, MapPin, ShieldCheck } from "lucide-react";
+import { Phone, Mail, Clock, ShieldCheck } from "lucide-react";
 import { WhatsAppIcon } from "@/components/common/WhatsAppIcon";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { SITE_CONFIG, createWhatsAppUrl, DEFAULT_WHATSAPP_MESSAGE } from "@/config/site";
@@ -27,7 +27,7 @@ function ContactContent() {
   const defaultResortOrPkg = pkgParam || stayParam || "";
 
   return (
-    <div className="pt-28 pb-24 bg-[#FBF7F2] min-h-screen">
+    <div className="pt-10 sm:pt-14 pb-20 bg-[#FBF7F2] min-h-screen">
       {/* Header */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
         <div className="text-center max-w-3xl mx-auto">

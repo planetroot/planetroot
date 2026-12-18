@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getAllResorts, createResort, updateResort, deleteResortById } from "@/lib/resorts-storage";
+import { isAuthenticatedAdminRequest } from "@/lib/admin-auth";
 
 const NO_CACHE_HEADERS = {
   "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
@@ -31,6 +32,9 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    if (!(await isAuthenticatedAdminRequest(request))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const body = await request.json();
 
     if (!body.name || !body.destination) {
@@ -58,6 +62,9 @@ export async function POST(request: Request) {
 
 export async function PUT(request: Request) {
   try {
+    if (!(await isAuthenticatedAdminRequest(request))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const body = await request.json();
     const { id, ...updates } = body;
 
@@ -92,6 +99,9 @@ export async function PUT(request: Request) {
 
 export async function DELETE(request: Request) {
   try {
+    if (!(await isAuthenticatedAdminRequest(request))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: NO_CACHE_HEADERS });
+    }
     const { searchParams } = new URL(request.url);
     const idFromQuery = searchParams.get("id");
 

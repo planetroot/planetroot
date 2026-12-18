@@ -100,7 +100,7 @@ export function createDestination(data: Partial<Destination>): Destination {
     secondaryImage: data.secondaryImage || hero,
     gallery: data.gallery && data.gallery.length > 0 ? data.gallery : [hero],
     ctaText: data.ctaText || `Explore ${data.name || "Destination"} Stays`,
-    ctaLink: `/destinations/${slug}`,
+    ctaLink: "/#destinations-section",
     advisoryNote: data.advisoryNote || undefined,
     highlights:
       data.highlights && data.highlights.length > 0
@@ -135,7 +135,7 @@ export function updateDestination(id: string, updates: Partial<Destination>): De
     ...updates,
     id: existing.id,
     slug: nextSlug,
-    ctaLink: `/destinations/${nextSlug}`,
+    ctaLink: "/#destinations-section",
   };
 
   const nextList = [...current];

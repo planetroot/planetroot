@@ -9,11 +9,11 @@ export default function InitialLoader() {
   useEffect(() => {
     const fadeTimer = setTimeout(() => {
       setPhase("fading");
-    }, 500);
+    }, 220);
 
     const removeTimer = setTimeout(() => {
       setPhase("hidden");
-    }, 850);
+    }, 520);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -25,7 +25,7 @@ export default function InitialLoader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#FBF7F2] flex flex-col items-center justify-center transition-opacity duration-350 ease-out pointer-events-none select-none ${
+      className={`fixed inset-0 z-[100] bg-[#FBF7F2] flex flex-col items-center justify-center transition-opacity duration-300 ease-out pointer-events-none select-none ${
         phase === "fading" ? "opacity-0" : "opacity-100"
       }`}
       aria-hidden="true"

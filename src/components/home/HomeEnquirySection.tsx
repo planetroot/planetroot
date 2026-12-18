@@ -117,7 +117,7 @@ export default function HomeEnquirySection() {
                     rel="noopener noreferrer"
                     className="text-[14px] font-medium text-[#1A1614] hover:text-[#610D13] transition-colors block mt-0.5"
                   >
-                    @planroot
+                    @planroottravels
                   </a>
                 </div>
               </div>

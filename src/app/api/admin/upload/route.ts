@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import path from "path";
+import { isAuthenticatedAdminRequest } from "@/lib/admin-auth";
 
 export async function POST(request: Request) {
   try {
+    if (!(await isAuthenticatedAdminRequest(request))) {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
     const formData = await request.formData();
     const file = formData.get("file") as File | null;
 
