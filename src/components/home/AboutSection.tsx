@@ -18,8 +18,8 @@ export default function AboutSection() {
           <div className="lg:col-span-6">
             <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[16px] bg-[#E4DACC]">
               <Image
-                src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1600&q=85"
-                alt="Verified resort architecture curated by PlanRoot Travels"
+                src="/images/about-curated-stays.jpg"
+                alt="Architectural boutique villa terrace overlooking misty tea hills and backwaters — PlanRoot Travels"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
